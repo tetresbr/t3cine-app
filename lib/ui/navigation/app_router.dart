@@ -290,10 +290,12 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: Destinations.embyConnect,
+      redirect: (_, _) => T3cine.ecraFixo ? Destinations.serverSelect : null, // t3cine
       builder: (context, state) => const EmbyConnectScreen(),
     ),
     GoRoute(
       path: Destinations.plexSignIn,
+      redirect: (_, _) => T3cine.ecraFixo ? Destinations.serverSelect : null, // t3cine
       builder: (context, state) =>
           PlexSignInScreen(address: state.uri.queryParameters['address']),
     ),

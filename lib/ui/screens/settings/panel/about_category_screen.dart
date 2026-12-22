@@ -65,6 +65,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                   title: l10n.settingsReportAnIssue,
                 ),
               ),
+              if (!T3cine.ecraFixo)
               _TvSettingsListTile(
                 leading: const Icon(Icons.troubleshoot),
                 title: const Text('Diagnostics & Logging'),
@@ -85,6 +86,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                     const _KeyboardShortcutsScreen(),
                   ),
                 ),
+              if (!T3cine.ecraFixo)
               _TvSettingsListTile(
                 leading: const Icon(Icons.auto_awesome),
                 title: Text(l10n.runSetupAgain),

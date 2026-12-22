@@ -36,6 +36,7 @@ import '../../preference/seerr_row_config.dart';
 import '../../preference/user_preferences.dart';
 import '../../util/platform_detection.dart';
 import '../../util/signed_in_server_features.dart';
+import '../../t3cine/t3cine.dart';
 
 enum _PluginAvailabilityStatus { available, unavailable, unknown }
 
@@ -1079,6 +1080,7 @@ class PluginSyncService extends ChangeNotifier {
     bool force = false,
   }) async {
     if (PreviewMode.active) return;
+    if (T3cine.ecraFixo) return; // t3cine: não manda definições do aparelho para o servidor
     if (!_pluginAvailable) return;
     if (!_prefs.get(UserPreferences.pluginSyncEnabled)) return;
 
@@ -2074,6 +2076,15 @@ class PluginSyncService extends ChangeNotifier {
   Future<void> _applyServerSettingsUnbatched(
     Map<String, dynamic> resolved,
   ) async {
+    // t3cine: do servidor só entra o tema; o resto do comportamento é fixo na app
+    if (T3cine.ecraFixo) {
+      for (final field in syncedFields) {
+        if (field.serverKey == 'visualTheme' || field.serverKey == 'customThemeId') {
+          _applySyncedField(resolved, field);
+        }
+      }
+      return;
+    }
     final serverId = (_store.getString('pref_last_server_id') ?? '').trim();
     if (serverId.isNotEmpty) {
       // When the server profile carries no API key, keep the locally stored

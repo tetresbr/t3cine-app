@@ -38,6 +38,7 @@ import 'settings/settings_panel.dart';
 import 'profile_carousel.dart';
 import 'focus/menu_action_row.dart';
 import 'focus/focus_theme.dart';
+import '../../t3cine/t3cine.dart';
 
 enum _AccountDialogAction { quickConnect }
 
@@ -545,7 +546,8 @@ class _AccountDialogState extends State<_AccountDialog> {
         ),
       // Phones add a user from the + at the end of the avatar row.
       if (!compact) action(l10n.addUser, _addUser, icon: Icons.person),
-      if (!PlatformDetection.isWeb)
+      // t3cine: só há o servidor t3cine
+      if (!PlatformDetection.isWeb && !T3cine.ecraFixo)
         action(l10n.selectServer, _changeServer, icon: Icons.home),
       action(l10n.signOut, _signOutCurrent),
       // A lone Silo household is already all signed out by "Sign out".

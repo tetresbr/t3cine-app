@@ -138,6 +138,7 @@ import '../playback/osd_buttons.dart';
 import '../watch_party/watch_together_route.dart';
 import '../../../watch_party/silo_watch_party_manager.dart';
 import '../../../t3cine/t3cine.dart';
+import '../../../t3cine/mudar_senha.dart';
 
 part 'panel/settings_panel_infra.dart';
 part 'panel/settings_search_field.dart';
@@ -172,6 +173,7 @@ part 'panel/automation_queue_screen.dart';
 part 'panel/advanced_options_screen.dart';
 part 'panel/syncplay_settings_screen.dart';
 part 'panel/settings_panel_tiles.dart';
+part 'panel/t3cine_settings.dart';
 
 /// The Navigation Bar screen on its own, which the panel otherwise only opens
 /// from inside its private navigator.
@@ -666,7 +668,7 @@ class _SettingsSidePanelState extends ConsumerState<SettingsSidePanel>
         ),
       ];
     }
-    return [
+    final cats = [
       if (showAdmin)
         _SettingsCategory(
           l10n.administration,
@@ -731,6 +733,17 @@ class _SettingsSidePanelState extends ConsumerState<SettingsSidePanel>
         preview: false,
       ),
     ];
+    // t3cine: só conta, áudio e legendas, e sobre (mais administração para admins fora da TV)
+    if (T3cine.ecraFixo) {
+      return _t3cineCategories(
+        context,
+        l10n,
+        showAdmin: showAdmin,
+        admin: showAdmin ? cats.first : null,
+        fecharPainel: _closeSettingsPanel,
+      );
+    }
+    return cats;
   }
 
   @override

@@ -1061,6 +1061,11 @@ class UserPreferences extends ChangeNotifier {
   }
 
   T get<T>(Preference<T> pref) {
+    // t3cine: valores trancados
+    if (T3cine.ecraFixo) {
+      final trancado = T3cine.travas[pref.key];
+      if (trancado is T) return trancado;
+    }
     if (_isScopedPreference(pref)) {
       final scoped = _scopedPreference(pref);
       if (scoped != null &&

@@ -38,4 +38,24 @@ class T3cine {
     HomeSectionConfig(type: HomeSectionType.seerrTrending, enabled: true, order: 2),
     HomeSectionConfig(type: HomeSectionType.seerrPopularSeries, enabled: true, order: 3),
   ];
+
+  /// Preferências trancadas: a app lê sempre estes valores, escolha a pessoa
+  /// o que escolher ou venha o que vier sincronizado do servidor.
+  /// Barra: só Início, Pesquisar, Bibliotecas e Definições (+ mensagens, quando as há).
+  static const travas = <String, Object>{
+    'pref_show_shuffle_button': false,
+    'pref_show_genres_button': false,
+    'pref_show_favorites_button': false,
+    'pref_show_live_tv_button': false,
+    'pref_show_seerr_button': false,
+    'pref_show_calendar_button': false,
+    'pref_show_downloads_button': false,
+    'pref_show_syncplay_button': false,
+    'pref_show_friends_button': false,
+    'pref_show_server_messages_button': true,
+    'pref_show_libraries_in_toolbar': true,
+    'pref_bottom_navbar_tabs': 'search,libraries',
+    'seerr_enabled': true,
+    'pref_merge_continue_watching_next_up': true,
+  };
 }
