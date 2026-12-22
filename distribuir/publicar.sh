@@ -9,7 +9,8 @@ CODIGO=${1:-$(cat distribuir/codigo-downloader 2>/dev/null || echo "em breve")}
 DEST=ttmatheus@192.168.1.117
 SSH=(-o BatchMode=yes -o GSSAPIAuthentication=no)
 [ -f "$APK" ] || { echo "falta $APK (flutter build apk --release --flavor mobile --dart-define=DISTRIBUTION_CHANNEL=apk)"; exit 1; }
-"$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$APK" | grep -q "CN=t3cine" || { echo "APK não está assinado com a chave t3cine"; exit 1; }
+APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+"$APKSIGNER" verify --print-certs "$APK" | grep -q "CN=t3cine" || { echo "APK não está assinado com a chave t3cine"; exit 1; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 cp "$APK" "$tmp/t3cine.apk"
 printf '{"versao": "%s", "apk": "https://t3cine.duckdns.org/app/t3cine.apk"}\n' "$VERSAO" > "$tmp/versao.json"

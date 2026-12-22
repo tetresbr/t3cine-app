@@ -31,11 +31,13 @@ Todas marcadas com `t3cine:` (procurar com `grep -rn "t3cine:" lib android`). C�
 
 ## Compilar
 - Flutter 3.47.9 em `~/.local/opt/flutter`, SDK Android em `~/Android/Sdk` (NDK 28.2.13676358, cmake 3.22.1).
+- **JDK 17** em `~/.local/opt/jdk17` (Temurin; `cacerts` ligado ao do sistema por causa do Cato) e `flutter config
+  --jdk-dir` a apontar para lá: com o Java 21 do sistema o plugin file_picker falha (alvo JVM 17 vs 21).
 - Chave: `~/.config/t3cine-app/{t3cine.jks,keystore.properties}` (ou `T3CINE_KEYS`); cópia no mini-PC em
   `~/.config/t3cine-app` (backup diário home-server). **Sem ela o build de release falha de propósito.** Perdê-la
   obriga todos a desinstalar.
 ```bash
-export ANDROID_HOME=$HOME/Android/Sdk PATH=$HOME/.local/opt/flutter/bin:$PATH
+export JAVA_HOME=$HOME/.local/opt/jdk17 ANDROID_HOME=$HOME/Android/Sdk PATH=$JAVA_HOME/bin:$HOME/.local/opt/flutter/bin:$PATH
 flutter build apk --release --flavor mobile --dart-define=DISTRIBUTION_CHANNEL=apk
 distribuir/publicar.sh            # APK + versao.json + página em https://t3cine.duckdns.org/app/
 ```
