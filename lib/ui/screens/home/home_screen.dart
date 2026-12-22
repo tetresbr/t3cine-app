@@ -124,6 +124,8 @@ import '../../widgets/seerr/seerr_genre_label.dart';
 import '../../widgets/skeleton/skeleton_home_row.dart';
 import '../../widgets/skeleton/skeleton_shimmer.dart';
 import '../../../preference/seerr_preferences.dart';
+import '../../../t3cine/cabecalho.dart';
+import '../../../t3cine/t3cine.dart';
 
 Color get _homeBackground => AppColorScheme.background;
 
@@ -215,6 +217,7 @@ class _HomeShellState extends State<_HomeShell>
   );
   final GlobalKey<HomeRowListState> _contentRowsKey =
       GlobalKey<HomeRowListState>();
+  final _t3cinePesquisa = FocusNode(debugLabel: 't3cine_pesquisa'); // t3cine
   Timer? _hoverPauseTimer;
   final ValueNotifier<bool> _isHoverPausedNotifier = ValueNotifier(false);
   final ValueNotifier<bool> _isScrolledToTopNotifier = ValueNotifier(true);
@@ -349,6 +352,7 @@ class _HomeShellState extends State<_HomeShell>
     userDataSync.removeListener(_onUserDataChanged);
     WidgetsBinding.instance.removeObserver(this);
     _hoverPauseTimer?.cancel();
+    _t3cinePesquisa.dispose(); // t3cine
     _selection.dispose();
     _isHoverPausedNotifier.dispose();
     _isScrolledToTopNotifier.dispose();
@@ -667,6 +671,17 @@ class _HomeShellState extends State<_HomeShell>
                         onItemSelected: _selection.select,
                         isHoverPausedNotifier: _isHoverPausedNotifier,
                         isScrolledToTopNotifier: _isScrolledToTopNotifier,
+                        // t3cine: cabeçalho próprio por cima das linhas, sem subtítulos nas linhas
+                        topBar: T3cine.ecraFixo
+                            ? T3cineCabecalho(
+                                prefs: _userPrefs,
+                                pesquisaFocus: _t3cinePesquisa,
+                                onDown: () => _contentRowsKey.currentState?.focusRows(),
+                              )
+                            : null,
+                        topBarExtent: T3cine.ecraFixo ? T3cineCabecalho.altura(context) : 0,
+                        onUpFromTop: T3cine.ecraFixo ? _t3cinePesquisa.requestFocus : null,
+                        showRowSubtitles: !T3cine.ecraFixo,
                       ),
                     ),
                   ),

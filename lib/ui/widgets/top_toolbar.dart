@@ -60,7 +60,6 @@ import '../../util/focus/input_mode_tracker.dart';
 import '../navigation/app_router.dart';
 import 'adaptive/sf_symbol.dart';
 import 'user_avatar_image.dart';
-import '../../t3cine/estado_conta.dart';
 
 const _kToolbarHeightTV = 95.0;
 const _kToolbarHeightDesktop = 80.0;
@@ -975,7 +974,7 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
       (true, true) => 96.0,
       (false, false) => 0.0,
       _ => 44.0,
-    } + (_showBackArrow ? 0.0 : 190.0); // t3cine: espaço para T3cineMarca
+    };
     final endReservedWidth = hasEndSection ? 96.0 : 0.0;
     final centerSidePadding =
         math.max(startReservedWidth, endReservedWidth) + 14.0;
@@ -1290,7 +1289,6 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_showAvatar && avatar) _buildAvatar(),
-          if (avatar && !_showBackArrow) const T3cineMarca(), // t3cine: nome e subscrição
           if (_showBackArrow) ...[
             if (_showAvatar && avatar) const SizedBox(width: 8),
             MouseRegion(
