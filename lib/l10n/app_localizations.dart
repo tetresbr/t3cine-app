@@ -223,7 +223,7 @@ abstract class AppLocalizations {
   /// The application title
   ///
   /// In en, this message translates to:
-  /// **'Moonfin'**
+  /// **'t3cine'**
   String get appTitle;
 
   /// Badge on an anime episode that is filler, meaning it is not adapted from the source manga
@@ -619,7 +619,7 @@ abstract class AppLocalizations {
   /// App version shown in footer
   ///
   /// In en, this message translates to:
-  /// **'Moonfin version {version}'**
+  /// **'t3cine version {version}'**
   String appVersionFooter(String version);
 
   /// Section heading for previously saved servers
@@ -715,7 +715,7 @@ abstract class AppLocalizations {
   /// Explanation when secure storage is not available
   ///
   /// In en, this message translates to:
-  /// **'Moonfin could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.'**
+  /// **'t3cine could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.'**
   String get secureStorageUnavailableMessage;
 
   /// Generic OK button label
@@ -835,13 +835,13 @@ abstract class AppLocalizations {
   /// Header of the Seerr similar-titles section when it appears beside the library's own similar section
   ///
   /// In en, this message translates to:
-  /// **'Similar (Seerr)'**
+  /// **'Similar (Requests)'**
   String get spotlightSimilarSeerr;
 
   /// Header of the Seerr recommendations section when it appears in the Spotlight recommendations modal
   ///
   /// In en, this message translates to:
-  /// **'Recommendations (Seerr)'**
+  /// **'Recommendations (Requests)'**
   String get spotlightRecommendationsSeerr;
 
   /// Count fragment on spotlight summary cards: people
@@ -1039,13 +1039,13 @@ abstract class AppLocalizations {
   /// Explanation under the recommendation system setting
   ///
   /// In en, this message translates to:
-  /// **'Use the Moonfin Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Seerr integration.'**
+  /// **'Use the t3cine Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Requests integration.'**
   String get recommendationSystemSubtitle;
 
   /// Recommendation system option: Moonfin Recommends
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Recommends'**
+  /// **'t3cine Recommends'**
   String get recommendationSystemMoonfin;
 
   /// Recommendation system option: Server Recommends
@@ -1075,7 +1075,7 @@ abstract class AppLocalizations {
   /// Explanation under the parental rating cap setting toggle
   ///
   /// In en, this message translates to:
-  /// **'Limit Moonfin Recommends suggestions by parental rating of target media'**
+  /// **'Limit t3cine Recommends suggestions by parental rating of target media'**
   String get recommendationsApplyParentalRatingCapSubtitle;
 
   /// Label for the Automatic/Apple/Material interface style setting
@@ -1171,7 +1171,7 @@ abstract class AppLocalizations {
   /// Shown on Android before the app icon changes, because Android closes the app to switch its launcher icon
   ///
   /// In en, this message translates to:
-  /// **'Moonfin will close to change its icon. Open it again from the new icon.'**
+  /// **'t3cine will close to change its icon. Open it again from the new icon.'**
   String get appIconAndroidCloses;
 
   /// Interface style option: follow the platform
@@ -1201,7 +1201,7 @@ abstract class AppLocalizations {
   /// Subtitle for the interface layout setting
   ///
   /// In en, this message translates to:
-  /// **'Override the detected layout when this device is read wrong. Restart Moonfin for changes to take effect.'**
+  /// **'Override the detected layout when this device is read wrong. Restart t3cine for changes to take effect.'**
   String get interfaceLayoutSubtitle;
 
   /// Interface layout option: detect from the device
@@ -1357,7 +1357,7 @@ abstract class AppLocalizations {
   /// Description under custom themes section
   ///
   /// In en, this message translates to:
-  /// **'Custom themes alter visual elements across Moonfin. Choose one of these options to suit your style.'**
+  /// **'Custom themes alter visual elements across t3cine. Choose one of these options to suit your style.'**
   String get customThemeSubtitle;
 
   /// Label for the setting that picks how the on-screen keyboard looks, or whether the TV's own keyboard is used
@@ -1369,7 +1369,7 @@ abstract class AppLocalizations {
   /// Explanation under the keyboard style setting
   ///
   /// In en, this message translates to:
-  /// **'Native uses your TV\'s own keyboard. Classic is the original Moonfin keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.'**
+  /// **'Native uses your TV\'s own keyboard. Classic is the original t3cine keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.'**
   String get keyboardStyleDescription;
 
   /// Keyboard style option: the TV or device's own system keyboard
@@ -1435,13 +1435,13 @@ abstract class AppLocalizations {
   /// Display name for the Moonfin theme
   ///
   /// In en, this message translates to:
-  /// **'Moonfin'**
+  /// **'t3cine'**
   String get themeMoonfin;
 
   /// Preview description for the Moonfin theme
   ///
   /// In en, this message translates to:
-  /// **'The original clean Moonfin default.'**
+  /// **'The original clean t3cine default.'**
   String get themeMoonfinSubtitle;
 
   /// Display name for the Neon Pulse theme
@@ -1609,7 +1609,7 @@ abstract class AppLocalizations {
   /// Title of exit confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'Exit Moonfin?'**
+  /// **'Exit t3cine?'**
   String get exitApp;
 
   /// Body text of exit confirmation dialog
@@ -3679,7 +3679,7 @@ abstract class AppLocalizations {
   /// Shown in the car when no account is signed in
   ///
   /// In en, this message translates to:
-  /// **'Sign in to Moonfin on your phone'**
+  /// **'Sign in to t3cine on your phone'**
   String get carSignInPrompt;
 
   /// Shown in the car when the media server can't be reached
@@ -4243,7 +4243,7 @@ abstract class AppLocalizations {
   /// What Ctrl+Q does on desktop
   ///
   /// In en, this message translates to:
-  /// **'Quit Moonfin'**
+  /// **'Quit t3cine'**
   String get shortcutQuit;
 
   /// Player shortcut action
@@ -4567,7 +4567,7 @@ abstract class AppLocalizations {
   /// Body of the dialog shown on Apple TV when the user tries to open a book or comic
   ///
   /// In en, this message translates to:
-  /// **'Open it in Moonfin on a phone, tablet or computer to read it. Audiobooks still play here.'**
+  /// **'Open it in t3cine on a phone, tablet or computer to read it. Audiobooks still play here.'**
   String get bookReadingUnavailableMessage;
 
   /// Fallback message for unsupported document format
@@ -5299,13 +5299,13 @@ abstract class AppLocalizations {
   /// Seerr brand name
   ///
   /// In en, this message translates to:
-  /// **'Seerr'**
+  /// **'Discover'**
   String get seerr;
 
   /// Header for selecting Seerr authentication account type
   ///
   /// In en, this message translates to:
-  /// **'Seerr Account Type'**
+  /// **'Requests Account Type'**
   String get seerrAccountType;
 
   /// Auth option label for Seerr sign in using Jellyfin credentials
@@ -6019,7 +6019,7 @@ abstract class AppLocalizations {
   /// Description for loading animation customization settings
   ///
   /// In en, this message translates to:
-  /// **'Customize the loading animations used throughout Moonfin'**
+  /// **'Customize the loading animations used throughout t3cine'**
   String get loadingAnimationDescription;
 
   /// Subtitle header for loading animation settings
@@ -6037,7 +6037,7 @@ abstract class AppLocalizations {
   /// Loading animation image option: Moonfin Logo
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Logo'**
+  /// **'t3cine Logo'**
   String get loadingAnimationImageMoonfinLogo;
 
   /// Loading animation image option: Spinner
@@ -6061,7 +6061,7 @@ abstract class AppLocalizations {
   /// Loading animation image option: Moonfin Phases in brand gradient
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Phases'**
+  /// **'t3cine Phases'**
   String get loadingAnimationImageMoonfinPhases;
 
   /// Loading animation image option: Neonfin Phases in neon colors
@@ -6307,7 +6307,7 @@ abstract class AppLocalizations {
   /// Explains the seasonal Home row setting
   ///
   /// In en, this message translates to:
-  /// **'Show a row of holiday movies from your library, with Seerr suggestions when available.'**
+  /// **'Show a row of holiday movies from your library, with Requests suggestions when available.'**
   String get seasonalRowDescription;
 
   /// Source label shown under the seasonal row's title
@@ -6949,13 +6949,13 @@ abstract class AppLocalizations {
   /// Item label for Seerr request and availability badge in metadata row
   ///
   /// In en, this message translates to:
-  /// **'Seerr Availability'**
+  /// **'Requests Availability'**
   String get detailMetadataSeerrAvailability;
 
   /// Subtitle explaining the Seerr availability metadata badge
   ///
   /// In en, this message translates to:
-  /// **'Shows request and media availability status from Seerr'**
+  /// **'Shows request and media availability status from Requests'**
   String get detailMetadataSeerrAvailabilitySubtitle;
 
   /// Item label for upcoming episode air date badge in metadata row
@@ -8203,7 +8203,7 @@ abstract class AppLocalizations {
   /// Description when no custom mpv.conf is set
   ///
   /// In en, this message translates to:
-  /// **'Not set. Moonfin will try a default mpv.conf in app/data folders.'**
+  /// **'Not set. t3cine will try a default mpv.conf in app/data folders.'**
   String get notSetMpvConf;
 
   /// Dialog title for selecting mpv.conf
@@ -8731,7 +8731,7 @@ abstract class AppLocalizations {
   /// Note shown when the only download location Android allows is the default one
   ///
   /// In en, this message translates to:
-  /// **'Android only lets Moonfin write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.'**
+  /// **'Android only lets t3cine write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.'**
   String get downloadLocationLimitedByAndroid;
 
   /// Setting for saving to downloads folder
@@ -8899,7 +8899,7 @@ abstract class AppLocalizations {
   /// Setting for showing Seerr button
   ///
   /// In en, this message translates to:
-  /// **'Show Seerr Button'**
+  /// **'Show Requests Button'**
   String get showSeerrButton;
 
   /// Setting for navbar opacity
@@ -9295,7 +9295,7 @@ abstract class AppLocalizations {
   /// Explanation shown on the library visibility settings screen
   ///
   /// In en, this message translates to:
-  /// **'Toggle home page visibility per library. Restart Moonfin for changes to take effect.'**
+  /// **'Toggle home page visibility per library. Restart t3cine for changes to take effect.'**
   String get libraryVisibilityDescription;
 
   /// Toggle for showing library in navigation
@@ -9421,7 +9421,7 @@ abstract class AppLocalizations {
   /// Media bar style option: Moonfin
   ///
   /// In en, this message translates to:
-  /// **'Moonfin'**
+  /// **'t3cine'**
   String get mediaBarModeMoonfin;
 
   /// Media bar style option: MakD
@@ -10201,13 +10201,13 @@ abstract class AppLocalizations {
   /// Description under the Let TV Sleep After setting on Android TV, where the app closes
   ///
   /// In en, this message translates to:
-  /// **'Close Moonfin after this long without a button press so your TV\'s own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.'**
+  /// **'Close t3cine after this long without a button press so your TV\'s own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.'**
   String get sleepAfterIdleDescriptionAndroid;
 
   /// Description under the Let TV Sleep After setting on Apple TV, where the app stays open
   ///
   /// In en, this message translates to:
-  /// **'After this long without a button press, hand the screen back to your Apple TV\'s own screensaver and sleep setting. Moonfin stays open, so you pick up right where you left off.'**
+  /// **'After this long without a button press, hand the screen back to your Apple TV\'s own screensaver and sleep setting. t3cine stays open, so you pick up right where you left off.'**
   String get sleepAfterIdleDescriptionAppleTv;
 
   /// Setting for max age rating
@@ -10291,7 +10291,7 @@ abstract class AppLocalizations {
   /// Screensaver backdrop: Moonfin
   ///
   /// In en, this message translates to:
-  /// **'Moonfin'**
+  /// **'t3cine'**
   String get screensaverBackdropMoonfin;
 
   /// Screensaver backdrop: Calm
@@ -10321,7 +10321,7 @@ abstract class AppLocalizations {
   /// Screensaver component: Moonfin Logo
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Logo'**
+  /// **'t3cine Logo'**
   String get screensaverComponentMoonfinLogo;
 
   /// Screensaver component: Runner
@@ -10531,7 +10531,7 @@ abstract class AppLocalizations {
   /// Settings Sync screen on a Plex server: where the Moonbase companion service runs, since Plex can't run plugins. Left empty, the app looks next to the Plex server.
   ///
   /// In en, this message translates to:
-  /// **'Moonbase Address'**
+  /// **'t3cine server Address'**
   String get moonbaseAddress;
 
   /// Status line on the Settings Sync screen when the server plugin answers
@@ -10687,13 +10687,13 @@ abstract class AppLocalizations {
   /// Subtitle shown under Seerr discovery home rows
   ///
   /// In en, this message translates to:
-  /// **'Seerr Discovery Rows'**
+  /// **'Requests Discovery Rows'**
   String get seerrDiscoveryRows;
 
   /// Seerr Lists heading for the sliders an admin set up on Seerr's discover page
   ///
   /// In en, this message translates to:
-  /// **'Seerr Discover Sliders'**
+  /// **'Requests Discover Sliders'**
   String get seerrDiscoverSliders;
 
   /// Seerr row: watchlist
@@ -10711,19 +10711,19 @@ abstract class AppLocalizations {
   /// Setting for enabling Seerr
   ///
   /// In en, this message translates to:
-  /// **'Enable Seerr'**
+  /// **'Enable Requests'**
   String get enableSeerr;
 
   /// Description for enable Seerr
   ///
   /// In en, this message translates to:
-  /// **'Show Seerr in navigation (requires server plugin)'**
+  /// **'Show Requests in navigation (requires server plugin)'**
   String get showSeerrInNavigation;
 
   /// Description when Seerr is unavailable
   ///
   /// In en, this message translates to:
-  /// **'Unavailable because server plugin Seerr support is disabled.'**
+  /// **'Unavailable because server plugin Requests support is disabled.'**
   String get seerrUnavailable;
 
   /// Setting for NSFW filter
@@ -10753,13 +10753,13 @@ abstract class AppLocalizations {
   /// Setting title for showing Seerr availability badges on posters across the app
   ///
   /// In en, this message translates to:
-  /// **'Show Seerr Availability Badges'**
+  /// **'Show Requests Availability Badges'**
   String get showSeerrAvailabilityBadges;
 
   /// Setting description for showing Seerr availability badges on posters across the app
   ///
   /// In en, this message translates to:
-  /// **'Show the Seerr status on posters and seasons across the app'**
+  /// **'Show requests status on posters and seasons across the app'**
   String get showSeerrAvailabilityBadgesDescription;
 
   /// Setting title for how posters show their Seerr status
@@ -10771,7 +10771,7 @@ abstract class AppLocalizations {
   /// Setting description for the Seerr badge style choices
   ///
   /// In en, this message translates to:
-  /// **'Badge puts Seerr\'s dot in a corner. Banner runs the status across the top of the poster.'**
+  /// **'Badge puts Requests\'s dot in a corner. Banner runs the status across the top of the poster.'**
   String get seerrBadgeStyleDescription;
 
   /// Seerr badge style that shows a status dot in a poster corner
@@ -11083,19 +11083,19 @@ abstract class AppLocalizations {
   /// Section title for discover rows
   ///
   /// In en, this message translates to:
-  /// **'Seerr Discovery Page'**
+  /// **'Requests Discovery Page'**
   String get discoverRows;
 
   /// Description for discover rows with plugin
   ///
   /// In en, this message translates to:
-  /// **'Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.'**
+  /// **'Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.'**
   String get discoverRowsDescriptionPlugin;
 
   /// Description for discover rows without plugin
   ///
   /// In en, this message translates to:
-  /// **'Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.'**
+  /// **'Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.'**
   String get discoverRowsDescription;
 
   /// Status: enabled
@@ -11137,7 +11137,7 @@ abstract class AppLocalizations {
   /// Displayed source code repository URL
   ///
   /// In en, this message translates to:
-  /// **'https://github.com/Moonfin-Client/Moonfin-Core'**
+  /// **'https://github.com/tetresbr/t3cine-app'**
   String get sourceCodeUrl;
 
   /// Button to check for updates
@@ -11467,7 +11467,7 @@ abstract class AppLocalizations {
   /// Dialog title for Seerr browse settings
   ///
   /// In en, this message translates to:
-  /// **'Seerr Settings'**
+  /// **'Requests Settings'**
   String get seerrSettings;
 
   /// Button to request more seasons
@@ -11515,7 +11515,7 @@ abstract class AppLocalizations {
   /// Button to play available media in Moonfin
   ///
   /// In en, this message translates to:
-  /// **'Play in Moonfin'**
+  /// **'Play in t3cine'**
   String get playInMoonfin;
 
   /// Label above the name of whoever requested media, where the name sits on its own line
@@ -11623,7 +11623,7 @@ abstract class AppLocalizations {
   /// Snackbar when Seerr item cannot be found in Jellyfin
   ///
   /// In en, this message translates to:
-  /// **'Item not found in your Moonfin library'**
+  /// **'Item not found in your t3cine library'**
   String get itemNotFoundInLibrary;
 
   /// Snackbar when library search fails
@@ -11695,7 +11695,7 @@ abstract class AppLocalizations {
   /// Shown in the Seerr request dialog above a Retry button when looking up Sonarr's matches for a series with no TVDB id fails. Seerr reports a series Sonarr doesn't know and an unreachable Sonarr the same way, so the text covers both
   ///
   /// In en, this message translates to:
-  /// **'Sonarr couldn\'t find a match for this series, or couldn\'t be reached. Try again, or check the series on Seerr.'**
+  /// **'Sonarr couldn\'t find a match for this series, or couldn\'t be reached. Try again, or check the series on Requests.'**
   String get seerrSeriesMatchFailed;
 
   /// Expansion tile for advanced request options
@@ -15277,7 +15277,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminServerRebootMessage.
   ///
   /// In en, this message translates to:
-  /// **'Server reboot in progress, please restart Moonfin'**
+  /// **'Server reboot in progress, please restart t3cine'**
   String get adminServerRebootMessage;
 
   /// No description provided for @adminActiveSessions.
@@ -22105,7 +22105,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsShowSeerrButtonInNavigation.
   ///
   /// In en, this message translates to:
-  /// **'Show the Seerr button in the navigation bar'**
+  /// **'Show requests button in the navigation bar'**
   String get settingsShowSeerrButtonInNavigation;
 
   /// No description provided for @settingsAlwaysExpandNavbarLabels.
@@ -22117,7 +22117,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLibraryVisibilitySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Toggle home page visibility per library. Restart Moonfin for changes to take effect.'**
+  /// **'Toggle home page visibility per library. Restart t3cine for changes to take effect.'**
   String get settingsLibraryVisibilitySubtitle;
 
   /// No description provided for @settingsMediaBarAndLocalPreviews.
@@ -22327,7 +22327,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSupportMoonfin.
   ///
   /// In en, this message translates to:
-  /// **'Support Moonfin'**
+  /// **'Support t3cine'**
   String get settingsSupportMoonfin;
 
   /// No description provided for @settingsSupportMoonfinSubtitle.
@@ -22363,7 +22363,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyPolicySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'How Moonfin handles your data'**
+  /// **'How t3cine handles your data'**
   String get settingsPrivacyPolicySubtitle;
 
   /// No description provided for @settingsCheckForUpdates.
@@ -22375,7 +22375,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCheckForUpdatesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Check for the latest Moonfin release'**
+  /// **'Check for the latest t3cine release'**
   String get settingsCheckForUpdatesSubtitle;
 
   /// Option label to show both progress bar and countdown timer on media segment countdown overlay
@@ -23275,7 +23275,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeEditorSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Open the Moonfin Theme Editor in your browser'**
+  /// **'Open the t3cine Theme Editor in your browser'**
   String get themeEditorSubtitle;
 
   /// No description provided for @homeScreen.
@@ -23653,13 +23653,13 @@ abstract class AppLocalizations {
   /// No description provided for @sinceYouWatchedSourceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Choose recommendation source (Moonfin Recommends custom local algorithm, Server Recommends from your media server, or TMDb\'s similarity metrics. Note: Online recommendations require Seerr integration).'**
+  /// **'Choose recommendation source (t3cine Recommends custom local algorithm, Server Recommends from your media server, or TMDb\'s similarity metrics. Note: Online recommendations require Requests integration).'**
   String get sinceYouWatchedSourceDescription;
 
   /// No description provided for @sinceYouWatchedSourceLocal.
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Recommends'**
+  /// **'t3cine Recommends'**
   String get sinceYouWatchedSourceLocal;
 
   /// No description provided for @sinceYouWatchedSourceServer.
@@ -23923,19 +23923,19 @@ abstract class AppLocalizations {
   /// No description provided for @seerrRowsSorting.
   ///
   /// In en, this message translates to:
-  /// **'Seerr Row Sorting'**
+  /// **'Requests Row Sorting'**
   String get seerrRowsSorting;
 
   /// No description provided for @seerrRowsSortingDescription.
   ///
   /// In en, this message translates to:
-  /// **'Sort Seerr rows by name, release date, rating, and more.'**
+  /// **'Sort Requests rows by name, release date, rating, and more.'**
   String get seerrRowsSortingDescription;
 
   /// No description provided for @seerrRowsSortOrderDescription.
   ///
   /// In en, this message translates to:
-  /// **'Sort Seerr rows in ascending or descending order.'**
+  /// **'Sort Requests rows in ascending or descending order.'**
   String get seerrRowsSortOrderDescription;
 
   /// No description provided for @externalRowSortDefault.
@@ -24217,7 +24217,7 @@ abstract class AppLocalizations {
   /// Description for the HDR tone mapping setting. HDR10, HDR10+, Dolby Vision, Dolby Atmos and Dolby Digital Plus are product names
   ///
   /// In en, this message translates to:
-  /// **'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in Moonfin instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.'**
+  /// **'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in t3cine instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.'**
   String get hdrToneMappingDescription;
 
   /// iPhone, iPad and Apple TV audio setting that renders surround sound as 3D stereo for headphones
@@ -24301,7 +24301,7 @@ abstract class AppLocalizations {
   /// No description provided for @cadenceTipSlowdownHint.
   ///
   /// In en, this message translates to:
-  /// **'Or turn on Smooth 24 fps on a 60 Hz TV in Moonfin under Playback > Quality & Decoding.'**
+  /// **'Or turn on Smooth 24 fps on a 60 Hz TV in t3cine under Playback > Quality & Decoding.'**
   String get cadenceTipSlowdownHint;
 
   /// No description provided for @useExternalPlayer.
@@ -24445,7 +24445,7 @@ abstract class AppLocalizations {
   /// No description provided for @webDiagnosticsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Moonfin Web Diagnostics'**
+  /// **'t3cine Web Diagnostics'**
   String get webDiagnosticsTitle;
 
   /// No description provided for @webDiagnosticsIntro.
@@ -24469,13 +24469,13 @@ abstract class AppLocalizations {
   /// No description provided for @webDiagnosticsMixedContentFailureBody.
   ///
   /// In en, this message translates to:
-  /// **'Moonfin detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.'**
+  /// **'t3cine detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.'**
   String get webDiagnosticsMixedContentFailureBody;
 
   /// No description provided for @webDiagnosticsCorsFailureBody.
   ///
   /// In en, this message translates to:
-  /// **'Moonfin detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.'**
+  /// **'t3cine detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.'**
   String get webDiagnosticsCorsFailureBody;
 
   /// Target URL shown in diagnostics summary
@@ -24559,7 +24559,7 @@ abstract class AppLocalizations {
   /// No description provided for @webDiagnosticsMixedContentFix.
   ///
   /// In en, this message translates to:
-  /// **'Fix: serve your media server or proxy endpoint via HTTPS, or load Moonfin over HTTP on trusted local networks only.'**
+  /// **'Fix: serve your media server or proxy endpoint via HTTPS, or load t3cine over HTTP on trusted local networks only.'**
   String get webDiagnosticsMixedContentFix;
 
   /// No description provided for @webDiagnosticsNoMixedContentDetected.
@@ -24757,13 +24757,13 @@ abstract class AppLocalizations {
   /// No description provided for @appearancesSeerr.
   ///
   /// In en, this message translates to:
-  /// **'Appearances (Seerr)'**
+  /// **'Appearances (Requests)'**
   String get appearancesSeerr;
 
   /// No description provided for @crewContributionsSeerr.
   ///
   /// In en, this message translates to:
-  /// **'Crew Contributions (Seerr)'**
+  /// **'Crew Contributions (Requests)'**
   String get crewContributionsSeerr;
 
   /// Tooltip for the button on a person page that opens their own website
@@ -25015,7 +25015,7 @@ abstract class AppLocalizations {
   /// Line under the Watch Party choice of the Start parties with setting
   ///
   /// In en, this message translates to:
-  /// **'Chat, reactions and voting. Runs on Moonbase.'**
+  /// **'Chat, reactions and voting. Runs on t3cine server.'**
   String get watchPartyServiceMoonbaseHint;
 
   /// Line under the SyncPlay choice of the Start parties with setting
@@ -25093,7 +25093,7 @@ abstract class AppLocalizations {
   /// Hint under the room code field on the Watch Parties screen
   ///
   /// In en, this message translates to:
-  /// **'Pasting an invite link here works too. On a phone, the link opens Moonfin straight into the party.'**
+  /// **'Pasting an invite link here works too. On a phone, the link opens t3cine straight into the party.'**
   String get watchPartyPasteHint;
 
   /// How many people are in a room, on room cards
@@ -25123,13 +25123,13 @@ abstract class AppLocalizations {
   /// Title when the server has no Moonbase plugin to host watch parties
   ///
   /// In en, this message translates to:
-  /// **'Watch Parties need Moonbase on this server'**
+  /// **'Watch Parties need t3cine server on this server'**
   String get watchPartyNeedsMoonbase;
 
   /// Body under the Watch Parties need Moonbase title
   ///
   /// In en, this message translates to:
-  /// **'Ask whoever runs the server to install the Moonbase plugin. On Jellyfin, SyncPlay still works without it.'**
+  /// **'Ask whoever runs the server to install the server plugin. On Jellyfin, SyncPlay still works without it.'**
   String get watchPartyNeedsMoonbaseHint;
 
   /// Join error: wrong room PIN
@@ -25177,7 +25177,7 @@ abstract class AppLocalizations {
   /// Hint under Copy invite link in the lobby
   ///
   /// In en, this message translates to:
-  /// **'Paste it in any chat. It opens a page on this server with an Open in Moonfin button.'**
+  /// **'Paste it in any chat. It opens a page on this server with an Open in t3cine button.'**
   String get watchPartyInviteHint;
 
   /// TV lobby heading over the invite QR code
@@ -28135,7 +28135,7 @@ abstract class AppLocalizations {
   /// Explanatory description under the rendering engine setting.
   ///
   /// In en, this message translates to:
-  /// **'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart Moonfin to apply.'**
+  /// **'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart t3cine to apply.'**
   String get impellerRenderingSubtitle;
 
   /// No description provided for @impellerAuto.
@@ -28165,7 +28165,7 @@ abstract class AppLocalizations {
   /// Body of the dialog shown after changing the rendering engine.
   ///
   /// In en, this message translates to:
-  /// **'Moonfin needs to restart to change the rendering engine. Close the app now, then reopen it to apply.'**
+  /// **'t3cine needs to restart to change the rendering engine. Close the app now, then reopen it to apply.'**
   String get impellerRestartMessage;
 
   /// Button that closes the app so the new rendering engine takes effect on next launch.
@@ -28729,7 +28729,7 @@ abstract class AppLocalizations {
   /// Title of the Seerr shortcuts row that jumps to Discover, Movies, Series, Requests and Issues.
   ///
   /// In en, this message translates to:
-  /// **'Seerr Browse'**
+  /// **'Requests Browse'**
   String get seerrShortcutsRow;
 
   /// Heading for the release window filter in the Seerr browse dialog.
@@ -29383,7 +29383,7 @@ abstract class AppLocalizations {
   /// Bullet on the closing setup screen for the Seerr request feature
   ///
   /// In en, this message translates to:
-  /// **'Seerr requests'**
+  /// **'Requests requests'**
   String get setupTourBulletRequests;
 
   /// Bullet on the closing setup screen for custom themes
@@ -29419,19 +29419,19 @@ abstract class AppLocalizations {
   /// Row on the last setup wizard step that opens the Moonbase server plugin dialog
   ///
   /// In en, this message translates to:
-  /// **'Add Moonbase to your server'**
+  /// **'Add t3cine server to your server'**
   String get setupMoonbaseTitle;
 
   /// Line under the Moonbase row on the last setup wizard step
   ///
   /// In en, this message translates to:
-  /// **'A free server plugin that unlocks more of Moonfin'**
+  /// **'A free server plugin that unlocks more of t3cine'**
   String get setupMoonbaseHint;
 
   /// First line of the Moonbase dialog, followed by a list of features
   ///
   /// In en, this message translates to:
-  /// **'Moonbase is free and runs on your server. With it, Moonfin gets:'**
+  /// **'t3cine server is free and runs on your server. With it, t3cine gets:'**
   String get setupMoonbaseIntro;
 
   /// Moonbase dialog line for users who aren't a server admin, above a QR code or link to the install steps
@@ -29449,19 +29449,19 @@ abstract class AppLocalizations {
   /// Shown in the Moonbase dialog while the plugin installs
   ///
   /// In en, this message translates to:
-  /// **'Installing Moonbase...'**
+  /// **'Installing t3cine server...'**
   String get setupMoonbaseInstalling;
 
   /// Shown in the Moonbase dialog after the plugin installed, above a Restart Server button
   ///
   /// In en, this message translates to:
-  /// **'Moonbase is installed. It turns on when the server restarts, which stops anything playing right now.'**
+  /// **'t3cine server is installed. It turns on when the server restarts, which stops anything playing right now.'**
   String get setupMoonbaseInstalled;
 
   /// Shown while the server restarts after Moonbase was installed
   ///
   /// In en, this message translates to:
-  /// **'The server is restarting. Moonbase turns on once it\'s back.'**
+  /// **'The server is restarting. t3cine server turns on once it\'s back.'**
   String get setupMoonbaseRestarting;
 
   /// Moonbase dialog feature
@@ -29509,7 +29509,7 @@ abstract class AppLocalizations {
   /// Shown in the Moonbase dialog when installing or restarting failed
   ///
   /// In en, this message translates to:
-  /// **'Moonbase couldn\'t be installed. {error}'**
+  /// **'t3cine server couldn\'t be installed. {error}'**
   String setupMoonbaseInstallFailed(String error);
 
   /// Remote control hint at the bottom of the setup wizard on TVs
@@ -29665,7 +29665,7 @@ abstract class AppLocalizations {
   /// Shown under transcoded options when choosing the quality of an auto-download subscription
   ///
   /// In en, this message translates to:
-  /// **'Transcoded qualities only download while Moonfin is open. Original quality also downloads in the background.'**
+  /// **'Transcoded qualities only download while t3cine is open. Original quality also downloads in the background.'**
   String get autoDownloadTranscodedForegroundNote;
 
   /// Shown under a running transcoded download that a subscription queued
@@ -29677,7 +29677,7 @@ abstract class AppLocalizations {
   /// Short note next to a followed series in a transcoded quality
   ///
   /// In en, this message translates to:
-  /// **'Downloads only while Moonfin is open'**
+  /// **'Downloads only while t3cine is open'**
   String get autoDownloadForegroundOnly;
 
   /// Title of the quality sheet when it is opened to create an auto-download subscription
@@ -29713,7 +29713,7 @@ abstract class AppLocalizations {
   /// Explains the smart downloads switch, including that watched episodes are deleted
   ///
   /// In en, this message translates to:
-  /// **'When you finish an episode on any device, Moonfin downloads the next ones. Episodes it downloads are deleted once watched.'**
+  /// **'When you finish an episode on any device, t3cine downloads the next ones. Episodes it downloads are deleted once watched.'**
   String get smartDownloadsEnableDescription;
 
   /// Setting for how many unwatched episodes of a series stay downloaded after one is watched
@@ -29857,19 +29857,19 @@ abstract class AppLocalizations {
   /// Explains the background refresh setting
   ///
   /// In en, this message translates to:
-  /// **'Allow the system to check for new episodes periodically while Moonfin is closed'**
+  /// **'Allow the system to check for new episodes periodically while t3cine is closed'**
   String get autoDownloadBackgroundRefreshSubtitle;
 
   /// Shown when iOS forbids background refresh for the app
   ///
   /// In en, this message translates to:
-  /// **'Background App Refresh is disabled for Moonfin. Enable it in iOS Settings.'**
+  /// **'Background App Refresh is disabled for t3cine. Enable it in iOS Settings.'**
   String get autoDownloadBackgroundRefreshDenied;
 
   /// Shown when Android restricts the app from running in the background
   ///
   /// In en, this message translates to:
-  /// **'Background usage is restricted for Moonfin in Android Settings.'**
+  /// **'Background usage is restricted for t3cine in Android Settings.'**
   String get autoDownloadBackgroundRestrictedAndroid;
 
   /// Button that runs a subscription check immediately
@@ -30155,7 +30155,7 @@ abstract class AppLocalizations {
   /// Apple TV settings subtitle for the Top Shelf option
   ///
   /// In en, this message translates to:
-  /// **'What the Apple TV home screen shows above the Moonfin icon when it is selected. This setting stays on this device.'**
+  /// **'What the Apple TV home screen shows above the t3cine icon when it is selected. This setting stays on this device.'**
   String get topShelfDescription;
 
   /// Top Shelf option that shows a carousel of the newest items from the home screen's Latest rows
@@ -30167,7 +30167,7 @@ abstract class AppLocalizations {
   /// Top Shelf option that shows only the static Moonfin logo banner, nothing from the library
   ///
   /// In en, this message translates to:
-  /// **'Moonfin banner'**
+  /// **'t3cine banner'**
   String get topShelfAppBanner;
 
   /// iPhone playback setting that holds the picture back from the camera housing in landscape
@@ -30311,7 +30311,7 @@ abstract class AppLocalizations {
   /// Subtitle for the Settings Sync entry
   ///
   /// In en, this message translates to:
-  /// **'Moonbase plugin sync and customization profiles'**
+  /// **'t3cine server plugin sync and customization profiles'**
   String get settingsSyncSubtitle;
 
   /// Settings screen for the navigation bar style and buttons
@@ -30473,7 +30473,7 @@ abstract class AppLocalizations {
   /// Subtitle for the Services settings root entry
   ///
   /// In en, this message translates to:
-  /// **'Seerr and Achievement Badges'**
+  /// **'Requests and Achievement Badges'**
   String get settingsServicesSubtitle;
 
   /// Section header on the Account settings screen
@@ -30575,7 +30575,7 @@ abstract class AppLocalizations {
   /// Section header on the Seerr Lists settings screen for the Seerr rows shown on the home page
   ///
   /// In en, this message translates to:
-  /// **'Seerr Home Page Rows'**
+  /// **'Requests Home Page Rows'**
   String get settingsSeerrHomePageRowsSection;
 
   /// Section header on the Custom Rows settings screen over the rows the user already saved
@@ -31635,7 +31635,7 @@ abstract class AppLocalizations {
   /// Body of the dialog offering to add a Silo server natively instead of through its Jellyfin-compatible service
   ///
   /// In en, this message translates to:
-  /// **'This address is the Jellyfin-compatible service of {serverName}. Moonfin can connect to Silo directly at {address}, with Silo\'s own features.'**
+  /// **'This address is the Jellyfin-compatible service of {serverName}. t3cine can connect to Silo directly at {address}, with Silo\'s own features.'**
   String siloNativeOfferMessage(String serverName, String address);
 
   /// Button: add the Silo server through its native API
@@ -31653,13 +31653,13 @@ abstract class AppLocalizations {
   /// Shown when a Silo server no longer speaks the API this version of Moonfin uses (its API is newer)
   ///
   /// In en, this message translates to:
-  /// **'This Silo server needs a newer version of Moonfin. Update Moonfin to use it.'**
+  /// **'This Silo server needs a newer version of t3cine. Update t3cine to use it.'**
   String get siloAppUpdateRequired;
 
   /// Shown when a Silo server's API is older than the one this version of Moonfin uses
   ///
   /// In en, this message translates to:
-  /// **'This Silo server is too old for this version of Moonfin. Update Silo to use it.'**
+  /// **'This Silo server is too old for this version of t3cine. Update Silo to use it.'**
   String get siloServerUpdateRequired;
 
   /// Shown when Silo refuses a request because of too many attempts (HTTP 429) without saying how long to wait
@@ -31707,7 +31707,7 @@ abstract class AppLocalizations {
   /// Player message: the Silo server no longer speaks the playback protocol this version of Moonfin uses
   ///
   /// In en, this message translates to:
-  /// **'This Silo server needs a newer version of Moonfin to play.'**
+  /// **'This Silo server needs a newer version of t3cine to play.'**
   String get siloPlaybackUpdateRequired;
 
   /// Player message: an administrator ended this playback session on the Silo server
@@ -31845,7 +31845,7 @@ abstract class AppLocalizations {
   /// Explains what Unlink does on the RomM account screen
   ///
   /// In en, this message translates to:
-  /// **'Unlinking stops Moonfin from using your RomM key. The key stays in RomM until you remove it from your API tokens there.'**
+  /// **'Unlinking stops t3cine from using your RomM key. The key stays in RomM until you remove it from your API tokens there.'**
   String get rommUnlinkNote;
 
   /// Button that unlinks the user's RomM account
@@ -31869,7 +31869,7 @@ abstract class AppLocalizations {
   /// Error when the server couldn't reach RomM while linking
   ///
   /// In en, this message translates to:
-  /// **'Moonfin couldn\'t reach RomM. Try again in a moment.'**
+  /// **'t3cine couldn\'t reach RomM. Try again in a moment.'**
   String get rommUnreachable;
 
   /// Shown on the RomM account screen when the server has no RomM library
@@ -32483,7 +32483,7 @@ abstract class AppLocalizations {
   /// Calendar message when the server can't reach Sonarr and Radarr yet
   ///
   /// In en, this message translates to:
-  /// **'An admin needs to sign in to Seerr in Moonfin before the calendar can load.'**
+  /// **'An admin needs to sign in to Requests in t3cine before the calendar can load.'**
   String get calendarProblemNeedsSeerr;
 
   /// Calendar message when the server has no Sonarr or Radarr
@@ -32687,7 +32687,7 @@ abstract class AppLocalizations {
   /// Subtitle of the Request button calendar setting. Seerr is a product name
   ///
   /// In en, this message translates to:
-  /// **'Show the Seerr request button on missing movies and seasons'**
+  /// **'Show requests request button on missing movies and seasons'**
   String get calendarSettingsRequestButtonSubtitle;
 
   /// Calendar setting that offers the Remind me button
@@ -33407,13 +33407,13 @@ abstract class AppLocalizations {
   /// Line in the Android media notification that mirrors a video another device on the same account is playing. Moonfin is the app name
   ///
   /// In en, this message translates to:
-  /// **'Watching on Moonfin'**
+  /// **'Watching on t3cine'**
   String get remoteActivityWatching;
 
   /// Line in the Android media notification that mirrors music or an audiobook another device on the same account is playing. Moonfin is the app name
   ///
   /// In en, this message translates to:
-  /// **'Listening on Moonfin'**
+  /// **'Listening on t3cine'**
   String get remoteActivityListening;
 
   /// Apple TV video playback setting label for when clicks and swipes on the Siri Remote clickpad may jump through the video

@@ -1,6 +1,6 @@
 {
     "@@locale": "en",
-    "appTitle": "Moonfin",
+    "appTitle": "t3cine",
     "@appTitle": {
         "description": "The application title"
     },
@@ -334,7 +334,7 @@
     "@selectServer": {
         "description": "Button to navigate back to server selection"
     },
-    "appVersionFooter": "Moonfin version {version}",
+    "appVersionFooter": "t3cine version {version}",
     "@appVersionFooter": {
         "description": "App version shown in footer",
         "placeholders": {
@@ -408,7 +408,7 @@
     "@secureStorageUnavailable": {
         "description": "Dialog title when system keyring is inaccessible"
     },
-    "secureStorageUnavailableMessage": "Moonfin could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.",
+    "secureStorageUnavailableMessage": "t3cine could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.",
     "@secureStorageUnavailableMessage": {
         "description": "Explanation when secure storage is not available"
     },
@@ -493,11 +493,11 @@
     "@spotlightMoviesAndShows": {
         "description": "Subtitle of the spotlight similar and recommendations card"
     },
-    "spotlightSimilarSeerr": "Similar (Seerr)",
+    "spotlightSimilarSeerr": "Similar (Requests)",
     "@spotlightSimilarSeerr": {
         "description": "Header of the Seerr similar-titles section when it appears beside the library's own similar section"
     },
-    "spotlightRecommendationsSeerr": "Recommendations (Seerr)",
+    "spotlightRecommendationsSeerr": "Recommendations (Requests)",
     "@spotlightRecommendationsSeerr": {
         "description": "Header of the Seerr recommendations section when it appears in the Spotlight recommendations modal"
     },
@@ -712,11 +712,11 @@
     "@recommendationSystem": {
         "description": "Label for the Recommendation System setting"
     },
-    "recommendationSystemSubtitle": "Use the Moonfin Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb's Similarity Metrics. Note: Online recommendations require Seerr integration.",
+    "recommendationSystemSubtitle": "Use the t3cine Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb's Similarity Metrics. Note: Online recommendations require Requests integration.",
     "@recommendationSystemSubtitle": {
         "description": "Explanation under the recommendation system setting"
     },
-    "recommendationSystemMoonfin": "Moonfin Recommends",
+    "recommendationSystemMoonfin": "t3cine Recommends",
     "@recommendationSystemMoonfin": {
         "description": "Recommendation system option: Moonfin Recommends"
     },
@@ -736,7 +736,7 @@
     "@recommendationsApplyParentalRatingCap": {
         "description": "Label for the toggle that controls whether similar suggestions are capped by target media parental rating"
     },
-    "recommendationsApplyParentalRatingCapSubtitle": "Limit Moonfin Recommends suggestions by parental rating of target media",
+    "recommendationsApplyParentalRatingCapSubtitle": "Limit t3cine Recommends suggestions by parental rating of target media",
     "@recommendationsApplyParentalRatingCapSubtitle": {
         "description": "Explanation under the parental rating cap setting toggle"
     },
@@ -800,7 +800,7 @@
     "@appIconStarlight": {
         "description": "Name of an app icon with a white logo under a navy night sky with stars"
     },
-    "appIconAndroidCloses": "Moonfin will close to change its icon. Open it again from the new icon.",
+    "appIconAndroidCloses": "t3cine will close to change its icon. Open it again from the new icon.",
     "@appIconAndroidCloses": {
         "description": "Shown on Android before the app icon changes, because Android closes the app to switch its launcher icon"
     },
@@ -820,7 +820,7 @@
     "@interfaceLayout": {
         "description": "Setting to override which UI layout the app uses"
     },
-    "interfaceLayoutSubtitle": "Override the detected layout when this device is read wrong. Restart Moonfin for changes to take effect.",
+    "interfaceLayoutSubtitle": "Override the detected layout when this device is read wrong. Restart t3cine for changes to take effect.",
     "@interfaceLayoutSubtitle": {
         "description": "Subtitle for the interface layout setting"
     },
@@ -924,7 +924,7 @@
     "@customThemeTitle": {
         "description": "Title for the custom theme settings section"
     },
-    "customThemeSubtitle": "Custom themes alter visual elements across Moonfin. Choose one of these options to suit your style.",
+    "customThemeSubtitle": "Custom themes alter visual elements across t3cine. Choose one of these options to suit your style.",
     "@customThemeSubtitle": {
         "description": "Description under custom themes section"
     },
@@ -932,7 +932,7 @@
     "@keyboardStyle": {
         "description": "Label for the setting that picks how the on-screen keyboard looks, or whether the TV's own keyboard is used"
     },
-    "keyboardStyleDescription": "Native uses your TV's own keyboard. Classic is the original Moonfin keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.",
+    "keyboardStyleDescription": "Native uses your TV's own keyboard. Classic is the original t3cine keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.",
     "@keyboardStyleDescription": {
         "description": "Explanation under the keyboard style setting"
     },
@@ -976,11 +976,11 @@
     "@gamepadNavigationDescription": {
         "description": "Settings subtitle for the gamepad navigation switch"
     },
-    "themeMoonfin": "Moonfin",
+    "themeMoonfin": "t3cine",
     "@themeMoonfin": {
         "description": "Display name for the Moonfin theme"
     },
-    "themeMoonfinSubtitle": "The original clean Moonfin default.",
+    "themeMoonfinSubtitle": "The original clean t3cine default.",
     "@themeMoonfinSubtitle": {
         "description": "Preview description for the Moonfin theme"
     },
@@ -1097,7 +1097,7 @@
             }
         }
     },
-    "exitApp": "Exit Moonfin?",
+    "exitApp": "Exit t3cine?",
     "@exitApp": {
         "description": "Title of exit confirmation dialog"
     },
@@ -2775,7 +2775,7 @@
     "@shuffleAllMusic": {
         "description": "Car browse action that shuffles the whole music library"
     },
-    "carSignInPrompt": "Sign in to Moonfin on your phone",
+    "carSignInPrompt": "Sign in to t3cine on your phone",
     "@carSignInPrompt": {
         "description": "Shown in the car when no account is signed in"
     },
@@ -3266,7 +3266,7 @@
     "@shortcutToggleFullscreen": {
         "description": "F11 and Alt+Enter anywhere, F in the player"
     },
-    "shortcutQuit": "Quit Moonfin",
+    "shortcutQuit": "Quit t3cine",
     "@shortcutQuit": {
         "description": "What Ctrl+Q does on desktop"
     },
@@ -3492,7 +3492,7 @@
     "@bookReadingUnavailableTitle": {
         "description": "Title of the dialog shown on Apple TV when the user tries to open a book or comic, which tvOS has no reader for"
     },
-    "bookReadingUnavailableMessage": "Open it in Moonfin on a phone, tablet or computer to read it. Audiobooks still play here.",
+    "bookReadingUnavailableMessage": "Open it in t3cine on a phone, tablet or computer to read it. Audiobooks still play here.",
     "@bookReadingUnavailableMessage": {
         "description": "Body of the dialog shown on Apple TV when the user tries to open a book or comic"
     },
@@ -4110,11 +4110,11 @@
             }
         }
     },
-    "seerr": "Seerr",
+    "seerr": "Discover",
     "@seerr": {
         "description": "Seerr brand name"
     },
-    "seerrAccountType": "Seerr Account Type",
+    "seerrAccountType": "Requests Account Type",
     "@seerrAccountType": {
         "description": "Header for selecting Seerr authentication account type"
     },
@@ -4710,7 +4710,7 @@
     "@loadingAnimation": {
         "description": "Setting title for custom loading animation"
     },
-    "loadingAnimationDescription": "Customize the loading animations used throughout Moonfin",
+    "loadingAnimationDescription": "Customize the loading animations used throughout t3cine",
     "@loadingAnimationDescription": {
         "description": "Description for loading animation customization settings"
     },
@@ -4722,7 +4722,7 @@
     "@loadingAnimationImage": {
         "description": "Title for loading animation image selection"
     },
-    "loadingAnimationImageMoonfinLogo": "Moonfin Logo",
+    "loadingAnimationImageMoonfinLogo": "t3cine Logo",
     "@loadingAnimationImageMoonfinLogo": {
         "description": "Loading animation image option: Moonfin Logo"
     },
@@ -4738,7 +4738,7 @@
     "@loadingAnimationImageMoonPhases": {
         "description": "Loading animation image option: Moon Phases"
     },
-    "loadingAnimationImageMoonfinPhases": "Moonfin Phases",
+    "loadingAnimationImageMoonfinPhases": "t3cine Phases",
     "@loadingAnimationImageMoonfinPhases": {
         "description": "Loading animation image option: Moonfin Phases in brand gradient"
     },
@@ -4902,7 +4902,7 @@
     "@seasonalRow": {
         "description": "Name of the Home row that shows holiday movies"
     },
-    "seasonalRowDescription": "Show a row of holiday movies from your library, with Seerr suggestions when available.",
+    "seasonalRowDescription": "Show a row of holiday movies from your library, with Requests suggestions when available.",
     "@seasonalRowDescription": {
         "description": "Explains the seasonal Home row setting"
     },
@@ -5340,11 +5340,11 @@
     "@detailMetadataGenres": {
         "description": "Item label for genre tags in metadata row"
     },
-    "detailMetadataSeerrAvailability": "Seerr Availability",
+    "detailMetadataSeerrAvailability": "Requests Availability",
     "@detailMetadataSeerrAvailability": {
         "description": "Item label for Seerr request and availability badge in metadata row"
     },
-    "detailMetadataSeerrAvailabilitySubtitle": "Shows request and media availability status from Seerr",
+    "detailMetadataSeerrAvailabilitySubtitle": "Shows request and media availability status from Requests",
     "@detailMetadataSeerrAvailabilitySubtitle": {
         "description": "Subtitle explaining the Seerr availability metadata badge"
     },
@@ -6171,7 +6171,7 @@
     "@customMpvConfPath": {
         "description": "Setting for custom mpv.conf path"
     },
-    "notSetMpvConf": "Not set. Moonfin will try a default mpv.conf in app/data folders.",
+    "notSetMpvConf": "Not set. t3cine will try a default mpv.conf in app/data folders.",
     "@notSetMpvConf": {
         "description": "Description when no custom mpv.conf is set"
     },
@@ -6562,7 +6562,7 @@
     "@sdCard": {
         "description": "Download location option for a removable storage volume"
     },
-    "downloadLocationLimitedByAndroid": "Android only lets Moonfin write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.",
+    "downloadLocationLimitedByAndroid": "Android only lets t3cine write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.",
     "@downloadLocationLimitedByAndroid": {
         "description": "Note shown when the only download location Android allows is the default one"
     },
@@ -6674,7 +6674,7 @@
     "@navbarAlwaysExpanded": {
         "description": "Setting to keep every top navbar heading's text label visible at all times, tvOS-style"
     },
-    "showSeerrButton": "Show Seerr Button",
+    "showSeerrButton": "Show Requests Button",
     "@showSeerrButton": {
         "description": "Setting for showing Seerr button"
     },
@@ -6963,7 +6963,7 @@
     "@libraryVisibility": {
         "description": "Section title for library visibility"
     },
-    "libraryVisibilityDescription": "Toggle home page visibility per library. Restart Moonfin for changes to take effect.",
+    "libraryVisibilityDescription": "Toggle home page visibility per library. Restart t3cine for changes to take effect.",
     "@libraryVisibilityDescription": {
         "description": "Explanation shown on the library visibility settings screen"
     },
@@ -7052,7 +7052,7 @@
     "@peekHomeRowsDescription": {
         "description": "Description of the Peek Home Rows media bar setting"
     },
-    "mediaBarModeMoonfin": "Moonfin",
+    "mediaBarModeMoonfin": "t3cine",
     "@mediaBarModeMoonfin": {
         "description": "Media bar style option: Moonfin"
     },
@@ -7579,11 +7579,11 @@
     "@sleepAfterIdle": {
         "description": "TV setting for how long without a button press before the TV's own screensaver and sleep timer take over"
     },
-    "sleepAfterIdleDescriptionAndroid": "Close Moonfin after this long without a button press so your TV's own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.",
+    "sleepAfterIdleDescriptionAndroid": "Close t3cine after this long without a button press so your TV's own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.",
     "@sleepAfterIdleDescriptionAndroid": {
         "description": "Description under the Let TV Sleep After setting on Android TV, where the app closes"
     },
-    "sleepAfterIdleDescriptionAppleTv": "After this long without a button press, hand the screen back to your Apple TV's own screensaver and sleep setting. Moonfin stays open, so you pick up right where you left off.",
+    "sleepAfterIdleDescriptionAppleTv": "After this long without a button press, hand the screen back to your Apple TV's own screensaver and sleep setting. t3cine stays open, so you pick up right where you left off.",
     "@sleepAfterIdleDescriptionAppleTv": {
         "description": "Description under the Let TV Sleep After setting on Apple TV, where the app stays open"
     },
@@ -7644,7 +7644,7 @@
     "@screensaverBackdropBlack": {
         "description": "Screensaver backdrop: Black"
     },
-    "screensaverBackdropMoonfin": "Moonfin",
+    "screensaverBackdropMoonfin": "t3cine",
     "@screensaverBackdropMoonfin": {
         "description": "Screensaver backdrop: Moonfin"
     },
@@ -7664,7 +7664,7 @@
     "@screensaverAdditionalComponent": {
         "description": "Setting for screensaver additional component"
     },
-    "screensaverComponentMoonfinLogo": "Moonfin Logo",
+    "screensaverComponentMoonfinLogo": "t3cine Logo",
     "@screensaverComponentMoonfinLogo": {
         "description": "Screensaver component: Moonfin Logo"
     },
@@ -7831,7 +7831,7 @@
     "@pluginNotDetectedDescription": {
         "description": "Description when plugin is not detected"
     },
-    "moonbaseAddress": "Moonbase Address",
+    "moonbaseAddress": "t3cine server Address",
     "@moonbaseAddress": {
         "description": "Settings Sync screen on a Plex server: where the Moonbase companion service runs, since Plex can't run plugins. Left empty, the app looks next to the Plex server."
     },
@@ -7945,11 +7945,11 @@
     "@genresAndTags": {
         "description": "Button and dialog title for browsing a title's genres, networks and tags"
     },
-    "seerrDiscoveryRows": "Seerr Discovery Rows",
+    "seerrDiscoveryRows": "Requests Discovery Rows",
     "@seerrDiscoveryRows": {
         "description": "Subtitle shown under Seerr discovery home rows"
     },
-    "seerrDiscoverSliders": "Seerr Discover Sliders",
+    "seerrDiscoverSliders": "Requests Discover Sliders",
     "@seerrDiscoverSliders": {
         "description": "Seerr Lists heading for the sliders an admin set up on Seerr's discover page"
     },
@@ -7961,15 +7961,15 @@
     "@resetRowsToDefaults": {
         "description": "Tooltip for reset rows to defaults"
     },
-    "enableSeerr": "Enable Seerr",
+    "enableSeerr": "Enable Requests",
     "@enableSeerr": {
         "description": "Setting for enabling Seerr"
     },
-    "showSeerrInNavigation": "Show Seerr in navigation (requires server plugin)",
+    "showSeerrInNavigation": "Show Requests in navigation (requires server plugin)",
     "@showSeerrInNavigation": {
         "description": "Description for enable Seerr"
     },
-    "seerrUnavailable": "Unavailable because server plugin Seerr support is disabled.",
+    "seerrUnavailable": "Unavailable because server plugin Requests support is disabled.",
     "@seerrUnavailable": {
         "description": "Description when Seerr is unavailable"
     },
@@ -7989,11 +7989,11 @@
     "@showMissingCollectionItemsDesc": {
         "description": "Setting subtitle explaining that missing items will be included on Collection pages"
     },
-    "showSeerrAvailabilityBadges": "Show Seerr Availability Badges",
+    "showSeerrAvailabilityBadges": "Show Requests Availability Badges",
     "@showSeerrAvailabilityBadges": {
         "description": "Setting title for showing Seerr availability badges on posters across the app"
     },
-    "showSeerrAvailabilityBadgesDescription": "Show the Seerr status on posters and seasons across the app",
+    "showSeerrAvailabilityBadgesDescription": "Show requests status on posters and seasons across the app",
     "@showSeerrAvailabilityBadgesDescription": {
         "description": "Setting description for showing Seerr availability badges on posters across the app"
     },
@@ -8001,7 +8001,7 @@
     "@seerrBadgeStyle": {
         "description": "Setting title for how posters show their Seerr status"
     },
-    "seerrBadgeStyleDescription": "Badge puts Seerr's dot in a corner. Banner runs the status across the top of the poster.",
+    "seerrBadgeStyleDescription": "Badge puts Requests's dot in a corner. Banner runs the status across the top of the poster.",
     "@seerrBadgeStyleDescription": {
         "description": "Setting description for the Seerr badge style choices"
     },
@@ -8244,15 +8244,15 @@
             }
         }
     },
-    "discoverRows": "Seerr Discovery Page",
+    "discoverRows": "Requests Discovery Page",
     "@discoverRows": {
         "description": "Section title for discover rows"
     },
-    "discoverRowsDescriptionPlugin": "Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.",
+    "discoverRowsDescriptionPlugin": "Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.",
     "@discoverRowsDescriptionPlugin": {
         "description": "Description for discover rows with plugin"
     },
-    "discoverRowsDescription": "Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.",
+    "discoverRowsDescription": "Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.",
     "@discoverRowsDescription": {
         "description": "Description for discover rows without plugin"
     },
@@ -8285,7 +8285,7 @@
     "@sourceCode": {
         "description": "Link to source code"
     },
-    "sourceCodeUrl": "https://github.com/Moonfin-Client/Moonfin-Core",
+    "sourceCodeUrl": "https://github.com/tetresbr/t3cine-app",
     "@sourceCodeUrl": {
         "description": "Displayed source code repository URL"
     },
@@ -8578,7 +8578,7 @@
             }
         }
     },
-    "seerrSettings": "Seerr Settings",
+    "seerrSettings": "Requests Settings",
     "@seerrSettings": {
         "description": "Dialog title for Seerr browse settings"
     },
@@ -8610,7 +8610,7 @@
     "@cancelRequest4k": {
         "description": "Button/dialog title to cancel a 4K media request"
     },
-    "playInMoonfin": "Play in Moonfin",
+    "playInMoonfin": "Play in t3cine",
     "@playInMoonfin": {
         "description": "Button to play available media in Moonfin"
     },
@@ -8713,7 +8713,7 @@
     "@removeFailedRequestError": {
         "description": "Snackbar when deleting a failed Silo request fails for a reason other than the request changing"
     },
-    "itemNotFoundInLibrary": "Item not found in your Moonfin library",
+    "itemNotFoundInLibrary": "Item not found in your t3cine library",
     "@itemNotFoundInLibrary": {
         "description": "Snackbar when Seerr item cannot be found in Jellyfin"
     },
@@ -8789,7 +8789,7 @@
     "@seerrSeriesNoMatch": {
         "description": "Shown in the Seerr request dialog when the series has no TVDB id and Sonarr found no series to match it with"
     },
-    "seerrSeriesMatchFailed": "Sonarr couldn't find a match for this series, or couldn't be reached. Try again, or check the series on Seerr.",
+    "seerrSeriesMatchFailed": "Sonarr couldn't find a match for this series, or couldn't be reached. Try again, or check the series on Requests.",
     "@seerrSeriesMatchFailed": {
         "description": "Shown in the Seerr request dialog above a Retry button when looking up Sonarr's matches for a series with no TVDB id fails. Seerr reports a series Sonarr doesn't know and an unreachable Sonarr the same way, so the text covers both"
     },
@@ -9898,7 +9898,7 @@
         }
     },
     "adminServerRebootInProgress": "Server reboot in progress",
-    "adminServerRebootMessage": "Server reboot in progress, please restart Moonfin",
+    "adminServerRebootMessage": "Server reboot in progress, please restart t3cine",
     "adminActiveSessions": "Active Sessions",
     "adminSessionsLoadFailed": "Failed to load sessions",
     "adminNoActiveSessions": "No active sessions",
@@ -12449,9 +12449,9 @@
     "settingsShowFavoritesButtonInNavigation": "Show the favorites button in the navigation bar",
     "settingsShowLiveTvButtonInNavigation": "Show the Live TV button in the navigation bar when the server has a Live TV library",
     "settingsShowLibrariesButtonInNavigation": "Show the libraries button in the navigation bar",
-    "settingsShowSeerrButtonInNavigation": "Show the Seerr button in the navigation bar",
+    "settingsShowSeerrButtonInNavigation": "Show requests button in the navigation bar",
     "settingsAlwaysExpandNavbarLabels": "Always show text labels in the top navigation bar",
-    "settingsLibraryVisibilitySubtitle": "Toggle home page visibility per library. Restart Moonfin for changes to take effect.",
+    "settingsLibraryVisibilitySubtitle": "Toggle home page visibility per library. Restart t3cine for changes to take effect.",
     "settingsMediaBarAndLocalPreviews": "Media Bar & Local Previews",
     "settingsVisualOverlays": "Visual Overlays",
     "settingsSeasonalSurprise": "Seasonal Surprise",
@@ -12543,15 +12543,15 @@
     "settingsJoinDiscord": "Join Discord",
     "settingsJoinDiscordSubtitle": "Chat with the community",
     "settingsJoinTheDiscord": "Join the Discord",
-    "settingsSupportMoonfin": "Support Moonfin",
+    "settingsSupportMoonfin": "Support t3cine",
     "settingsSupportMoonfinSubtitle": "Donate a coffee to the developer",
     "settingsLegal": "LEGAL",
     "settingsLicenses": "Licenses",
     "settingsOpenSourceLicenseNotices": "Open-source license notices",
     "settingsPrivacyPolicy": "Privacy Policy",
-    "settingsPrivacyPolicySubtitle": "How Moonfin handles your data",
+    "settingsPrivacyPolicySubtitle": "How t3cine handles your data",
     "settingsCheckForUpdates": "Check for Updates",
-    "settingsCheckForUpdatesSubtitle": "Check for the latest Moonfin release",
+    "settingsCheckForUpdatesSubtitle": "Check for the latest t3cine release",
     "settingsBoth": "Both",
     "@settingsBoth": {
         "description": "Option label to show both progress bar and countdown timer on media segment countdown overlay"
@@ -12964,7 +12964,7 @@
         }
     },
     "themeEditor": "Theme Editor",
-    "themeEditorSubtitle": "Open the Moonfin Theme Editor in your browser",
+    "themeEditorSubtitle": "Open the t3cine Theme Editor in your browser",
     "homeScreen": "Home Screen",
     "bottomBar": "Bottom Bar",
     "homeRowsStyleClassic": "Classic",
@@ -13125,8 +13125,8 @@
     "displaySinceYouWatchedRows": "Display Since You Watched Rows",
     "displaySinceYouWatchedRowsSubtitle": "Show and customize Since You Watched rows in Home Sections.",
     "sinceYouWatchedSource": "Recommendation Source",
-    "sinceYouWatchedSourceDescription": "Choose recommendation source (Moonfin Recommends custom local algorithm, Server Recommends from your media server, or TMDb's similarity metrics. Note: Online recommendations require Seerr integration).",
-    "sinceYouWatchedSourceLocal": "Moonfin Recommends",
+    "sinceYouWatchedSourceDescription": "Choose recommendation source (t3cine Recommends custom local algorithm, Server Recommends from your media server, or TMDb's similarity metrics. Note: Online recommendations require Requests integration).",
+    "sinceYouWatchedSourceLocal": "t3cine Recommends",
     "sinceYouWatchedSourceServer": "Server Recommends",
     "sinceYouWatchedSourceOnline": "TMDb Similarity",
     "sinceYouWatchedSourceType": "Source Type",
@@ -13170,9 +13170,9 @@
     "tmdbRowsSorting": "TMDB Row Sorting",
     "tmdbRowsSortingDescription": "Sort TMDB rows by name, release date, rating, and more.",
     "tmdbRowsSortOrderDescription": "Sort TMDB rows in ascending or descending order.",
-    "seerrRowsSorting": "Seerr Row Sorting",
-    "seerrRowsSortingDescription": "Sort Seerr rows by name, release date, rating, and more.",
-    "seerrRowsSortOrderDescription": "Sort Seerr rows in ascending or descending order.",
+    "seerrRowsSorting": "Requests Row Sorting",
+    "seerrRowsSortingDescription": "Sort Requests rows by name, release date, rating, and more.",
+    "seerrRowsSortOrderDescription": "Sort Requests rows in ascending or descending order.",
     "externalRowSortDefault": "Default (List Order)",
     "externalRowSortName": "Name",
     "externalRowSortReleaseDate": "Release Date",
@@ -13240,7 +13240,7 @@
     "@hdrToneMapping": {
         "description": "Apple TV and Mac player setting that picks the screen's peak brightness so Moonfin tone maps brighter HDR10 video to it"
     },
-    "hdrToneMappingDescription": "Set this to your screen's peak brightness, and HDR10 titles mastered brighter get tone mapped to it in Moonfin instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.",
+    "hdrToneMappingDescription": "Set this to your screen's peak brightness, and HDR10 titles mastered brighter get tone mapped to it in t3cine instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.",
     "@hdrToneMappingDescription": {
         "description": "Description for the HDR tone mapping setting. HDR10, HDR10+, Dolby Vision, Dolby Atmos and Dolby Digital Plus are product names"
     },
@@ -13290,7 +13290,7 @@
     },
     "cadenceTipTitle": "Turn On Match Frame Rate",
     "cadenceTipMessage": "This video can't play smoothly at your TV's current refresh rate. On your Apple TV, open Settings > Video and Audio > Match Content and turn on Match Frame Rate.",
-    "cadenceTipSlowdownHint": "Or turn on Smooth 24 fps on a 60 Hz TV in Moonfin under Playback > Quality & Decoding.",
+    "cadenceTipSlowdownHint": "Or turn on Smooth 24 fps on a 60 Hz TV in t3cine under Playback > Quality & Decoding.",
     "useExternalPlayer": "Always Use External Player",
     "useExternalPlayerSubtitle": "Open video playback in your selected external app on Android TV.",
     "externalPlayerLiveTvOnly": "Live TV Only",
@@ -13358,12 +13358,12 @@
         "description": "Player toast shown when quick-toggling subtitles on media with no subtitle tracks"
     },
     "webDiagnostics": "Web diagnostics",
-    "webDiagnosticsTitle": "Moonfin Web Diagnostics",
+    "webDiagnosticsTitle": "t3cine Web Diagnostics",
     "webDiagnosticsIntro": "Use this page to diagnose browser connectivity issues (CORS, mixed content, and discovery settings).",
     "webDiagnosticsDetectedMixedContentFailure": "Detected Mixed-Content Failure",
     "webDiagnosticsDetectedCorsPreflightFailure": "Detected CORS/Preflight Failure",
-    "webDiagnosticsMixedContentFailureBody": "Moonfin detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.",
-    "webDiagnosticsCorsFailureBody": "Moonfin detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.",
+    "webDiagnosticsMixedContentFailureBody": "t3cine detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.",
+    "webDiagnosticsCorsFailureBody": "t3cine detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.",
     "webDiagnosticsTargetUrl": "Target URL: {url}",
     "@webDiagnosticsTargetUrl": {
         "description": "Target URL shown in diagnostics summary",
@@ -13393,7 +13393,7 @@
     "notConfigured": "not configured",
     "webDiagnosticsMixedContent": "Mixed Content",
     "webDiagnosticsMixedContentDetected": "This page is loaded over HTTPS, but one or more configured URLs are HTTP. Browsers block HTTPS pages from calling HTTP APIs.",
-    "webDiagnosticsMixedContentFix": "Fix: serve your media server or proxy endpoint via HTTPS, or load Moonfin over HTTP on trusted local networks only.",
+    "webDiagnosticsMixedContentFix": "Fix: serve your media server or proxy endpoint via HTTPS, or load t3cine over HTTP on trusted local networks only.",
     "webDiagnosticsNoMixedContentDetected": "No obvious mixed-content configuration detected from current runtime settings.",
     "webDiagnosticsCorsChecklist": "CORS Checklist",
     "webDiagnosticsCorsChecklistItem1": "• Allow the browser origin in Access-Control-Allow-Origin.",
@@ -13426,8 +13426,8 @@
     "recentlyReleasedEpisodes": "Recently Released Episodes",
     "watchAgain": "Watch Again",
     "guestAppearances": "Guest Appearances",
-    "appearancesSeerr": "Appearances (Seerr)",
-    "crewContributionsSeerr": "Crew Contributions (Seerr)",
+    "appearancesSeerr": "Appearances (Requests)",
+    "crewContributionsSeerr": "Crew Contributions (Requests)",
     "personWebsite": "Official website",
     "@personWebsite": {
         "description": "Tooltip for the button on a person page that opens their own website"
@@ -13614,7 +13614,7 @@
     "@watchPartyStartWith": {
         "description": "Setting on Jellyfin that picks what kind of party the user starts: a Moonbase Watch Party or a SyncPlay group"
     },
-    "watchPartyServiceMoonbaseHint": "Chat, reactions and voting. Runs on Moonbase.",
+    "watchPartyServiceMoonbaseHint": "Chat, reactions and voting. Runs on t3cine server.",
     "@watchPartyServiceMoonbaseHint": {
         "description": "Line under the Watch Party choice of the Start parties with setting"
     },
@@ -13671,7 +13671,7 @@
     "@watchPartyRoomsEmpty": {
         "description": "Empty room list on the Watch Parties screen"
     },
-    "watchPartyPasteHint": "Pasting an invite link here works too. On a phone, the link opens Moonfin straight into the party.",
+    "watchPartyPasteHint": "Pasting an invite link here works too. On a phone, the link opens t3cine straight into the party.",
     "@watchPartyPasteHint": {
         "description": "Hint under the room code field on the Watch Parties screen"
     },
@@ -13701,11 +13701,11 @@
     "@watchPartyVotingNow": {
         "description": "Room card line: the lobby is voting on what to watch"
     },
-    "watchPartyNeedsMoonbase": "Watch Parties need Moonbase on this server",
+    "watchPartyNeedsMoonbase": "Watch Parties need t3cine server on this server",
     "@watchPartyNeedsMoonbase": {
         "description": "Title when the server has no Moonbase plugin to host watch parties"
     },
-    "watchPartyNeedsMoonbaseHint": "Ask whoever runs the server to install the Moonbase plugin. On Jellyfin, SyncPlay still works without it.",
+    "watchPartyNeedsMoonbaseHint": "Ask whoever runs the server to install the server plugin. On Jellyfin, SyncPlay still works without it.",
     "@watchPartyNeedsMoonbaseHint": {
         "description": "Body under the Watch Parties need Moonbase title"
     },
@@ -13737,7 +13737,7 @@
     "@watchPartyYours": {
         "description": "Title of the lobby and party controls"
     },
-    "watchPartyInviteHint": "Paste it in any chat. It opens a page on this server with an Open in Moonfin button.",
+    "watchPartyInviteHint": "Paste it in any chat. It opens a page on this server with an Open in t3cine button.",
     "@watchPartyInviteHint": {
         "description": "Hint under Copy invite link in the lobby"
     },
@@ -15637,7 +15637,7 @@
     "@impellerRendering": {
         "description": "Title of the setting that selects the Flutter rendering engine (Impeller vs. legacy)."
     },
-    "impellerRenderingSubtitle": "Impeller is Flutter's modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart Moonfin to apply.",
+    "impellerRenderingSubtitle": "Impeller is Flutter's modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart t3cine to apply.",
     "@impellerRenderingSubtitle": {
         "description": "Explanatory description under the rendering engine setting."
     },
@@ -15648,7 +15648,7 @@
     "@impellerRestartTitle": {
         "description": "Title of the dialog shown after changing the rendering engine."
     },
-    "impellerRestartMessage": "Moonfin needs to restart to change the rendering engine. Close the app now, then reopen it to apply.",
+    "impellerRestartMessage": "t3cine needs to restart to change the rendering engine. Close the app now, then reopen it to apply.",
     "@impellerRestartMessage": {
         "description": "Body of the dialog shown after changing the rendering engine."
     },
@@ -16021,7 +16021,7 @@
     "@clearFilters": {
         "description": "Action that turns every library filter back off."
     },
-    "seerrShortcutsRow": "Seerr Browse",
+    "seerrShortcutsRow": "Requests Browse",
     "@seerrShortcutsRow": {
         "description": "Title of the Seerr shortcuts row that jumps to Discover, Movies, Series, Requests and Issues."
     },
@@ -16524,7 +16524,7 @@
     "@setupTourMoreHeader": {
         "description": "Heading of the closing setup screen block that lists features found in settings"
     },
-    "setupTourBulletRequests": "Seerr requests",
+    "setupTourBulletRequests": "Requests requests",
     "@setupTourBulletRequests": {
         "description": "Bullet on the closing setup screen for the Seerr request feature"
     },
@@ -16556,15 +16556,15 @@
     "@setupCurrent": {
         "description": "Tag beside the option that is chosen right now in a setup wizard list"
     },
-    "setupMoonbaseTitle": "Add Moonbase to your server",
+    "setupMoonbaseTitle": "Add t3cine server to your server",
     "@setupMoonbaseTitle": {
         "description": "Row on the last setup wizard step that opens the Moonbase server plugin dialog"
     },
-    "setupMoonbaseHint": "A free server plugin that unlocks more of Moonfin",
+    "setupMoonbaseHint": "A free server plugin that unlocks more of t3cine",
     "@setupMoonbaseHint": {
         "description": "Line under the Moonbase row on the last setup wizard step"
     },
-    "setupMoonbaseIntro": "Moonbase is free and runs on your server. With it, Moonfin gets:",
+    "setupMoonbaseIntro": "t3cine server is free and runs on your server. With it, t3cine gets:",
     "@setupMoonbaseIntro": {
         "description": "First line of the Moonbase dialog, followed by a list of features"
     },
@@ -16576,15 +16576,15 @@
     "@setupMoonbaseManualSteps": {
         "description": "Moonbase dialog line for admins of servers the app can't install it on, above a QR code or link to the install steps"
     },
-    "setupMoonbaseInstalling": "Installing Moonbase...",
+    "setupMoonbaseInstalling": "Installing t3cine server...",
     "@setupMoonbaseInstalling": {
         "description": "Shown in the Moonbase dialog while the plugin installs"
     },
-    "setupMoonbaseInstalled": "Moonbase is installed. It turns on when the server restarts, which stops anything playing right now.",
+    "setupMoonbaseInstalled": "t3cine server is installed. It turns on when the server restarts, which stops anything playing right now.",
     "@setupMoonbaseInstalled": {
         "description": "Shown in the Moonbase dialog after the plugin installed, above a Restart Server button"
     },
-    "setupMoonbaseRestarting": "The server is restarting. Moonbase turns on once it's back.",
+    "setupMoonbaseRestarting": "The server is restarting. t3cine server turns on once it's back.",
     "@setupMoonbaseRestarting": {
         "description": "Shown while the server restarts after Moonbase was installed"
     },
@@ -16616,7 +16616,7 @@
     "@moonbaseFeatureMessages": {
         "description": "Moonbase dialog feature"
     },
-    "setupMoonbaseInstallFailed": "Moonbase couldn't be installed. {error}",
+    "setupMoonbaseInstallFailed": "t3cine server couldn't be installed. {error}",
     "@setupMoonbaseInstallFailed": {
         "description": "Shown in the Moonbase dialog when installing or restarting failed",
         "placeholders": {
@@ -16735,7 +16735,7 @@
             }
         }
     },
-    "autoDownloadTranscodedForegroundNote": "Transcoded qualities only download while Moonfin is open. Original quality also downloads in the background.",
+    "autoDownloadTranscodedForegroundNote": "Transcoded qualities only download while t3cine is open. Original quality also downloads in the background.",
     "@autoDownloadTranscodedForegroundNote": {
         "description": "Shown under transcoded options when choosing the quality of an auto-download subscription"
     },
@@ -16743,7 +16743,7 @@
     "@autoDownloadTranscodedRunningNote": {
         "description": "Shown under a running transcoded download that a subscription queued"
     },
-    "autoDownloadForegroundOnly": "Downloads only while Moonfin is open",
+    "autoDownloadForegroundOnly": "Downloads only while t3cine is open",
     "@autoDownloadForegroundOnly": {
         "description": "Short note next to a followed series in a transcoded quality"
     },
@@ -16777,7 +16777,7 @@
     "@smartDownloadsEnable": {
         "description": "Switch that swaps a watched downloaded episode for the next episodes of the series"
     },
-    "smartDownloadsEnableDescription": "When you finish an episode on any device, Moonfin downloads the next ones. Episodes it downloads are deleted once watched.",
+    "smartDownloadsEnableDescription": "When you finish an episode on any device, t3cine downloads the next ones. Episodes it downloads are deleted once watched.",
     "@smartDownloadsEnableDescription": {
         "description": "Explains the smart downloads switch, including that watched episodes are deleted"
     },
@@ -16883,15 +16883,15 @@
     "@autoDownloadBackgroundRefresh": {
         "description": "Setting that lets the system wake the app to check for new episodes"
     },
-    "autoDownloadBackgroundRefreshSubtitle": "Allow the system to check for new episodes periodically while Moonfin is closed",
+    "autoDownloadBackgroundRefreshSubtitle": "Allow the system to check for new episodes periodically while t3cine is closed",
     "@autoDownloadBackgroundRefreshSubtitle": {
         "description": "Explains the background refresh setting"
     },
-    "autoDownloadBackgroundRefreshDenied": "Background App Refresh is disabled for Moonfin. Enable it in iOS Settings.",
+    "autoDownloadBackgroundRefreshDenied": "Background App Refresh is disabled for t3cine. Enable it in iOS Settings.",
     "@autoDownloadBackgroundRefreshDenied": {
         "description": "Shown when iOS forbids background refresh for the app"
     },
-    "autoDownloadBackgroundRestrictedAndroid": "Background usage is restricted for Moonfin in Android Settings.",
+    "autoDownloadBackgroundRestrictedAndroid": "Background usage is restricted for t3cine in Android Settings.",
     "@autoDownloadBackgroundRestrictedAndroid": {
         "description": "Shown when Android restricts the app from running in the background"
     },
@@ -17177,7 +17177,7 @@
     "@topShelf": {
         "description": "Apple TV settings label for what the tvOS home screen shows above the Moonfin icon. Top Shelf is Apple's name for that area"
     },
-    "topShelfDescription": "What the Apple TV home screen shows above the Moonfin icon when it is selected. This setting stays on this device.",
+    "topShelfDescription": "What the Apple TV home screen shows above the t3cine icon when it is selected. This setting stays on this device.",
     "@topShelfDescription": {
         "description": "Apple TV settings subtitle for the Top Shelf option"
     },
@@ -17185,7 +17185,7 @@
     "@topShelfLatestMedia": {
         "description": "Top Shelf option that shows a carousel of the newest items from the home screen's Latest rows"
     },
-    "topShelfAppBanner": "Moonfin banner",
+    "topShelfAppBanner": "t3cine banner",
     "@topShelfAppBanner": {
         "description": "Top Shelf option that shows only the static Moonfin logo banner, nothing from the library"
     },
@@ -17275,7 +17275,7 @@
     "@settingsSync": {
         "description": "Settings screen for syncing settings through the Moonbase plugin"
     },
-    "settingsSyncSubtitle": "Moonbase plugin sync and customization profiles",
+    "settingsSyncSubtitle": "t3cine server plugin sync and customization profiles",
     "@settingsSyncSubtitle": {
         "description": "Subtitle for the Settings Sync entry"
     },
@@ -17383,7 +17383,7 @@
     "@settingsStorageSubtitle": {
         "description": "Subtitle for the Storage & Downloads settings root entry"
     },
-    "settingsServicesSubtitle": "Seerr and Achievement Badges",
+    "settingsServicesSubtitle": "Requests and Achievement Badges",
     "@settingsServicesSubtitle": {
         "description": "Subtitle for the Services settings root entry"
     },
@@ -17451,7 +17451,7 @@
     "@settingsPassthroughSettingsSection": {
         "description": "Section header on the Audio settings screen for the per-codec passthrough switches"
     },
-    "settingsSeerrHomePageRowsSection": "Seerr Home Page Rows",
+    "settingsSeerrHomePageRowsSection": "Requests Home Page Rows",
     "@settingsSeerrHomePageRowsSection": {
         "description": "Section header on the Seerr Lists settings screen for the Seerr rows shown on the home page"
     },
@@ -18376,7 +18376,7 @@
     "@siloNativeOfferTitle": {
         "description": "Title of the dialog shown when the address being added is Silo's Jellyfin-compatible service and Silo's own API answers on another port of the same host"
     },
-    "siloNativeOfferMessage": "This address is the Jellyfin-compatible service of {serverName}. Moonfin can connect to Silo directly at {address}, with Silo's own features.",
+    "siloNativeOfferMessage": "This address is the Jellyfin-compatible service of {serverName}. t3cine can connect to Silo directly at {address}, with Silo's own features.",
     "@siloNativeOfferMessage": {
         "description": "Body of the dialog offering to add a Silo server natively instead of through its Jellyfin-compatible service",
         "placeholders": {
@@ -18396,11 +18396,11 @@
     "@siloNativeOfferKeep": {
         "description": "Button: add the address as a Jellyfin server, as entered"
     },
-    "siloAppUpdateRequired": "This Silo server needs a newer version of Moonfin. Update Moonfin to use it.",
+    "siloAppUpdateRequired": "This Silo server needs a newer version of t3cine. Update t3cine to use it.",
     "@siloAppUpdateRequired": {
         "description": "Shown when a Silo server no longer speaks the API this version of Moonfin uses (its API is newer)"
     },
-    "siloServerUpdateRequired": "This Silo server is too old for this version of Moonfin. Update Silo to use it.",
+    "siloServerUpdateRequired": "This Silo server is too old for this version of t3cine. Update Silo to use it.",
     "@siloServerUpdateRequired": {
         "description": "Shown when a Silo server's API is older than the one this version of Moonfin uses"
     },
@@ -18452,7 +18452,7 @@
     "@siloPlaybackUnavailable": {
         "description": "Player message: the Silo server has playback switched off for this account"
     },
-    "siloPlaybackUpdateRequired": "This Silo server needs a newer version of Moonfin to play.",
+    "siloPlaybackUpdateRequired": "This Silo server needs a newer version of t3cine to play.",
     "@siloPlaybackUpdateRequired": {
         "description": "Player message: the Silo server no longer speaks the playback protocol this version of Moonfin uses"
     },
@@ -18574,7 +18574,7 @@
     "@rommLinked": {
         "description": "Shown when the user's RomM account is linked and the server sent no user name"
     },
-    "rommUnlinkNote": "Unlinking stops Moonfin from using your RomM key. The key stays in RomM until you remove it from your API tokens there.",
+    "rommUnlinkNote": "Unlinking stops t3cine from using your RomM key. The key stays in RomM until you remove it from your API tokens there.",
     "@rommUnlinkNote": {
         "description": "Explains what Unlink does on the RomM account screen"
     },
@@ -18590,7 +18590,7 @@
     "@rommLinkDenied": {
         "description": "Error when the user declined the RomM link request"
     },
-    "rommUnreachable": "Moonfin couldn't reach RomM. Try again in a moment.",
+    "rommUnreachable": "t3cine couldn't reach RomM. Try again in a moment.",
     "@rommUnreachable": {
         "description": "Error when the server couldn't reach RomM while linking"
     },
@@ -19119,7 +19119,7 @@
     "@calendarProblemAdminsOnly": {
         "description": "Calendar message when the server admin keeps the calendar to admins"
     },
-    "calendarProblemNeedsSeerr": "An admin needs to sign in to Seerr in Moonfin before the calendar can load.",
+    "calendarProblemNeedsSeerr": "An admin needs to sign in to Requests in t3cine before the calendar can load.",
     "@calendarProblemNeedsSeerr": {
         "description": "Calendar message when the server can't reach Sonarr and Radarr yet"
     },
@@ -19255,7 +19255,7 @@
     "@calendarSettingsRequestButton": {
         "description": "Calendar setting that shows the request button on missing titles"
     },
-    "calendarSettingsRequestButtonSubtitle": "Show the Seerr request button on missing movies and seasons",
+    "calendarSettingsRequestButtonSubtitle": "Show requests request button on missing movies and seasons",
     "@calendarSettingsRequestButtonSubtitle": {
         "description": "Subtitle of the Request button calendar setting. Seerr is a product name"
     },
@@ -19755,11 +19755,11 @@
     "@remoteMediaNotificationSubtitle": {
         "description": "Subtitle for the remote playback notification toggle in General settings on Android mobile"
     },
-    "remoteActivityWatching": "Watching on Moonfin",
+    "remoteActivityWatching": "Watching on t3cine",
     "@remoteActivityWatching": {
         "description": "Line in the Android media notification that mirrors a video another device on the same account is playing. Moonfin is the app name"
     },
-    "remoteActivityListening": "Listening on Moonfin",
+    "remoteActivityListening": "Listening on t3cine",
     "@remoteActivityListening": {
         "description": "Line in the Android media notification that mirrors music or an audiobook another device on the same account is playing. Moonfin is the app name"
     },

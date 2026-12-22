@@ -1,0 +1,54 @@
+# t3cine-app — guia para agentes
+
+Fork do [Moonfin](https://github.com/Moonfin-Client/Moonfin-Core) (GPL-3.0) para os amigos do t3cine (Jellyfin no
+mini-PC do dono). **Só Android** (telemóvel e Android TV, um APK). Projeto pessoal: sem review-pr / update-bruno.
+Texto para o utilizador em **pt-PT**. O painel que gere amigos e pagamentos é `tetresbr/t3cine-painel`.
+
+## Decisões (2026-12-22)
+- Pacote `pt.t3cine.app`, nome "t3cine": instala-se ao lado do Moonfin. Versão própria (1.0.0) com a base Moonfin em
+  `T3cine.versaoMoonfin`, mostrada no "Sobre" com a licença e o link para este repositório (público por causa da GPL).
+- Só liga a `https://t3cine.duckdns.org` (`lib/t3cine/servidor_t3cine.dart` substitui a escolha de servidor; build de
+  teste com `--dart-define=T3CINE_SERVER=...`). Sem assistente inicial.
+- **Ecrã inicial fixo** (`T3cine.ecraFixo`, `T3cine.seccoes`): sem barra de destaques; uma linha "continuar / começar
+  a ver" (a meio → próximo episódio → o que chegou e nunca começou, `T3cinePorComecar`, cada série uma vez) e as
+  sugestões para pedir (em alta, séries populares). As definições do ecrã inicial e do ícone estão escondidas.
+- Topo: "t3cine" + etiqueta da subscrição (`lib/t3cine/estado_conta.dart`) lida em `/conta/estado` do painel com o
+  token de sessão do Jellyfin: "Ativa até dd/mm", amarela a ≤ 3 dias, vermelha no último dia; admins sem etiqueta;
+  nunca o valor.
+- **Nunca "Seerr"/"Moonfin"/"Moonbase" à vista**: `branding/marca_textos.py` reescreve en/pt/pt_PT/pt_BR (pedidos,
+  Descobrir, t3cine) e `test/t3cine` falha se aparecer algum. Exceção: o texto da pasta real `Downloads/Moonfin`.
+- Sem Firebase (o projeto do Moonfin só conhece o pacote dele) → sem push; as mensagens do painel aparecem ao abrir a app.
+- Versões novas: `versao.json` no mini-PC (não o GitHub do Moonfin), a app oferece-se para instalar.
+- Atualizar com o Moonfin só nas versões principais ou a pedido do dono.
+
+## Marca
+`branding/gerar.py <pasta> [--instalar]` (Pillow + fontTools, Inter) gera ícone "t3" âmbar #F5B841 sobre #0D0E12,
+banner da TV, arranque e logótipos, com os nomes de ficheiro do Moonfin (`ic_launcher*`, `moonfin_tv_banner.png`,
+`assets/images/splash.png`, `logo_and_text.png`, `assets/icons/moonfin.png`, `moonfin_logo.svg`).
+
+## Alterações ao Moonfin
+Todas marcadas com `t3cine:` (procurar com `grep -rn "t3cine:" lib android`). Código próprio em `lib/t3cine/`.
+
+## Compilar
+- Flutter 3.47.9 em `~/.local/opt/flutter`, SDK Android em `~/Android/Sdk` (NDK 28.2.13676358, cmake 3.22.1).
+- Chave: `~/.config/t3cine-app/{t3cine.jks,keystore.properties}` (ou `T3CINE_KEYS`); cópia no mini-PC em
+  `~/.config/t3cine-app` (backup diário home-server). **Sem ela o build de release falha de propósito.** Perdê-la
+  obriga todos a desinstalar.
+```bash
+export ANDROID_HOME=$HOME/Android/Sdk PATH=$HOME/.local/opt/flutter/bin:$PATH
+flutter build apk --release --flavor mobile --dart-define=DISTRIBUTION_CHANNEL=apk
+distribuir/publicar.sh            # APK + versao.json + página em https://t3cine.duckdns.org/app/
+```
+Subir a versão em `pubspec.yaml` (`1.0.1+101`, o número depois do + sobe sempre) antes de publicar.
+
+## Testes
+Os testes no anfitrião precisam de um `clang` (hooks nativos); sem o pacote do sistema serve um invólucro do
+`ziglang` (`python -m ziglang cc`) no PATH.
+```bash
+flutter test test/t3cine                                     # partes da t3cine
+flutter test --dart-define=T3CINE_ECRA_FIXO=false <testes>   # testes do Moonfin (o ecrã fixo parte os do ecrã configurável)
+```
+
+## Juntar uma versão nova do Moonfin
+`git fetch upstream --tags && git merge <tag>`; resolver conflitos nas linhas `t3cine:`; correr
+`branding/marca_textos.py` e `flutter gen-l10n`; atualizar `T3cine.versaoMoonfin`; testes; build; publicar.

@@ -279,6 +279,26 @@ class RowDataSource {
     return row.copyWith(items: enrichedItems);
   }
 
+  /// t3cine: filmes e séries da biblioteca que a pessoa ainda não começou,
+  /// do que chegou há menos tempo para o mais antigo.
+  Future<HomeRow> loadPorComecar(String serverId) async {
+    final response = await _getItemsWithFallback(
+      includeItemTypes: const ['Movie', 'Series'],
+      filters: const ['IsUnplayed'],
+      sortBy: 'DateCreated',
+      sortOrder: 'Descending',
+      recursive: true,
+      limit: _defaultLimit,
+    );
+    return _buildRow(
+      id: 'porComecar',
+      title: _l10n.continueWatching,
+      response: response,
+      serverId: serverId,
+      rowType: HomeRowType.resume,
+    );
+  }
+
   Future<HomeRow> loadResumeRelaxed(String serverId) async {
     final response = await getResumeItemsRelaxed(
       mediaTypes: 'Video',

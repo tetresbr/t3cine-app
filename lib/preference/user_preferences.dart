@@ -21,6 +21,7 @@ import 'home_section_config.dart';
 import 'media_bar_style.dart';
 import 'preference_constants.dart';
 import 'seerr_row_config.dart';
+import '../t3cine/t3cine.dart';
 
 class UserPreferences extends ChangeNotifier {
   static const _lastServerIdPreferenceKey = 'pref_last_server_id';
@@ -2493,14 +2494,16 @@ class UserPreferences extends ChangeNotifier {
 
   /// Kids Mode has no media bar, so Home leads with the tiles. Settings and
   /// the profile push keep reading the stored mode.
+  // t3cine: sem barra de destaques no topo do ecrã inicial.
   String get effectiveMediaBarMode =>
-      get(kidsModeEnabled) ? mediaBarModeOff : get(mediaBarMode);
+      T3cine.ecraFixo || get(kidsModeEnabled) ? mediaBarModeOff : get(mediaBarMode);
 
   /// Kids Mode shows the two as one row whatever the account chose for itself.
   /// Apart they read as two separate places to carry on from, which is a
   /// distinction that means nothing to a child.
+  // t3cine: continuar e a seguir numa só linha.
   bool get effectiveMergeContinueWatchingNextUp =>
-      get(kidsModeEnabled) || get(mergeContinueWatchingNextUp);
+      T3cine.ecraFixo || get(kidsModeEnabled) || get(mergeContinueWatchingNextUp);
 
   /// Merging needs every server's libraries listed in the first place.
   bool get effectiveMergeLibrariesByType =>
@@ -4497,6 +4500,7 @@ class UserPreferences extends ChangeNotifier {
   /// Ordered list of all enabled section configs (builtin + plugin dynamic).
   /// Built-in `none` entries are filtered out.
   List<HomeSectionConfig> get activeHomeSectionConfigs {
+    if (T3cine.ecraFixo) return T3cine.seccoes; // t3cine: ecrã inicial fixo
     final enabled = homeSectionsConfig.where((c) => c.enabled).toList()
       ..sort((a, b) => a.order.compareTo(b.order));
     return _forKidsMode(
@@ -4976,7 +4980,7 @@ class UserPreferences extends ChangeNotifier {
 
   static final seerrEnabled = Preference(
     key: 'seerr_enabled',
-    defaultValue: false,
+    defaultValue: T3cine.ecraFixo, // t3cine: pedidos ligados de origem
   );
 
   static final seerrShowMissingCollectionItems = Preference(

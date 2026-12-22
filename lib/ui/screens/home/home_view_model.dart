@@ -56,6 +56,8 @@ import '../../navigation/app_router.dart' show PlayerRouteObserver;
 import 'external_row_sort.dart';
 import 'home_row_source.dart';
 import 'seerr_row_loader.dart';
+import '../../../t3cine/t3cine.dart';
+import '../../../t3cine/por_comecar.dart';
 
 class HomeViewModel extends ChangeNotifier implements HomeRowSource {
   /// Cards in a merged row, matching what a single library row shows.
@@ -501,7 +503,7 @@ class HomeViewModel extends ChangeNotifier implements HomeRowSource {
                             c.pluginSource ==
                                 HomeSectionPluginSource.playlists))) &&
                 (showAudioRows || !_isAudioSectionType(c.type)) &&
-                (!_isSeerrSectionType(c.type) || (showSeerrRows && seerrPrefs.isSeerrHomeRowEnabled(c.type))) &&
+                (!_isSeerrSectionType(c.type) || (showSeerrRows && (T3cine.ecraFixo || seerrPrefs.isSeerrHomeRowEnabled(c.type)))) &&
                 (showSeerrRows || !isSeerrSliderSection(c)) &&
                 externalRowShown(c.type) &&
                 (c.type.sinceYouWatchedRow == 0 || (showSinceYouWatched && c.type.sinceYouWatchedRow <= sinceYouWatchedNum)) &&
@@ -2599,7 +2601,15 @@ class HomeViewModel extends ChangeNotifier implements HomeRowSource {
             'next up',
             () => _dataSource.loadNextUp(_serverId),
           );
-          _applyMergedResumeRows(await resumeFuture, await nextUpFuture);
+          // t3cine: no fim da linha, o que chegou e ainda não começou.
+          final porComecarFuture = T3cine.ecraFixo
+              ? _loadRowOrNull('por começar', () => _dataSource.loadPorComecar(_serverId))
+              : Future<HomeRow?>.value();
+          _applyMergedResumeRows(
+            await resumeFuture,
+            await nextUpFuture,
+            porComecar: await porComecarFuture,
+          );
         }
       } catch (e) {
         debugPrint('[Home] Merged resume and next up load failed: $e');
@@ -2661,13 +2671,21 @@ class HomeViewModel extends ChangeNotifier implements HomeRowSource {
 
   /// Merges a fresh first page of Continue Watching and Next Up into the
   /// resume row, deduped the way [appendNewArrivals] does it.
-  void _applyMergedResumeRows(HomeRow? resumeRow, HomeRow? nextUpRow) {
-    if (resumeRow == null && nextUpRow == null) return;
+  void _applyMergedResumeRows(
+    HomeRow? resumeRow,
+    HomeRow? nextUpRow, {
+    HomeRow? porComecar,
+  }) {
+    if (resumeRow == null && nextUpRow == null && porComecar == null) return;
     _updateIosWidget(playbackOnly: true);
-    final sorted = appendNewArrivals(const [], [
+    final emCurso = appendNewArrivals(const [], [
       ..._prefs.filterContinueWatching(resumeRow?.items ?? const []),
       ..._prefs.filterNextUp(nextUpRow?.items ?? const []),
     ]);
+    final sorted = [
+      ...emCurso,
+      ...T3cinePorComecar.semRepetir(emCurso, porComecar?.items ?? const []),
+    ];
     final existing = _rows.firstWhereOrNull((r) => r.id == 'resume');
     if (existing != null &&
         keepsPagedRow(

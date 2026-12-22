@@ -72,6 +72,7 @@ class _AppearanceScreenState extends State<_AppearanceScreen> {
               _SectionHeader(l10n.layout),
               adaptiveListSection(
                 children: [
+                  if (!T3cine.ecraFixo) // t3cine: ecrã inicial fixo
                   _TvSettingsListTile(
                     leading: const Icon(Icons.home),
                     title: Text(l10n.homeScreen),
@@ -112,7 +113,8 @@ class _AppearanceScreenState extends State<_AppearanceScreen> {
                       InterfaceStyle.material => l10n.interfaceStyleMaterial,
                     },
                   ),
-                  if (AppIconService.isAvailable) const _AppIconPickerTile(),
+                  // t3cine: um só ícone
+                  if (!T3cine.ecraFixo && AppIconService.isAvailable) const _AppIconPickerTile(),
                   _TvSettingsListTile(
                     leading: const Icon(Icons.palette_outlined),
                     title: Text(l10n.settingsAppearanceTheme),

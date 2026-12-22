@@ -1,6 +1,6 @@
 {
     "@@locale": "pt",
-    "appTitle": "Moonfin",
+    "appTitle": "t3cine",
     "@appTitle": {
         "description": "The application title"
     },
@@ -82,7 +82,7 @@
     "@selectServer": {
         "description": "Button to navigate back to server selection"
     },
-    "appVersionFooter": "Moonfin versão {version}",
+    "appVersionFooter": "t3cine versão {version}",
     "@appVersionFooter": {
         "description": "App version shown in footer",
         "placeholders": {
@@ -156,7 +156,7 @@
     "@secureStorageUnavailable": {
         "description": "Dialog title when system keyring is inaccessible"
     },
-    "secureStorageUnavailableMessage": "O Moonfin não conseguiu acessar o chaveiro do sistema. O login pode continuar, mas o armazenamento seguro de tokens pode ficar indisponível até que o chaveiro seja desbloqueado.",
+    "secureStorageUnavailableMessage": "A t3cine não conseguiu acessar o chaveiro do sistema. O login pode continuar, mas o armazenamento seguro de tokens pode ficar indisponível até que o chaveiro seja desbloqueado.",
     "@secureStorageUnavailableMessage": {
         "description": "Explanation when secure storage is not available"
     },
@@ -168,15 +168,15 @@
     "@settingsAppearanceTheme": {
         "description": "Title for the theme selection screen and theme settings entry"
     },
-    "settingsAppearanceThemeSubtitle": "Alternar entre Moonfin e Neon Pulse sem reiniciar o aplicativo",
+    "settingsAppearanceThemeSubtitle": "Alternar entre t3cine e Neon Pulse sem reiniciar o aplicativo",
     "@settingsAppearanceThemeSubtitle": {
         "description": "Subtitle for the theme selection screen and theme settings entry"
     },
-    "themeMoonfin": "Moonfin",
+    "themeMoonfin": "t3cine",
     "@themeMoonfin": {
         "description": "Display name for the Moonfin theme"
     },
-    "themeMoonfinSubtitle": "Visual Moonfin atual que todos vocês adoraram",
+    "themeMoonfinSubtitle": "Visual t3cine atual que todos vocês adoraram",
     "@themeMoonfinSubtitle": {
         "description": "Preview description for the Moonfin theme"
     },
@@ -249,7 +249,7 @@
             }
         }
     },
-    "exitApp": "Sair do Moonfin?",
+    "exitApp": "Sair da t3cine?",
     "@exitApp": {
         "description": "Title of exit confirmation dialog"
     },
@@ -2262,7 +2262,7 @@
             }
         }
     },
-    "seerr": "Seerr",
+    "seerr": "Descobrir",
     "@seerr": {
         "description": "Seerr brand name"
     },
@@ -3046,7 +3046,7 @@
     "@customMpvConfPath": {
         "description": "Setting for custom mpv.conf path"
     },
-    "notSetMpvConf": "Não definido. O Moonfin tentará um mpv.conf padrão nas pastas do app/dados.",
+    "notSetMpvConf": "Não definido. A t3cine tentará um mpv.conf padrão nas pastas do app/dados.",
     "@notSetMpvConf": {
         "description": "Description when no custom mpv.conf is set"
     },
@@ -3466,7 +3466,7 @@
     "@mediaBarModeDescription": {
         "description": "Description for media bar style setting"
     },
-    "mediaBarModeMoonfin": "Moonfin",
+    "mediaBarModeMoonfin": "t3cine",
     "@mediaBarModeMoonfin": {
         "description": "Media bar style option: Moonfin"
     },
@@ -3856,7 +3856,7 @@
     "@ratingSourcesDescription": {
         "description": "Description for rating sources"
     },
-    "pluginLabel": "Plug-in Moonbase",
+    "pluginLabel": "Plug-in servidor t3cine",
     "@pluginLabel": {
         "description": "Settings title for plugin"
     },
@@ -3956,15 +3956,15 @@
     "@resetRowsToDefaults": {
         "description": "Tooltip for reset rows to defaults"
     },
-    "enableSeerr": "Habilitar Seerr",
+    "enableSeerr": "Habilitar pedidos",
     "@enableSeerr": {
         "description": "Setting for enabling Seerr"
     },
-    "showSeerrInNavigation": "Mostrar Seerr na navegação (requer plugin do servidor)",
+    "showSeerrInNavigation": "Mostrar pedidos na navegação (requer plugin do servidor)",
     "@showSeerrInNavigation": {
         "description": "Description for enable Seerr"
     },
-    "seerrUnavailable": "Indisponível porque o suporte a Seerr do plugin do servidor está desativado.",
+    "seerrUnavailable": "Indisponível porque o suporte a pedidos do plugin do servidor está desativado.",
     "@seerrUnavailable": {
         "description": "Description when Seerr is unavailable"
     },
@@ -3985,15 +3985,15 @@
             }
         }
     },
-    "discoverRows": "Página de Descoberta do Seerr",
+    "discoverRows": "Página de Descoberta dos pedidos",
     "@discoverRows": {
         "description": "Section title for discover rows"
     },
-    "discoverRowsDescriptionPlugin": "Habilite as linhas que deseja ver na página principal do Seerr. Arraste para reordenar. A ordem personalizada é sincronizada com o Moonbase.",
+    "discoverRowsDescriptionPlugin": "Habilite as linhas que deseja ver na página principal dos pedidos. Arraste para reordenar. A ordem personalizada é sincronizada com o servidor.",
     "@discoverRowsDescriptionPlugin": {
         "description": "Description for discover rows with plugin"
     },
-    "discoverRowsDescription": "Habilite as linhas que deseja ver na página principal do Seerr. Arraste para reordenar. A ordem personalizada é sincronizada com o Moonbase.",
+    "discoverRowsDescription": "Habilite as linhas que deseja ver na página principal dos pedidos. Arraste para reordenar. A ordem personalizada é sincronizada com o servidor.",
     "@discoverRowsDescription": {
         "description": "Description for discover rows without plugin"
     },
@@ -4149,7 +4149,7 @@
             }
         }
     },
-    "seerrSettings": "Configurações do Seerr",
+    "seerrSettings": "Configurações dos pedidos",
     "@seerrSettings": {
         "description": "Dialog title for Seerr browse settings"
     },
@@ -4165,7 +4165,7 @@
     "@cancelRequest": {
         "description": "Button/dialog title to cancel a media request"
     },
-    "playInMoonfin": "Reproduzir no Moonfin",
+    "playInMoonfin": "Reproduzir na t3cine",
     "@playInMoonfin": {
         "description": "Button to play available media in Moonfin"
     },
@@ -4219,7 +4219,7 @@
     "@keep": {
         "description": "Button to keep/dismiss a cancel dialog"
     },
-    "itemNotFoundInLibrary": "Item não encontrado na sua biblioteca Moonfin",
+    "itemNotFoundInLibrary": "Item não encontrado na sua biblioteca t3cine",
     "@itemNotFoundInLibrary": {
         "description": "Snackbar when Seerr item cannot be found in Jellyfin"
     },
@@ -4475,7 +4475,7 @@
         }
     },
     "adminServerRebootInProgress": "Reinício do servidor em andamento",
-    "adminServerRebootMessage": "Reinício do servidor em andamento, por favor reinicie o Moonfin",
+    "adminServerRebootMessage": "Reinício do servidor em andamento, por favor reinicie a t3cine",
     "adminActiveSessions": "Sessões Ativas",
     "adminSessionsLoadFailed": "Falha ao carregar sessões",
     "adminNoActiveSessions": "Nenhuma sessão ativa",
@@ -6266,11 +6266,11 @@
     "@subtitlePreviewText": {
         "description": "Sample text shown in the subtitle live preview"
     },
-    "libraryVisibilityDescription": "Alternar a visibilidade da página inicial por biblioteca. Reinicie Moonfin para que as alterações tenham efeito.",
+    "libraryVisibilityDescription": "Alternar a visibilidade da página inicial por biblioteca. Reinicie t3cine para que as alterações tenham efeito.",
     "@libraryVisibilityDescription": {
         "description": "Explanation shown on the library visibility settings screen"
     },
-    "sourceCodeUrl": "https://github.com/Moonfin-Client/Moonfin-Core",
+    "sourceCodeUrl": "https://github.com/tetresbr/t3cine-app",
     "@sourceCodeUrl": {
         "description": "Displayed source code repository URL"
     },
@@ -6492,7 +6492,7 @@
     "settingsDynamicContentSubtitle": "Barra de mídia e sobreposições visuais",
     "settingsPlaybackSyncplay": "Reprodução e SyncPlay",
     "settingsPlaybackSyncplaySubtitle": "Configurações de áudio/vídeo, legendas, downloads e controles SyncPlay",
-    "settingsIntegrationsSubtitle": "Sincronização de plug-ins, Seerr, classificações e muito mais",
+    "settingsIntegrationsSubtitle": "Sincronização de plug-ins, pedidos, classificações e muito mais",
     "settingsAboutSubtitle": "Versão do aplicativo, informações legais e créditos",
     "settingsAuthenticationSection": "AUTENTICAÇÃO",
     "settingsSortServersBy": "Classificar servidores por",
@@ -6511,12 +6511,12 @@
     "settingsShowGenresButtonInNavigation": "Mostrar o botão de gêneros na barra de navegação",
     "settingsShowFavoritesButtonInNavigation": "Mostrar o botão de favoritos na barra de navegação",
     "settingsShowLibrariesButtonInNavigation": "Mostrar o botão de bibliotecas na barra de navegação",
-    "settingsLibraryVisibilitySubtitle": "Alternar a visibilidade da página inicial por biblioteca. Reinicie Moonfin para que as alterações tenham efeito.",
+    "settingsLibraryVisibilitySubtitle": "Alternar a visibilidade da página inicial por biblioteca. Reinicie t3cine para que as alterações tenham efeito.",
     "settingsMediaBarAndLocalPreviews": "Barra de mídia e visualizações locais",
     "settingsVisualOverlays": "Sobreposições visuais",
     "settingsSeasonalSurprise": "Surpresa sazonal",
     "settingsMetadataAndRatings": "Metadados e classificações",
-    "settingsPluginScreenDescription": "Moonbase potencializa integrações do lado do servidor, incluindo fontes de classificação adicionais, solicitações Seerr e preferências sincronizadas.",
+    "settingsPluginScreenDescription": "servidor t3cine potencializa integrações do lado do servidor, incluindo fontes de classificação adicionais, solicitações pedidos e preferências sincronizadas.",
     "settingsOfflineDownloads": "Downloads off-line",
     "settingsHigh": "Alto",
     "settingsLow": "Baixo",
@@ -6530,14 +6530,14 @@
     "settingsJoinDiscord": "Junte-se a Discord",
     "settingsJoinDiscordSubtitle": "Converse com a comunidade",
     "settingsJoinTheDiscord": "Participe do Discord",
-    "settingsSupportMoonfin": "Suporte Moonfin",
+    "settingsSupportMoonfin": "Suporte t3cine",
     "settingsLegal": "JURÍDICO",
     "settingsLicenses": "Licenças",
     "settingsOpenSourceLicenseNotices": "Avisos de licença de código aberto",
     "settingsPrivacyPolicy": "política de Privacidade",
-    "settingsPrivacyPolicySubtitle": "Como Moonfin lida com seus dados",
+    "settingsPrivacyPolicySubtitle": "Como t3cine lida com seus dados",
     "settingsCheckForUpdates": "Verifique se há atualizações",
-    "settingsCheckForUpdatesSubtitle": "Verifique a versão mais recente de Moonfin",
+    "settingsCheckForUpdatesSubtitle": "Verifique a versão mais recente de t3cine",
     "settingsPoweredByFlutter": "Desenvolvido por Flutter",
     "settingsLicenseNoticesCount": "{count, plural, one {# aviso de licença} other {# avisos de licença}}",
     "@settingsLicenseNoticesCount": {
@@ -6666,7 +6666,7 @@
     "@email": {
         "description": "Email field label"
     },
-    "seerrAccountType": "Tipo de conta Seerr",
+    "seerrAccountType": "Tipo de conta pedidos",
     "@seerrAccountType": {
         "description": "Header for selecting Seerr authentication account type"
     },
@@ -6994,7 +6994,7 @@
         }
     },
     "savedThemesTitle": "Temas salvos",
-    "savedThemesDescription": "Estes são temas baixados do plugin Moonfin para o servidor atual. A exclusão remove apenas esta cópia local.",
+    "savedThemesDescription": "Estes são temas baixados do plugin t3cine para o servidor atual. A exclusão remove apenas esta cópia local.",
     "savedThemesEmpty": "Nenhum tema salvo foi encontrado para este servidor.",
     "savedThemesCurrentThemeId": "{themeId} • Atualmente ativo",
     "@savedThemesCurrentThemeId": {
@@ -7008,7 +7008,7 @@
     "savedThemesDeleteTooltip": "Excluir tema salvo",
     "savedThemesManageSubtitle": "Gerenciar temas de plug-ins baixados neste dispositivo",
     "themeEditor": "Editor de Tema",
-    "themeEditorSubtitle": "Abra o Editor de Tema Moonfin em seu navegador",
+    "themeEditorSubtitle": "Abra o Editor de Tema t3cine em seu navegador",
     "homeScreen": "Tela inicial",
     "bottomBar": "Barra inferior",
     "homeRowsStyleClassic": "Clássico",
@@ -7057,12 +7057,12 @@
     "preferSdhSubtitles": "Prefira legendas SDH",
     "preferSdhSubtitlesSubtitle": "Priorize faixas de legenda SDH/CC ao selecionar automaticamente.",
     "webDiagnostics": "Diagnóstico da Web",
-    "webDiagnosticsTitle": "Moonfin Diagnóstico da Web",
+    "webDiagnosticsTitle": "t3cine Diagnóstico da Web",
     "webDiagnosticsIntro": "Use esta página para diagnosticar problemas de conectividade do navegador (CORS, conteúdo misto e configurações de descoberta).",
     "webDiagnosticsDetectedMixedContentFailure": "Falha de conteúdo misto detectada",
     "webDiagnosticsDetectedCorsPreflightFailure": "Falha de CORS/Preflight detectada",
-    "webDiagnosticsMixedContentFailureBody": "Moonfin detectou uma página HTTPS tentando chamar um URL de servidor HTTP. Os navegadores bloqueiam essa solicitação antes que ela chegue ao seu servidor.",
-    "webDiagnosticsCorsFailureBody": "Moonfin detectou uma falha de solicitação no nível do navegador que geralmente é causada pela falta de CORS ou cabeçalhos de simulação no servidor de mídia.",
+    "webDiagnosticsMixedContentFailureBody": "t3cine detectou uma página HTTPS tentando chamar um URL de servidor HTTP. Os navegadores bloqueiam essa solicitação antes que ela chegue ao seu servidor.",
+    "webDiagnosticsCorsFailureBody": "t3cine detectou uma falha de solicitação no nível do navegador que geralmente é causada pela falta de CORS ou cabeçalhos de simulação no servidor de mídia.",
     "webDiagnosticsTargetUrl": "URL de destino: {url}",
     "@webDiagnosticsTargetUrl": {
         "description": "Target URL shown in diagnostics summary",
@@ -7092,7 +7092,7 @@
     "notConfigured": "não configurado",
     "webDiagnosticsMixedContent": "Conteúdo Misto",
     "webDiagnosticsMixedContentDetected": "Esta página é carregada por HTTPS, mas um ou mais URLs configurados são HTTP. Os navegadores impedem que páginas HTTPS chamem APIs HTTP.",
-    "webDiagnosticsMixedContentFix": "Correção: sirva seu servidor de mídia ou endpoint de proxy via HTTPS ou carregue Moonfin por HTTP apenas em redes locais confiáveis.",
+    "webDiagnosticsMixedContentFix": "Correção: sirva seu servidor de mídia ou endpoint de proxy via HTTPS ou carregue t3cine por HTTP apenas em redes locais confiáveis.",
     "webDiagnosticsNoMixedContentDetected": "Nenhuma configuração óbvia de conteúdo misto detectada nas configurações de tempo de execução atuais.",
     "webDiagnosticsCorsChecklist": "Lista de verificação do CORS",
     "webDiagnosticsCorsChecklistItem1": "• Permitir a origem do navegador em Access-Control-Allow-Origin.",
@@ -7126,7 +7126,7 @@
     "recentlyReleasedEpisodes": "Episódios lançados recentemente",
     "watchAgain": "Assistir novamente",
     "guestAppearances": "Participações de convidados",
-    "appearancesSeerr": "Aparições (Seerr)",
+    "appearancesSeerr": "Aparições (pedidos)",
     "watchWithGroup": "Assista com grupo",
     "errors": "Erros",
     "warnings": "Avisos",
@@ -7288,7 +7288,7 @@
     "@detailScreenStyle": {
         "description": "Label for the media detail screen layout style setting"
     },
-    "detailScreenStyleSubtitle": "Clássico é o layout centralizado original do Moonfin. Moderno é um layout cinematográfico responsivo.",
+    "detailScreenStyleSubtitle": "Clássico é o layout centralizado original da t3cine. Moderno é um layout cinematográfico responsivo.",
     "@detailScreenStyleSubtitle": {
         "description": "Explanation under the detail screen style setting"
     },
@@ -7320,11 +7320,11 @@
     "@recommendationSystem": {
         "description": "Label for the Recommendation System setting"
     },
-    "recommendationSystemSubtitle": "Use o algoritmo de biblioteca local do Moonfin Recomenda ou as métricas de similaridade online do TMDb. Nota: as recomendações online exigem a integração com o Seerr.",
+    "recommendationSystemSubtitle": "Use o algoritmo de biblioteca local da t3cine Recomenda ou as métricas de similaridade online do TMDb. Nota: as recomendações online exigem a integração com os pedidos.",
     "@recommendationSystemSubtitle": {
         "description": "Explanation under the recommendation system setting"
     },
-    "recommendationSystemMoonfin": "Moonfin Recomenda",
+    "recommendationSystemMoonfin": "t3cine Recomenda",
     "@recommendationSystemMoonfin": {
         "description": "Recommendation system option: Moonfin Recommends"
     },
@@ -7336,7 +7336,7 @@
     "@recommendationsApplyParentalRatingCap": {
         "description": "Label for the toggle that controls whether similar suggestions are capped by target media parental rating"
     },
-    "recommendationsApplyParentalRatingCapSubtitle": "Limitar as sugestões do Moonfin Recomenda pela classificação etária do conteúdo de destino",
+    "recommendationsApplyParentalRatingCapSubtitle": "Limitar as sugestões da t3cine Recomenda pela classificação etária do conteúdo de destino",
     "@recommendationsApplyParentalRatingCapSubtitle": {
         "description": "Explanation under the parental rating cap setting toggle"
     },
@@ -7384,7 +7384,7 @@
     "@customThemeTitle": {
         "description": "Title for the custom theme settings section"
     },
-    "customThemeSubtitle": "Os temas personalizados alteram elementos visuais em todo o Moonfin. Escolha uma destas opções para combinar com o seu estilo.",
+    "customThemeSubtitle": "Os temas personalizados alteram elementos visuais em todo a t3cine. Escolha uma destas opções para combinar com o seu estilo.",
     "@customThemeSubtitle": {
         "description": "Description under custom themes section"
     },
@@ -7557,7 +7557,7 @@
     "@shuffleAllMusic": {
         "description": "Car browse action that shuffles the whole music library"
     },
-    "carSignInPrompt": "Entre no Moonfin no seu telefone",
+    "carSignInPrompt": "Entre na t3cine no seu telefone",
     "@carSignInPrompt": {
         "description": "Shown in the car when no account is signed in"
     },
@@ -7821,7 +7821,7 @@
     "@navbarAlwaysExpanded": {
         "description": "Setting to keep every top navbar heading's text label visible at all times, tvOS-style"
     },
-    "showSeerrButton": "Mostrar Botão do Seerr",
+    "showSeerrButton": "Mostrar Botão dos pedidos",
     "@showSeerrButton": {
         "description": "Setting for showing Seerr button"
     },
@@ -7869,7 +7869,7 @@
     "@clockModeBouncing": {
         "description": "Screensaver clock mode: bounces around the screen"
     },
-    "seerrDiscoveryRows": "Linhas de Descoberta do Seerr",
+    "seerrDiscoveryRows": "Linhas de Descoberta dos pedidos",
     "@seerrDiscoveryRows": {
         "description": "Subtitle shown under Seerr discovery home rows"
     },
@@ -8491,7 +8491,7 @@
     },
     "settingsDetailsScreen": "Tela de Detalhes",
     "settingsDetailsScreenSubtitle": "Estilo, desfoque de fundo e comportamento das abas",
-    "settingsShowSeerrButtonInNavigation": "Mostrar o botão do Seerr na barra de navegação",
+    "settingsShowSeerrButtonInNavigation": "Mostrar o botão dos pedidos na barra de navegação",
     "settingsAlwaysExpandNavbarLabels": "Sempre mostrar rótulos de texto na barra de navegação superior",
     "settingsMediaSegmentCountdown": "Contagem Regressiva de Segmentos de Mídia",
     "@settingsMediaSegmentCountdown": {
@@ -8577,7 +8577,7 @@
     "rendering": "Renderização",
     "mpvConfiguration": "Configuração do MPV",
     "externalPlayerAppDescription": "Defina um reprodutor externo para ativar a opção de reprodução ao pressionar e segurar",
-    "crewContributionsSeerr": "Contribuições da Equipe (Seerr)",
+    "crewContributionsSeerr": "Contribuições da Equipe (pedidos)",
     "changeArtwork": "Alterar Imagens",
     "missing": "Ausente",
     "clearAllArtworkButton": "Limpar todas as imagens?",
@@ -8897,7 +8897,7 @@
     "@impellerRendering": {
         "description": "Title of the setting that selects the Flutter rendering engine (Impeller vs. legacy)."
     },
-    "impellerRenderingSubtitle": "O Impeller é o renderizador de GPU moderno do Flutter, para animações mais suaves e menos travamentos. Em alguns TV boxes e GPUs antigas, pode causar falhas gráficas ou vídeo preto; desative-o se notar isso. Automático escolhe o melhor padrão para o seu dispositivo. Reinicie o Moonfin para aplicar.",
+    "impellerRenderingSubtitle": "O Impeller é o renderizador de GPU moderno do Flutter, para animações mais suaves e menos travamentos. Em alguns TV boxes e GPUs antigas, pode causar falhas gráficas ou vídeo preto; desative-o se notar isso. Automático escolhe o melhor padrão para o seu dispositivo. Reinicie a t3cine para aplicar.",
     "@impellerRenderingSubtitle": {
         "description": "Explanatory description under the rendering engine setting."
     },
@@ -8908,7 +8908,7 @@
     "@impellerRestartTitle": {
         "description": "Title of the dialog shown after changing the rendering engine."
     },
-    "impellerRestartMessage": "O Moonfin precisa reiniciar para alterar o mecanismo de renderização. Feche o aplicativo agora e reabra-o para aplicar.",
+    "impellerRestartMessage": "A t3cine precisa reiniciar para alterar o mecanismo de renderização. Feche o aplicativo agora e reabra-o para aplicar.",
     "@impellerRestartMessage": {
         "description": "Body of the dialog shown after changing the rendering engine."
     },
@@ -9065,7 +9065,7 @@
     "@screensaverBackdropBlack": {
         "description": "Screensaver backdrop: Black"
     },
-    "screensaverBackdropMoonfin": "Moonfin",
+    "screensaverBackdropMoonfin": "t3cine",
     "@screensaverBackdropMoonfin": {
         "description": "Screensaver backdrop: Moonfin"
     },
@@ -9419,7 +9419,7 @@
     "@keyboardStyleGlass": {
         "description": "Keyboard style option: a frosted glass panel with larger keys"
     },
-    "sinceYouWatchedSourceLocal": "Moonfin Recomenda",
+    "sinceYouWatchedSourceLocal": "t3cine Recomenda",
     "sinceYouWatchedSourceOnline": "Similaridade TMDb",
     "calendarSettingsView": "Visualizar",
     "@calendarSettingsView": {

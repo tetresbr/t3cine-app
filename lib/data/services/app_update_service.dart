@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:jellyfin_preference/jellyfin_preference.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../preference/user_preferences.dart';
 import '../../util/app_distribution.dart';
+import '../../t3cine/t3cine.dart';
 
 enum DesktopUpdateCheckStatus {
   updateAvailable,
@@ -46,8 +49,6 @@ class DesktopUpdateInfo {
 class AppUpdateService {
   AppUpdateService(this._store, this._userPreferences);
 
-  static const _latestReleaseHost = 'api.github.com';
-  static const _latestReleasePath = '/repos/Moonfin-Client/Moonfin-Core/releases/latest';
   static const _checkCooldown = Duration(hours: 24);
 
   static const _lastCheckMsKey = 'app_update_last_check_ms';
@@ -200,52 +201,21 @@ class AppUpdateService {
     return '0.0.0';
   }
 
+  // t3cine: a versão mais recente vem do mini-PC (versao.json), não do GitHub do Moonfin.
   Future<_LatestRelease?> _fetchLatestRelease() async {
     final client = HttpClient()
-      ..userAgent = 'MoonfinUpdateChecker/1.0'
+      ..userAgent = 't3cine/1.0'
       ..connectionTimeout = const Duration(seconds: 10);
 
     try {
-      final request = await client.getUrl(Uri.https(_latestReleaseHost, _latestReleasePath));
-      request.headers.set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
-
+      final request = await client.getUrl(Uri.parse(T3cine.versaoUrl));
       final response = await request.close().timeout(const Duration(seconds: 10));
       if (response.statusCode < 200 || response.statusCode >= 300) {
         await response.drain<void>();
         return null;
       }
-
       final body = await response.transform(utf8.decoder).join();
-      final decoded = jsonDecode(body);
-      if (decoded is! Map<String, dynamic>) {
-        return null;
-      }
-
-      final tagName = decoded['tag_name']?.toString();
-      if (tagName == null || tagName.trim().isEmpty) {
-        return null;
-      }
-
-      final htmlUrl = decoded['html_url']?.toString() ??
-          'https://github.com/Moonfin-Client/Moonfin-Core/releases/latest';
-
-      final assetsJson = decoded['assets'];
-      final assets = <_ReleaseAsset>[];
-      if (assetsJson is List) {
-        for (final asset in assetsJson) {
-          if (asset is! Map) {
-            continue;
-          }
-          final name = asset['name']?.toString();
-          final downloadUrl = asset['browser_download_url']?.toString();
-          if (name == null || name.isEmpty || downloadUrl == null || downloadUrl.isEmpty) {
-            continue;
-          }
-          assets.add(_ReleaseAsset(name: name, downloadUrl: downloadUrl));
-        }
-      }
-
-      return _LatestRelease(version: tagName, assets: assets, releaseNotesUrl: htmlUrl);
+      return _parseVersaoT3cine(jsonDecode(body));
     } catch (_) {
       return null;
     } finally {
@@ -356,6 +326,28 @@ class AppUpdateService {
     }
     return trimmed;
   }
+}
+
+/// t3cine: `{"versao": "1.0.1", "apk": "https://…/t3cine.apk", "notas": "…"}`.
+@visibleForTesting
+({String versao, String apk})? parseVersaoT3cineParaTeste(Object? json) {
+  final r = _parseVersaoT3cine(json);
+  return r == null ? null : (versao: r.version, apk: r.assets.single.downloadUrl);
+}
+
+_LatestRelease? _parseVersaoT3cine(Object? json) {
+  if (json is! Map) return null;
+  final versao = json['versao']?.toString().trim() ?? '';
+  final apk = json['apk']?.toString().trim() ?? '';
+  final uri = Uri.tryParse(apk);
+  if (versao.isEmpty || uri == null || uri.scheme != 'https' || !apk.toLowerCase().endsWith('.apk')) {
+    return null;
+  }
+  return _LatestRelease(
+    version: versao,
+    assets: [_ReleaseAsset(name: 't3cine.apk', downloadUrl: apk)],
+    releaseNotesUrl: '${T3cine.servidor}/app/',
+  );
 }
 
 class _LatestRelease {

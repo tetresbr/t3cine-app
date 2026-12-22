@@ -9,16 +9,18 @@ plugins {
     // (see productFlavors) would fail with "No matching client found". Skipping
     // it there is safe because the initializeApp call is try/caught, so a test
     // build just runs without push.
-    id("com.google.gms.google-services")
-        .apply(System.getenv("MOONFIN_TEST_ID_SUFFIX").isNullOrEmpty())
+    // t3cine: sem Firebase (o projeto Firebase do Moonfin só conhece o pacote dele), logo sem push.
     // END: FlutterFire Configuration
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// t3cine: a chave de assinatura vive fora do repositório (público), em ~/.config/t3cine-app
+// (ou em T3CINE_KEYS): keystore.properties + t3cine.jks. Sem ela não há build de release.
+val t3cineKeys = File(System.getenv("T3CINE_KEYS") ?: "${System.getProperty("user.home")}/.config/t3cine-app")
 val keystoreProperties = Properties().apply {
-    val file = rootProject.file("keystore.properties")
+    val file = File(t3cineKeys, "keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
 val keystoreStoreType = keystoreProperties
@@ -26,7 +28,8 @@ val keystoreStoreType = keystoreProperties
     ?.trim()
     ?.takeIf { it.isNotEmpty() }
 
-val hasReleaseKeystore = rootProject.file("app/release.keystore").exists() &&
+val t3cineKeystore = File(t3cineKeys, "t3cine.jks")
+val hasReleaseKeystore = t3cineKeystore.exists() &&
     (keystoreProperties.getProperty("keyAlias")?.isNotBlank() == true)
 
 android {
@@ -49,8 +52,9 @@ android {
 
     flavorDimensions += "device"
     productFlavors {
-        val baseAppId = "org.moonfin.androidtv"
-        val baseAppName = "Moonfin"
+        // t3cine: pacote próprio, instala-se ao lado do Moonfin.
+        val baseAppId = "pt.t3cine.app"
+        val baseAppName = "t3cine"
         // Optional application-id suffix for on-device testing, set through the
         // environment so an unset build is byte-identical to before:
         //   MOONFIN_TEST_ID_SUFFIX=.hwtest flutter build apk --flavor mobile --debug
@@ -87,7 +91,7 @@ android {
     signingConfigs {
         create("release") {
             if (hasReleaseKeystore) {
-                storeFile = file("release.keystore")
+                storeFile = t3cineKeystore
                 storeType = keystoreStoreType
                 storePassword = keystoreProperties["storePassword"] as String?
                 keyAlias = keystoreProperties["keyAlias"] as String?
@@ -126,6 +130,15 @@ android {
         }
     }
 
+}
+
+// t3cine: nunca assinar uma release com a chave de debug (os amigos teriam de desinstalar para atualizar).
+tasks.matching { it.name.startsWith("assemble") && it.name.endsWith("Release") }.configureEach {
+    doFirst {
+        if (!hasReleaseKeystore) {
+            throw GradleException("t3cine: falta a chave em $t3cineKeys (keystore.properties + t3cine.jks)")
+        }
+    }
 }
 
 kotlin {

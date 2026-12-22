@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 't3cine';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -244,7 +244,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin version $version';
+    return 't3cine version $version';
   }
 
   @override
@@ -296,7 +296,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get secureStorageUnavailableMessage =>
-      'Moonfin could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.';
+      't3cine could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.';
 
   @override
   String get ok => 'OK';
@@ -359,10 +359,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spotlightMoviesAndShows => 'Movies & Shows';
 
   @override
-  String get spotlightSimilarSeerr => 'Similar (Seerr)';
+  String get spotlightSimilarSeerr => 'Similar (Requests)';
 
   @override
-  String get spotlightRecommendationsSeerr => 'Recommendations (Seerr)';
+  String get spotlightRecommendationsSeerr => 'Recommendations (Requests)';
 
   @override
   String spotlightPeopleCount(int count) {
@@ -587,10 +587,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Use the Moonfin Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Seerr integration.';
+      'Use the t3cine Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Requests integration.';
 
   @override
-  String get recommendationSystemMoonfin => 'Moonfin Recommends';
+  String get recommendationSystemMoonfin => 't3cine Recommends';
 
   @override
   String get recommendationSystemJellyfin => 'Server Recommends';
@@ -607,7 +607,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recommendationsApplyParentalRatingCapSubtitle =>
-      'Limit Moonfin Recommends suggestions by parental rating of target media';
+      'Limit t3cine Recommends suggestions by parental rating of target media';
 
   @override
   String get interfaceStyle => 'Interface Style';
@@ -657,7 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin will close to change its icon. Open it again from the new icon.';
+      't3cine will close to change its icon. Open it again from the new icon.';
 
   @override
   String get interfaceStyleAutomatic => 'Automatic';
@@ -673,7 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'Override the detected layout when this device is read wrong. Restart Moonfin for changes to take effect.';
+      'Override the detected layout when this device is read wrong. Restart t3cine for changes to take effect.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automatic';
@@ -758,14 +758,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customThemeSubtitle =>
-      'Custom themes alter visual elements across Moonfin. Choose one of these options to suit your style.';
+      'Custom themes alter visual elements across t3cine. Choose one of these options to suit your style.';
 
   @override
   String get keyboardStyle => 'Keyboard Style';
 
   @override
   String get keyboardStyleDescription =>
-      'Native uses your TV\'s own keyboard. Classic is the original Moonfin keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.';
+      'Native uses your TV\'s own keyboard. Classic is the original t3cine keyboard. Glass is a frosted panel with larger keys. Docked fills the bottom of the screen and shows what you type above the keys.';
 
   @override
   String get keyboardStyleNative => 'Native';
@@ -799,10 +799,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Let a connected game controller move focus and select items';
 
   @override
-  String get themeMoonfin => 'Moonfin';
+  String get themeMoonfin => 't3cine';
 
   @override
-  String get themeMoonfinSubtitle => 'The original clean Moonfin default.';
+  String get themeMoonfinSubtitle => 'The original clean t3cine default.';
 
   @override
   String get themeNeonPulse => 'Neon Pulse';
@@ -899,7 +899,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exitApp => 'Exit Moonfin?';
+  String get exitApp => 'Exit t3cine?';
 
   @override
   String get exitAppConfirmation => 'Are you sure you want to exit?';
@@ -2101,7 +2101,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shuffleAllMusic => 'Shuffle all music';
 
   @override
-  String get carSignInPrompt => 'Sign in to Moonfin on your phone';
+  String get carSignInPrompt => 'Sign in to t3cine on your phone';
 
   @override
   String get carServerUnreachable => 'Can\'t reach your server';
@@ -2428,7 +2428,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Fullscreen on or off';
 
   @override
-  String get shortcutQuit => 'Quit Moonfin';
+  String get shortcutQuit => 'Quit t3cine';
 
   @override
   String get shortcutPlayPause => 'Play or pause';
@@ -2599,7 +2599,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookReadingUnavailableMessage =>
-      'Open it in Moonfin on a phone, tablet or computer to read it. Audiobooks still play here.';
+      'Open it in t3cine on a phone, tablet or computer to read it. Audiobooks still play here.';
 
   @override
   String formatCannotRenderInApp(String extension) {
@@ -3030,10 +3030,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get seerr => 'Seerr';
+  String get seerr => 'Discover';
 
   @override
-  String get seerrAccountType => 'Seerr Account Type';
+  String get seerrAccountType => 'Requests Account Type';
 
   @override
   String get jellyfinAccount => 'Jellyfin';
@@ -3459,7 +3459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingAnimationDescription =>
-      'Customize the loading animations used throughout Moonfin';
+      'Customize the loading animations used throughout t3cine';
 
   @override
   String get loadingAnimationConfiguration => 'Loading Animation Configuration';
@@ -3468,7 +3468,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadingAnimationImage => 'Image';
 
   @override
-  String get loadingAnimationImageMoonfinLogo => 'Moonfin Logo';
+  String get loadingAnimationImageMoonfinLogo => 't3cine Logo';
 
   @override
   String get loadingAnimationImageSpinner => 'Spinner';
@@ -3480,7 +3480,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadingAnimationImageMoonPhases => 'Moon Phases';
 
   @override
-  String get loadingAnimationImageMoonfinPhases => 'Moonfin Phases';
+  String get loadingAnimationImageMoonfinPhases => 't3cine Phases';
 
   @override
   String get loadingAnimationImageNeonfinPhases => 'Neonfin Phases';
@@ -3606,7 +3606,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seasonalRowDescription =>
-      'Show a row of holiday movies from your library, with Seerr suggestions when available.';
+      'Show a row of holiday movies from your library, with Requests suggestions when available.';
 
   @override
   String get seasonalRowSubtitle => 'Seasonal';
@@ -3955,11 +3955,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailMetadataGenres => 'Genres';
 
   @override
-  String get detailMetadataSeerrAvailability => 'Seerr Availability';
+  String get detailMetadataSeerrAvailability => 'Requests Availability';
 
   @override
   String get detailMetadataSeerrAvailabilitySubtitle =>
-      'Shows request and media availability status from Seerr';
+      'Shows request and media availability status from Requests';
 
   @override
   String get detailMetadataUpcomingEpisodeDate => 'Upcoming Episodes';
@@ -4642,7 +4642,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notSetMpvConf =>
-      'Not set. Moonfin will try a default mpv.conf in app/data folders.';
+      'Not set. t3cine will try a default mpv.conf in app/data folders.';
 
   @override
   String get selectMpvConf => 'Select mpv.conf';
@@ -4941,7 +4941,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android only lets Moonfin write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.';
+      'Android only lets t3cine write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.';
 
   @override
   String get saveToDownloadsFolder => 'Save to Downloads Folder';
@@ -5032,7 +5032,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navbarAlwaysExpanded => 'Always Expand Navbar Labels';
 
   @override
-  String get showSeerrButton => 'Show Seerr Button';
+  String get showSeerrButton => 'Show Requests Button';
 
   @override
   String get navbarOpacity => 'Navbar Opacity';
@@ -5269,7 +5269,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryVisibilityDescription =>
-      'Toggle home page visibility per library. Restart Moonfin for changes to take effect.';
+      'Toggle home page visibility per library. Restart t3cine for changes to take effect.';
 
   @override
   String get showInNavigation => 'Show in navigation';
@@ -5338,7 +5338,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show the top half of the first row along the bottom of the media bar';
 
   @override
-  String get mediaBarModeMoonfin => 'Moonfin';
+  String get mediaBarModeMoonfin => 't3cine';
 
   @override
   String get mediaBarModeMakd => 'MakD';
@@ -5758,11 +5758,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sleepAfterIdleDescriptionAndroid =>
-      'Close Moonfin after this long without a button press so your TV\'s own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.';
+      'Close t3cine after this long without a button press so your TV\'s own screensaver and sleep timer can take over. Anything paused is stopped first, so it keeps its resume point.';
 
   @override
   String get sleepAfterIdleDescriptionAppleTv =>
-      'After this long without a button press, hand the screen back to your Apple TV\'s own screensaver and sleep setting. Moonfin stays open, so you pick up right where you left off.';
+      'After this long without a button press, hand the screen back to your Apple TV\'s own screensaver and sleep setting. t3cine stays open, so you pick up right where you left off.';
 
   @override
   String get maxAgeRating => 'Max Age Rating';
@@ -5807,7 +5807,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screensaverBackdropBlack => 'Black';
 
   @override
-  String get screensaverBackdropMoonfin => 'Moonfin';
+  String get screensaverBackdropMoonfin => 't3cine';
 
   @override
   String get screensaverBackdropCalm => 'Calm';
@@ -5822,7 +5822,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screensaverAdditionalComponent => 'Additional Component';
 
   @override
-  String get screensaverComponentMoonfinLogo => 'Moonfin Logo';
+  String get screensaverComponentMoonfinLogo => 't3cine Logo';
 
   @override
   String get screensaverComponentRunner => 'Runner';
@@ -5939,7 +5939,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Server plugin is not currently detected. Local settings still use their saved values or built-in defaults.';
 
   @override
-  String get moonbaseAddress => 'Moonbase Address';
+  String get moonbaseAddress => 't3cine server Address';
 
   @override
   String get pluginConnected => 'Connected';
@@ -6022,10 +6022,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genresAndTags => 'Genres and Tags';
 
   @override
-  String get seerrDiscoveryRows => 'Seerr Discovery Rows';
+  String get seerrDiscoveryRows => 'Requests Discovery Rows';
 
   @override
-  String get seerrDiscoverSliders => 'Seerr Discover Sliders';
+  String get seerrDiscoverSliders => 'Requests Discover Sliders';
 
   @override
   String get yourWatchlist => 'Your Watchlist';
@@ -6034,15 +6034,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetRowsToDefaults => 'Reset rows to defaults';
 
   @override
-  String get enableSeerr => 'Enable Seerr';
+  String get enableSeerr => 'Enable Requests';
 
   @override
   String get showSeerrInNavigation =>
-      'Show Seerr in navigation (requires server plugin)';
+      'Show Requests in navigation (requires server plugin)';
 
   @override
   String get seerrUnavailable =>
-      'Unavailable because server plugin Seerr support is disabled.';
+      'Unavailable because server plugin Requests support is disabled.';
 
   @override
   String get nsfwFilter => 'NSFW Filter';
@@ -6058,18 +6058,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Include missing items on Collection pages';
 
   @override
-  String get showSeerrAvailabilityBadges => 'Show Seerr Availability Badges';
+  String get showSeerrAvailabilityBadges => 'Show Requests Availability Badges';
 
   @override
   String get showSeerrAvailabilityBadgesDescription =>
-      'Show the Seerr status on posters and seasons across the app';
+      'Show requests status on posters and seasons across the app';
 
   @override
   String get seerrBadgeStyle => 'Badge Style';
 
   @override
   String get seerrBadgeStyleDescription =>
-      'Badge puts Seerr\'s dot in a corner. Banner runs the status across the top of the poster.';
+      'Badge puts Requests\'s dot in a corner. Banner runs the status across the top of the poster.';
 
   @override
   String get seerrBadgeStyleBadge => 'Badge';
@@ -6305,15 +6305,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get discoverRows => 'Seerr Discovery Page';
+  String get discoverRows => 'Requests Discovery Page';
 
   @override
   String get discoverRowsDescriptionPlugin =>
-      'Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.';
+      'Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.';
 
   @override
   String get discoverRowsDescription =>
-      'Enable rows to see on Seerr mainpage. Drag to reorder. Custom order syncs with Moonbase.';
+      'Enable rows to see on Requests mainpage. Drag to reorder. Custom order syncs with t3cine server.';
 
   @override
   String get enabled => 'Enabled';
@@ -6336,7 +6336,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceCode => 'Source Code';
 
   @override
-  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+  String get sourceCodeUrl => 'https://github.com/tetresbr/t3cine-app';
 
   @override
   String get checkForUpdatesNow => 'Check for Updates Now';
@@ -6537,7 +6537,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get seerrSettings => 'Seerr Settings';
+  String get seerrSettings => 'Requests Settings';
 
   @override
   String get requestMore => 'Request More';
@@ -6561,7 +6561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelRequest4k => 'Cancel 4K Request';
 
   @override
-  String get playInMoonfin => 'Play in Moonfin';
+  String get playInMoonfin => 'Play in t3cine';
 
   @override
   String get requestedByLabel => 'Requested by';
@@ -6627,7 +6627,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t remove the request. Try again.';
 
   @override
-  String get itemNotFoundInLibrary => 'Item not found in your Moonfin library';
+  String get itemNotFoundInLibrary => 'Item not found in your t3cine library';
 
   @override
   String get errorSearchingLibrary => 'Error searching library';
@@ -6677,7 +6677,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seerrSeriesMatchFailed =>
-      'Sonarr couldn\'t find a match for this series, or couldn\'t be reached. Try again, or check the series on Seerr.';
+      'Sonarr couldn\'t find a match for this series, or couldn\'t be reached. Try again, or check the series on Requests.';
 
   @override
   String get advancedOptions => 'Advanced Options';
@@ -8703,7 +8703,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminServerRebootMessage =>
-      'Server reboot in progress, please restart Moonfin';
+      'Server reboot in progress, please restart t3cine';
 
   @override
   String get adminActiveSessions => 'Active Sessions';
@@ -12576,7 +12576,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsShowSeerrButtonInNavigation =>
-      'Show the Seerr button in the navigation bar';
+      'Show requests button in the navigation bar';
 
   @override
   String get settingsAlwaysExpandNavbarLabels =>
@@ -12584,7 +12584,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLibraryVisibilitySubtitle =>
-      'Toggle home page visibility per library. Restart Moonfin for changes to take effect.';
+      'Toggle home page visibility per library. Restart t3cine for changes to take effect.';
 
   @override
   String get settingsMediaBarAndLocalPreviews => 'Media Bar & Local Previews';
@@ -12704,7 +12704,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsJoinTheDiscord => 'Join the Discord';
 
   @override
-  String get settingsSupportMoonfin => 'Support Moonfin';
+  String get settingsSupportMoonfin => 'Support t3cine';
 
   @override
   String get settingsSupportMoonfinSubtitle =>
@@ -12723,14 +12723,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Privacy Policy';
 
   @override
-  String get settingsPrivacyPolicySubtitle => 'How Moonfin handles your data';
+  String get settingsPrivacyPolicySubtitle => 'How t3cine handles your data';
 
   @override
   String get settingsCheckForUpdates => 'Check for Updates';
 
   @override
   String get settingsCheckForUpdatesSubtitle =>
-      'Check for the latest Moonfin release';
+      'Check for the latest t3cine release';
 
   @override
   String get settingsBoth => 'Both';
@@ -13260,7 +13260,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeEditorSubtitle =>
-      'Open the Moonfin Theme Editor in your browser';
+      'Open the t3cine Theme Editor in your browser';
 
   @override
   String get homeScreen => 'Home Screen';
@@ -13481,10 +13481,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sinceYouWatchedSourceDescription =>
-      'Choose recommendation source (Moonfin Recommends custom local algorithm, Server Recommends from your media server, or TMDb\'s similarity metrics. Note: Online recommendations require Seerr integration).';
+      'Choose recommendation source (t3cine Recommends custom local algorithm, Server Recommends from your media server, or TMDb\'s similarity metrics. Note: Online recommendations require Requests integration).';
 
   @override
-  String get sinceYouWatchedSourceLocal => 'Moonfin Recommends';
+  String get sinceYouWatchedSourceLocal => 't3cine Recommends';
 
   @override
   String get sinceYouWatchedSourceServer => 'Server Recommends';
@@ -13633,15 +13633,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sort TMDB rows in ascending or descending order.';
 
   @override
-  String get seerrRowsSorting => 'Seerr Row Sorting';
+  String get seerrRowsSorting => 'Requests Row Sorting';
 
   @override
   String get seerrRowsSortingDescription =>
-      'Sort Seerr rows by name, release date, rating, and more.';
+      'Sort Requests rows by name, release date, rating, and more.';
 
   @override
   String get seerrRowsSortOrderDescription =>
-      'Sort Seerr rows in ascending or descending order.';
+      'Sort Requests rows in ascending or descending order.';
 
   @override
   String get externalRowSortDefault => 'Default (List Order)';
@@ -13794,7 +13794,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hdrToneMappingDescription =>
-      'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in Moonfin instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.';
+      'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in t3cine instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.';
 
   @override
   String get binauralHeadphones => 'Binaural audio for headphones';
@@ -13842,7 +13842,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cadenceTipSlowdownHint =>
-      'Or turn on Smooth 24 fps on a 60 Hz TV in Moonfin under Playback > Quality & Decoding.';
+      'Or turn on Smooth 24 fps on a 60 Hz TV in t3cine under Playback > Quality & Decoding.';
 
   @override
   String get useExternalPlayer => 'Always Use External Player';
@@ -13926,7 +13926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get webDiagnostics => 'Web diagnostics';
 
   @override
-  String get webDiagnosticsTitle => 'Moonfin Web Diagnostics';
+  String get webDiagnosticsTitle => 't3cine Web Diagnostics';
 
   @override
   String get webDiagnosticsIntro =>
@@ -13942,11 +13942,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.';
+      't3cine detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.';
+      't3cine detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -13994,7 +13994,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Fix: serve your media server or proxy endpoint via HTTPS, or load Moonfin over HTTP on trusted local networks only.';
+      'Fix: serve your media server or proxy endpoint via HTTPS, or load t3cine over HTTP on trusted local networks only.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -14105,10 +14105,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestAppearances => 'Guest Appearances';
 
   @override
-  String get appearancesSeerr => 'Appearances (Seerr)';
+  String get appearancesSeerr => 'Appearances (Requests)';
 
   @override
-  String get crewContributionsSeerr => 'Crew Contributions (Seerr)';
+  String get crewContributionsSeerr => 'Crew Contributions (Requests)';
 
   @override
   String get personWebsite => 'Official website';
@@ -14264,7 +14264,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchPartyServiceMoonbaseHint =>
-      'Chat, reactions and voting. Runs on Moonbase.';
+      'Chat, reactions and voting. Runs on t3cine server.';
 
   @override
   String get watchPartyServiceSyncPlayHint =>
@@ -14312,7 +14312,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchPartyPasteHint =>
-      'Pasting an invite link here works too. On a phone, the link opens Moonfin straight into the party.';
+      'Pasting an invite link here works too. On a phone, the link opens t3cine straight into the party.';
 
   @override
   String watchPartyWatchingCount(int count) {
@@ -14338,11 +14338,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchPartyNeedsMoonbase =>
-      'Watch Parties need Moonbase on this server';
+      'Watch Parties need t3cine server on this server';
 
   @override
   String get watchPartyNeedsMoonbaseHint =>
-      'Ask whoever runs the server to install the Moonbase plugin. On Jellyfin, SyncPlay still works without it.';
+      'Ask whoever runs the server to install the server plugin. On Jellyfin, SyncPlay still works without it.';
 
   @override
   String get watchPartyWrongPin => 'That PIN didn\'t work. Try again.';
@@ -14368,7 +14368,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchPartyInviteHint =>
-      'Paste it in any chat. It opens a page on this server with an Open in Moonfin button.';
+      'Paste it in any chat. It opens a page on this server with an Open in t3cine button.';
 
   @override
   String get watchPartySendInvite => 'Send the invite';
@@ -16169,7 +16169,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart Moonfin to apply.';
+      'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart t3cine to apply.';
 
   @override
   String get impellerAuto => 'Automatic';
@@ -16185,7 +16185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get impellerRestartMessage =>
-      'Moonfin needs to restart to change the rendering engine. Close the app now, then reopen it to apply.';
+      't3cine needs to restart to change the rendering engine. Close the app now, then reopen it to apply.';
 
   @override
   String get impellerCloseNow => 'Close app now';
@@ -16476,7 +16476,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearFilters => 'Clear Filters';
 
   @override
-  String get seerrShortcutsRow => 'Seerr Browse';
+  String get seerrShortcutsRow => 'Requests Browse';
 
   @override
   String get seerrReleased => 'Released';
@@ -16875,7 +16875,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupTourMoreHeader => 'There is more waiting in Settings';
 
   @override
-  String get setupTourBulletRequests => 'Seerr requests';
+  String get setupTourBulletRequests => 'Requests requests';
 
   @override
   String get setupTourBulletThemes => 'Custom themes';
@@ -16895,15 +16895,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupCurrent => 'Current';
 
   @override
-  String get setupMoonbaseTitle => 'Add Moonbase to your server';
+  String get setupMoonbaseTitle => 'Add t3cine server to your server';
 
   @override
   String get setupMoonbaseHint =>
-      'A free server plugin that unlocks more of Moonfin';
+      'A free server plugin that unlocks more of t3cine';
 
   @override
   String get setupMoonbaseIntro =>
-      'Moonbase is free and runs on your server. With it, Moonfin gets:';
+      't3cine server is free and runs on your server. With it, t3cine gets:';
 
   @override
   String get setupMoonbaseAskAdmin =>
@@ -16914,15 +16914,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'It takes a few steps on your server to install. They\'re all at this link.';
 
   @override
-  String get setupMoonbaseInstalling => 'Installing Moonbase...';
+  String get setupMoonbaseInstalling => 'Installing t3cine server...';
 
   @override
   String get setupMoonbaseInstalled =>
-      'Moonbase is installed. It turns on when the server restarts, which stops anything playing right now.';
+      't3cine server is installed. It turns on when the server restarts, which stops anything playing right now.';
 
   @override
   String get setupMoonbaseRestarting =>
-      'The server is restarting. Moonbase turns on once it\'s back.';
+      'The server is restarting. t3cine server turns on once it\'s back.';
 
   @override
   String get moonbaseFeatureSync => 'Settings synced across your devices';
@@ -16947,7 +16947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String setupMoonbaseInstallFailed(String error) {
-    return 'Moonbase couldn\'t be installed. $error';
+    return 't3cine server couldn\'t be installed. $error';
   }
 
   @override
@@ -17049,7 +17049,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoDownloadTranscodedForegroundNote =>
-      'Transcoded qualities only download while Moonfin is open. Original quality also downloads in the background.';
+      'Transcoded qualities only download while t3cine is open. Original quality also downloads in the background.';
 
   @override
   String get autoDownloadTranscodedRunningNote =>
@@ -17057,7 +17057,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoDownloadForegroundOnly =>
-      'Downloads only while Moonfin is open';
+      'Downloads only while t3cine is open';
 
   @override
   String get autoDownloadQualityTitle => 'Auto-download quality';
@@ -17080,7 +17080,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get smartDownloadsEnableDescription =>
-      'When you finish an episode on any device, Moonfin downloads the next ones. Episodes it downloads are deleted once watched.';
+      'When you finish an episode on any device, t3cine downloads the next ones. Episodes it downloads are deleted once watched.';
 
   @override
   String get smartDownloadsKeepReady => 'Episodes to Keep Downloaded';
@@ -17168,15 +17168,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoDownloadBackgroundRefreshSubtitle =>
-      'Allow the system to check for new episodes periodically while Moonfin is closed';
+      'Allow the system to check for new episodes periodically while t3cine is closed';
 
   @override
   String get autoDownloadBackgroundRefreshDenied =>
-      'Background App Refresh is disabled for Moonfin. Enable it in iOS Settings.';
+      'Background App Refresh is disabled for t3cine. Enable it in iOS Settings.';
 
   @override
   String get autoDownloadBackgroundRestrictedAndroid =>
-      'Background usage is restricted for Moonfin in Android Settings.';
+      'Background usage is restricted for t3cine in Android Settings.';
 
   @override
   String get autoDownloadCheckNow => 'Check Now';
@@ -17386,13 +17386,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get topShelfDescription =>
-      'What the Apple TV home screen shows above the Moonfin icon when it is selected. This setting stays on this device.';
+      'What the Apple TV home screen shows above the t3cine icon when it is selected. This setting stays on this device.';
 
   @override
   String get topShelfLatestMedia => 'Latest media';
 
   @override
-  String get topShelfAppBanner => 'Moonfin banner';
+  String get topShelfAppBanner => 't3cine banner';
 
   @override
   String get keepVideoClearOfDynamicIsland =>
@@ -17472,7 +17472,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSyncSubtitle =>
-      'Moonbase plugin sync and customization profiles';
+      't3cine server plugin sync and customization profiles';
 
   @override
   String get navigationBar => 'Navigation Bar';
@@ -17567,7 +17567,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Downloads, storage location, and the image cache';
 
   @override
-  String get settingsServicesSubtitle => 'Seerr and Achievement Badges';
+  String get settingsServicesSubtitle => 'Requests and Achievement Badges';
 
   @override
   String get settingsSignInSection => 'Sign-in';
@@ -17618,7 +17618,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPassthroughSettingsSection => 'Passthrough Settings';
 
   @override
-  String get settingsSeerrHomePageRowsSection => 'Seerr Home Page Rows';
+  String get settingsSeerrHomePageRowsSection => 'Requests Home Page Rows';
 
   @override
   String get settingsSavedCustomHomeRowsSection => 'Saved Custom Home Rows';
@@ -18290,7 +18290,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String siloNativeOfferMessage(String serverName, String address) {
-    return 'This address is the Jellyfin-compatible service of $serverName. Moonfin can connect to Silo directly at $address, with Silo\'s own features.';
+    return 'This address is the Jellyfin-compatible service of $serverName. t3cine can connect to Silo directly at $address, with Silo\'s own features.';
   }
 
   @override
@@ -18301,11 +18301,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siloAppUpdateRequired =>
-      'This Silo server needs a newer version of Moonfin. Update Moonfin to use it.';
+      'This Silo server needs a newer version of t3cine. Update t3cine to use it.';
 
   @override
   String get siloServerUpdateRequired =>
-      'This Silo server is too old for this version of Moonfin. Update Silo to use it.';
+      'This Silo server is too old for this version of t3cine. Update Silo to use it.';
 
   @override
   String get siloTooManyAttempts => 'Too many attempts. Try again later.';
@@ -18352,7 +18352,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siloPlaybackUpdateRequired =>
-      'This Silo server needs a newer version of Moonfin to play.';
+      'This Silo server needs a newer version of t3cine to play.';
 
   @override
   String get siloPlaybackEndedOnServer =>
@@ -18445,7 +18445,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rommUnlinkNote =>
-      'Unlinking stops Moonfin from using your RomM key. The key stays in RomM until you remove it from your API tokens there.';
+      'Unlinking stops t3cine from using your RomM key. The key stays in RomM until you remove it from your API tokens there.';
 
   @override
   String get rommUnlink => 'Unlink';
@@ -18459,7 +18459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rommUnreachable =>
-      'Moonfin couldn\'t reach RomM. Try again in a moment.';
+      't3cine couldn\'t reach RomM. Try again in a moment.';
 
   @override
   String get rommNotAvailable => 'This server has no RomM library.';
@@ -18858,7 +18858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarProblemNeedsSeerr =>
-      'An admin needs to sign in to Seerr in Moonfin before the calendar can load.';
+      'An admin needs to sign in to Requests in t3cine before the calendar can load.';
 
   @override
   String get calendarProblemNotConfigured =>
@@ -18972,7 +18972,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarSettingsRequestButtonSubtitle =>
-      'Show the Seerr request button on missing movies and seasons';
+      'Show requests request button on missing movies and seasons';
 
   @override
   String get calendarSettingsReminders => 'Reminders';
@@ -19389,10 +19389,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show system media controls when watching on another device';
 
   @override
-  String get remoteActivityWatching => 'Watching on Moonfin';
+  String get remoteActivityWatching => 'Watching on t3cine';
 
   @override
-  String get remoteActivityListening => 'Listening on Moonfin';
+  String get remoteActivityListening => 'Listening on t3cine';
 
   @override
   String get clickpadSeeking => 'Allow Clickpad Seeking';
@@ -20297,7 +20297,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   AppLocalizationsEnGb() : super('en_GB');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 't3cine';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -20321,6 +20321,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get animeMarkerSubbedAndDubbed => 'Subbed/Dubbed';
 
   @override
+  String get animeMarkerSubbedShort => 'Sub';
+
+  @override
+  String get animeMarkerDubbedShort => 'Dub';
+
+  @override
+  String get animeMarkerSubbedAndDubbedShort => 'Sub/Dub';
+
+  @override
   String get animeMarkerPending => 'Pending';
 
   @override
@@ -20334,6 +20343,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get signIn => 'Sign In';
+
+  @override
+  String get signingIn => 'Signing in...';
 
   @override
   String get empty => 'Empty';
@@ -20358,6 +20370,14 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get quickConnectInstruction =>
       'Enter this code on your server\'s web dashboard:';
+
+  @override
+  String get quickConnectScanHint =>
+      'Or scan this with a phone that\'s signed in to your server';
+
+  @override
+  String get quickConnectTapOrScanHint =>
+      'Tap to approve in your browser, or scan this with another device';
 
   @override
   String get waitingForAuthorization => 'Waiting for authorisation…';
@@ -20401,7 +20421,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin version $version';
+    return 't3cine version $version';
   }
 
   @override
@@ -20453,7 +20473,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get secureStorageUnavailableMessage =>
-      'Moonfin could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.';
+      't3cine could not access your system keyring. Login can continue, but secure token storage may be unavailable until the keyring is unlocked.';
 
   @override
   String get ok => 'OK';
@@ -20508,10 +20528,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get spotlightMoviesAndShows => 'Movies & Shows';
 
   @override
-  String get spotlightSimilarSeerr => 'Similar (Seerr)';
+  String get spotlightSimilarSeerr => 'Similar (Requests)';
 
   @override
-  String get spotlightRecommendationsSeerr => 'Recommendations (Seerr)';
+  String get spotlightRecommendationsSeerr => 'Recommendations (Requests)';
 
   @override
   String spotlightPeopleCount(int count) {
@@ -20706,10 +20726,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Use the Moonfin Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Seerr integration.';
+      'Use the t3cine Recommends local-library algorithm, Server Recommends from your media server, or the online TMDb\'s Similarity Metrics. Note: Online recommendations require Requests integration.';
 
   @override
-  String get recommendationSystemMoonfin => 'Moonfin Recommends';
+  String get recommendationSystemMoonfin => 't3cine Recommends';
 
   @override
   String get recommendationSystemJellyfin => 'Server Recommends';
@@ -20723,7 +20743,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get recommendationsApplyParentalRatingCapSubtitle =>
-      'Limit Moonfin Recommends suggestions by parental rating of target media';
+      'Limit t3cine Recommends suggestions by parental rating of target media';
 
   @override
   String get interfaceStyle => 'Interface Style';
@@ -20752,7 +20772,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'Override the detected layout when this device is read wrong. Restart Moonfin for changes to take effect.';
+      'Override the detected layout when this device is read wrong. Restart t3cine for changes to take effect.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automatic';
@@ -20827,7 +20847,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get customThemeSubtitle =>
-      'Custom themes alter visual elements across Moonfin. Choose one of these options to suit your style.';
+      'Custom themes alter visual elements across t3cine. Choose one of these options to suit your style.';
 
   @override
   String get keyboardStyleClassic => 'Classic';
@@ -20846,10 +20866,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Let a connected game controller move focus and select items';
 
   @override
-  String get themeMoonfin => 'Moonfin';
+  String get themeMoonfin => 't3cine';
 
   @override
-  String get themeMoonfinSubtitle => 'The original clean Moonfin default.';
+  String get themeMoonfinSubtitle => 'The original clean t3cine default.';
 
   @override
   String get themeNeonPulse => 'Neon Pulse';
@@ -20924,7 +20944,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get exitApp => 'Exit Moonfin?';
+  String get exitApp => 'Exit t3cine?';
 
   @override
   String get exitAppConfirmation => 'Are you sure you want to exit?';
@@ -22056,7 +22076,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get shuffleAllMusic => 'Shuffle all music';
 
   @override
-  String get carSignInPrompt => 'Sign in to Moonfin on your phone';
+  String get carSignInPrompt => 'Sign in to t3cine on your phone';
 
   @override
   String get carServerUnreachable => 'Can\'t reach your server';
@@ -22336,7 +22356,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get shortcutToggleFullscreen => 'Fullscreen on or off';
 
   @override
-  String get shortcutQuit => 'Quit Moonfin';
+  String get shortcutQuit => 'Quit t3cine';
 
   @override
   String get shortcutPlayPause => 'Play or pause';
@@ -22818,10 +22838,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get seerr => 'Seerr';
+  String get seerr => 'Discover';
 
   @override
-  String get seerrAccountType => 'Seerr Account Type';
+  String get seerrAccountType => 'Requests Account Type';
 
   @override
   String get jellyfinAccount => 'Jellyfin';
@@ -23227,7 +23247,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get loadingAnimationDescription =>
-      'Customize the loading animations used throughout Moonfin';
+      'Customize the loading animations used throughout t3cine';
 
   @override
   String get loadingAnimationConfiguration => 'Loading Animation Configuration';
@@ -23236,7 +23256,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get loadingAnimationImage => 'Image';
 
   @override
-  String get loadingAnimationImageMoonfinLogo => 'Moonfin Logo';
+  String get loadingAnimationImageMoonfinLogo => 't3cine Logo';
 
   @override
   String get loadingAnimationImageSpinner => 'Spinner';
@@ -23248,7 +23268,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get loadingAnimationImageMoonPhases => 'Moon Phases';
 
   @override
-  String get loadingAnimationImageMoonfinPhases => 'Moonfin Phases';
+  String get loadingAnimationImageMoonfinPhases => 't3cine Phases';
 
   @override
   String get loadingAnimationImageNeonfinPhases => 'Neonfin Phases';
@@ -23585,11 +23605,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get detailMetadataGenres => 'Genres';
 
   @override
-  String get detailMetadataSeerrAvailability => 'Seerr Availability';
+  String get detailMetadataSeerrAvailability => 'Requests Availability';
 
   @override
   String get detailMetadataSeerrAvailabilitySubtitle =>
-      'Shows request and media availability status from Seerr';
+      'Shows request and media availability status from Requests';
 
   @override
   String get detailMetadataUpcomingEpisodeDate => 'Upcoming Episodes';
@@ -24042,7 +24062,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get notSetMpvConf =>
-      'Not set. Moonfin will try a default mpv.conf in app/data folders.';
+      'Not set. t3cine will try a default mpv.conf in app/data folders.';
 
   @override
   String get selectMpvConf => 'Select mpv.conf';
@@ -24304,7 +24324,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android only lets Moonfin write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.';
+      'Android only lets t3cine write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.';
 
   @override
   String get saveToDownloadsFolder => 'Save to Downloads folder';
@@ -24388,7 +24408,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get navbarAlwaysExpanded => 'Always Expand Navbar Labels';
 
   @override
-  String get showSeerrButton => 'Show Seerr Button';
+  String get showSeerrButton => 'Show Requests Button';
 
   @override
   String get navbarOpacity => 'Navbar Opacity';
@@ -24502,7 +24522,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get libraryVisibilityDescription =>
-      'Toggle home page visibility per library. Restart Moonfin for changes to take effect.';
+      'Toggle home page visibility per library. Restart t3cine for changes to take effect.';
 
   @override
   String get showInNavigation => 'Show in navigation';
@@ -24547,7 +24567,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Choose between various media bar styles, or turn the media bar off';
 
   @override
-  String get mediaBarModeMoonfin => 'Moonfin';
+  String get mediaBarModeMoonfin => 't3cine';
 
   @override
   String get mediaBarModeMakd => 'MakD';
@@ -24881,7 +24901,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get screensaverBackdropBlack => 'Black';
 
   @override
-  String get screensaverBackdropMoonfin => 'Moonfin';
+  String get screensaverBackdropMoonfin => 't3cine';
 
   @override
   String get screensaverBackdropCalm => 'Calm';
@@ -24896,7 +24916,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get screensaverAdditionalComponent => 'Additional Component';
 
   @override
-  String get screensaverComponentMoonfinLogo => 'Moonfin Logo';
+  String get screensaverComponentMoonfinLogo => 't3cine Logo';
 
   @override
   String get screensaverComponentRunner => 'Runner';
@@ -25030,7 +25050,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get genresAndTags => 'Genres and Tags';
 
   @override
-  String get seerrDiscoveryRows => 'Seerr Discovery Rows';
+  String get seerrDiscoveryRows => 'Requests Discovery Rows';
 
   @override
   String get yourWatchlist => 'Your Watchlist';
@@ -25039,15 +25059,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get resetRowsToDefaults => 'Reset rows to defaults';
 
   @override
-  String get enableSeerr => 'Enable Seerr';
+  String get enableSeerr => 'Enable Requests';
 
   @override
   String get showSeerrInNavigation =>
-      'Show Seerr in navigation (requires server plugin)';
+      'Show Requests in navigation (requires server plugin)';
 
   @override
   String get seerrUnavailable =>
-      'Unavailable because server plugin Seerr support is disabled.';
+      'Unavailable because server plugin Requests support is disabled.';
 
   @override
   String get nsfwFilter => 'NSFW Filter';
@@ -25063,11 +25083,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Include missing items on Collection pages';
 
   @override
-  String get showSeerrAvailabilityBadges => 'Show Seerr Availability Badges';
+  String get showSeerrAvailabilityBadges => 'Show Requests Availability Badges';
 
   @override
   String get showSeerrAvailabilityBadgesDescription =>
-      'Show the Seerr status on posters and seasons across the app';
+      'Show requests status on posters and seasons across the app';
 
   @override
   String get seerrNotificationsSection => 'Notifications';
@@ -25130,15 +25150,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get discoverRows => 'Seerr Discovery Page';
+  String get discoverRows => 'Requests Discovery Page';
 
   @override
   String get discoverRowsDescriptionPlugin =>
-      'Enable rows to see on Seerr main page. Drag to reorder. Custom order syncs with Moonbase.';
+      'Enable rows to see on Requests main page. Drag to reorder. Custom order syncs with t3cine server.';
 
   @override
   String get discoverRowsDescription =>
-      'Enable rows to see on Seerr main page. Drag to reorder. Custom order syncs with Moonbase.';
+      'Enable rows to see on Requests main page. Drag to reorder. Custom order syncs with t3cine server.';
 
   @override
   String get enabled => 'Enabled';
@@ -25161,7 +25181,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get sourceCode => 'Source Code';
 
   @override
-  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+  String get sourceCodeUrl => 'https://github.com/tetresbr/t3cine-app';
 
   @override
   String get checkForUpdatesNow => 'Check for Updates Now';
@@ -25313,7 +25333,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get seerrSettings => 'Seerr Settings';
+  String get seerrSettings => 'Requests Settings';
 
   @override
   String get requestMore => 'Request More';
@@ -25337,7 +25357,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get cancelRequest4k => 'Cancel 4K Request';
 
   @override
-  String get playInMoonfin => 'Play in Moonfin';
+  String get playInMoonfin => 'Play in t3cine';
 
   @override
   String get requestedByLabel => 'Requested by';
@@ -25382,7 +25402,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get keep => 'Keep';
 
   @override
-  String get itemNotFoundInLibrary => 'Item not found in your Moonfin library';
+  String get itemNotFoundInLibrary => 'Item not found in your t3cine library';
 
   @override
   String get errorSearchingLibrary => 'Error searching library';
@@ -26003,7 +26023,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get adminServerRebootMessage =>
-      'Server reboot in progress, please restart Moonfin';
+      'Server reboot in progress, please restart t3cine';
 
   @override
   String get adminActiveSessions => 'Active Sessions';
@@ -29584,7 +29604,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get settingsShowSeerrButtonInNavigation =>
-      'Show the Seerr button in the navigation bar';
+      'Show requests button in the navigation bar';
 
   @override
   String get settingsAlwaysExpandNavbarLabels =>
@@ -29592,7 +29612,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get settingsLibraryVisibilitySubtitle =>
-      'Toggle home page visibility per library. Restart Moonfin for changes to take effect.';
+      'Toggle home page visibility per library. Restart t3cine for changes to take effect.';
 
   @override
   String get settingsMediaBarAndLocalPreviews => 'Media Bar & Local Previews';
@@ -29712,7 +29732,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get settingsJoinTheDiscord => 'Join the Discord';
 
   @override
-  String get settingsSupportMoonfin => 'Support Moonfin';
+  String get settingsSupportMoonfin => 'Support t3cine';
 
   @override
   String get settingsSupportMoonfinSubtitle =>
@@ -29731,14 +29751,14 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get settingsPrivacyPolicy => 'Privacy Policy';
 
   @override
-  String get settingsPrivacyPolicySubtitle => 'How Moonfin handles your data';
+  String get settingsPrivacyPolicySubtitle => 'How t3cine handles your data';
 
   @override
   String get settingsCheckForUpdates => 'Check for Updates';
 
   @override
   String get settingsCheckForUpdatesSubtitle =>
-      'Check for the latest Moonfin release';
+      'Check for the latest t3cine release';
 
   @override
   String get settingsBoth => 'Both';
@@ -30190,7 +30210,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get themeEditorSubtitle =>
-      'Open the Moonfin Theme Editor in your browser';
+      'Open the t3cine Theme Editor in your browser';
 
   @override
   String get homeScreen => 'Home Screen';
@@ -30307,7 +30327,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get displayStudiosRowsSubtitle => 'Show Studio row in Home Sections.';
 
   @override
-  String get sinceYouWatchedSourceLocal => 'Moonfin Recommends';
+  String get sinceYouWatchedSourceLocal => 't3cine Recommends';
 
   @override
   String get sinceYouWatchedSourceServer => 'Server Recommends';
@@ -30515,7 +30535,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get webDiagnostics => 'Web diagnostics';
 
   @override
-  String get webDiagnosticsTitle => 'Moonfin Web Diagnostics';
+  String get webDiagnosticsTitle => 't3cine Web Diagnostics';
 
   @override
   String get webDiagnosticsIntro =>
@@ -30531,11 +30551,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.';
+      't3cine detected an HTTPS page trying to call an HTTP server URL. Browsers block this request before it reaches your server.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.';
+      't3cine detected a browser-level request failure that is commonly caused by missing CORS or preflight headers on the media server.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -30583,7 +30603,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Fix: serve your media server or proxy endpoint via HTTPS, or load Moonfin over HTTP on trusted local networks only.';
+      'Fix: serve your media server or proxy endpoint via HTTPS, or load t3cine over HTTP on trusted local networks only.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -30694,10 +30714,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get guestAppearances => 'Guest Appearances';
 
   @override
-  String get appearancesSeerr => 'Appearances (Seerr)';
+  String get appearancesSeerr => 'Appearances (Requests)';
 
   @override
-  String get crewContributionsSeerr => 'Crew Contributions (Seerr)';
+  String get crewContributionsSeerr => 'Crew Contributions (Requests)';
 
   @override
   String get watchWithGroup => 'Watch with group';
@@ -31911,7 +31931,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart Moonfin to apply.';
+      'Impeller is Flutter\'s modern GPU renderer for smoother animations and less stutter. On some TV boxes and older GPUs it can cause glitches or black video; switch it Off if you see those. Automatic picks the best default for your device. Restart t3cine to apply.';
 
   @override
   String get impellerAuto => 'Automatic';
@@ -31927,7 +31947,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get impellerRestartMessage =>
-      'Moonfin needs to restart to change the rendering engine. Close the app now, then reopen it to apply.';
+      't3cine needs to restart to change the rendering engine. Close the app now, then reopen it to apply.';
 
   @override
   String get impellerCloseNow => 'Close app now';
@@ -32203,7 +32223,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get clearFilters => 'Clear Filters';
 
   @override
-  String get seerrShortcutsRow => 'Seerr Browse';
+  String get seerrShortcutsRow => 'Requests Browse';
 
   @override
   String get seerrReleased => 'Released';
@@ -32344,7 +32364,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get setupTourMoreHeader => 'There is more waiting in Settings';
 
   @override
-  String get setupTourBulletRequests => 'Seerr requests';
+  String get setupTourBulletRequests => 'Requests requests';
 
   @override
   String get setupTourBulletThemes => 'Custom themes';
@@ -32409,7 +32429,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get autoDownloadTranscodedForegroundNote =>
-      'Transcoded qualities only download while Moonfin is open. Original quality also downloads in the background.';
+      'Transcoded qualities only download while t3cine is open. Original quality also downloads in the background.';
 
   @override
   String get autoDownloadTranscodedRunningNote =>
@@ -32417,7 +32437,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get autoDownloadForegroundOnly =>
-      'Downloads only while Moonfin is open';
+      'Downloads only while t3cine is open';
 
   @override
   String get autoDownloadQualityTitle => 'Auto-download quality';
@@ -32468,15 +32488,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get autoDownloadBackgroundRefreshSubtitle =>
-      'Allow the system to check for new episodes periodically while Moonfin is closed';
+      'Allow the system to check for new episodes periodically while t3cine is closed';
 
   @override
   String get autoDownloadBackgroundRefreshDenied =>
-      'Background App Refresh is disabled for Moonfin. Enable it in iOS Settings.';
+      'Background App Refresh is disabled for t3cine. Enable it in iOS Settings.';
 
   @override
   String get autoDownloadBackgroundRestrictedAndroid =>
-      'Background usage is restricted for Moonfin in Android Settings.';
+      'Background usage is restricted for t3cine in Android Settings.';
 
   @override
   String get autoDownloadCheckNow => 'Check now';

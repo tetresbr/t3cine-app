@@ -30,7 +30,6 @@ import '../screens/auth/emby_connect_screen.dart';
 import '../screens/auth/plex_sign_in_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/server_screen.dart';
-import '../screens/auth/server_select_screen.dart';
 import '../screens/auth/startup_screen.dart';
 import '../screens/web_diagnostics_screen.dart';
 import '../screens/browse/all_genres_screen.dart';
@@ -93,6 +92,8 @@ import 'destinations.dart';
 import 'focus_route_observer.dart';
 import 'route_lifecycle_observer.dart';
 import '../screens/watch_party/watch_together_route.dart';
+import '../../t3cine/servidor_t3cine.dart';
+import '../../t3cine/t3cine.dart';
 
 const _authRoutes = {
   Destinations.startup,
@@ -110,6 +111,7 @@ const _authRoutes = {
 /// answers false for anything it can't decide cheaply, since letting somebody
 /// through to Home costs nothing next to stranding them outside it.
 bool _shouldRunSetupWizard() {
+  if (T3cine.ecraFixo) return false; // t3cine: sem assistente inicial, já vem configurada
   try {
     final client = SetupWizardGate.activeClient();
     if (client == null) return false;
@@ -279,7 +281,8 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: Destinations.serverSelect,
-      builder: (context, state) => const ServerSelectScreen(),
+      // t3cine: sem escolha de servidor, só o t3cine.
+      builder: (context, state) => const ServidorT3cine(),
     ),
     GoRoute(
       path: Destinations.setup,

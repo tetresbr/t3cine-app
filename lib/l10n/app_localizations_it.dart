@@ -657,7 +657,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin will close to change its icon. Open it again from the new icon.';
+      't3cine will close to change its icon. Open it again from the new icon.';
 
   @override
   String get interfaceStyleAutomatic => 'Automatico';
@@ -13494,7 +13494,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra poster personalizzabili che si espandono al focus. Disabilita per mostrare sempre la miniatura orizzontale.';
 
   @override
-  String get homeRowsAllRows => 'All rows';
+  String get homeRowsAllRows => 'Tutte le righe';
 
   @override
   String get homeRowsAllRowsTypeDescription =>
@@ -13999,7 +13999,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hdrToneMappingDescription =>
-      'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in Moonfin instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.';
+      'Set this to your screen\'s peak brightness, and HDR10 titles mastered brighter get tone mapped to it in t3cine instead of by the screen. Needs tvOS or macOS 26. Dolby Vision and HDR10+ play as usual. On Apple TV, Dolby Atmos in Dolby Digital Plus plays as plain surround.';
 
   @override
   String get binauralHeadphones => 'Binaural audio for headphones';
@@ -17726,11 +17726,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeRows => 'Righe';
 
   @override
-  String get arrangeRows => 'Arrange Rows';
+  String get arrangeRows => 'Riordina Righe';
 
   @override
   String get arrangeRowsSubtitle =>
-      'Turn rows on and off and move them with Left and Right';
+      'Attiva o disattiva righe e muovile con Sinistra e Destra';
 
   @override
   String get homeRowsSubtitle =>
@@ -19646,10 +19646,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Show system media controls when watching on another device';
 
   @override
-  String get remoteActivityWatching => 'Watching on Moonfin';
+  String get remoteActivityWatching => 'Watching on t3cine';
 
   @override
-  String get remoteActivityListening => 'Listening on Moonfin';
+  String get remoteActivityListening => 'Listening on t3cine';
 
   @override
   String get clickpadSeeking => 'Allow Clickpad Seeking';

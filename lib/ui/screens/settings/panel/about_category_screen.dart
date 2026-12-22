@@ -22,6 +22,13 @@ class _AboutCategoryScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
+          // t3cine: a base e a licença, como a GPL-3.0 pede.
+          Center(
+            child: Text(
+              'baseado no Moonfin ${T3cine.versaoMoonfin} (GPL-3.0)',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
           const SizedBox(height: 16),
           const Divider(),
           _SectionHeader(l10n.settingsAppInfo),
@@ -43,10 +50,11 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.sourceCodeUrl),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url: 'https://github.com/Moonfin-Client/Moonfin-Core',
+                  url: T3cine.codigo,
                   title: l10n.sourceCode,
                 ),
               ),
+              if (!T3cine.ecraFixo) // t3cine: problemas vêm ao dono, não aos autores do Moonfin
               _TvSettingsListTile(
                 leading: const Icon(Icons.bug_report),
                 title: Text(l10n.settingsReportAnIssue),
@@ -87,6 +95,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                   context.navigateTopLevel(Destinations.setup);
                 },
               ),
+              if (!T3cine.ecraFixo)
               _TvSettingsListTile(
                 leading: const Icon(Icons.forum),
                 title: Text(l10n.settingsJoinDiscord),
@@ -97,6 +106,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                   title: l10n.settingsJoinTheDiscord,
                 ),
               ),
+              if (!T3cine.ecraFixo)
               _TvSettingsListTile(
                 leading: const Icon(Icons.favorite),
                 title: Text(l10n.settingsSupportMoonfin),
@@ -114,11 +124,11 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.settingsOpenSourceLicenseNotices),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url:
-                      'https://github.com/Moonfin-Client/Moonfin-Core/blob/main/LICENSE',
+                  url: '${T3cine.codigo}/blob/main/LICENSE',
                   title: l10n.settingsLicenses,
                 ),
               ),
+              if (!T3cine.ecraFixo)
               _TvSettingsListTile(
                 leading: const Icon(Icons.privacy_tip),
                 title: Text(l10n.settingsPrivacyPolicy),
