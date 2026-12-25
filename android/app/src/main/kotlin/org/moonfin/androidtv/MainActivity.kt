@@ -417,6 +417,12 @@ class MainActivity : AudioServiceActivity(), GamepadsCompatibleActivity {
             AppIconSwitcher.CHANNEL,
         ).setMethodCallHandler(AppIconSwitcher(applicationContext))
 
+        // t3cine: instalar a atualização
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            Instalador.CHANNEL,
+        ).setMethodCallHandler(Instalador(applicationContext))
+
         val exitHistory = ProcessExitHistory.get(this)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,

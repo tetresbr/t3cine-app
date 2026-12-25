@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/services/app_update_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../../t3cine/atualizacao.dart';
 import '../../util/platform_detection.dart';
 import 'track_selector_dialog.dart';
 
@@ -41,6 +42,11 @@ Future<void> showAppUpdateDialog(
   BuildContext context,
   DesktopUpdateInfo update,
 ) async {
+  // t3cine: no Android há sempre o botão Instalar, também na TV
+  if (Platform.isAndroid) {
+    await T3cineAtualizacao.mostrar(context, update);
+    return;
+  }
   final l10n = AppLocalizations.of(context);
 
   final choice = await showStyledPlayerDialog<String>(

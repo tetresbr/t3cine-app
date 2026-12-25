@@ -1,3 +1,4 @@
+import 't3cine/t3cine.dart';
 import 'dart:async';
 import 'dart:ui' show AppExitResponse;
 
@@ -348,7 +349,7 @@ class _MoonfinAppState extends State<MoonfinApp> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         OfflineBanner(),
-                                        AppUpdateBanner(),
+                                        if (!T3cine.ecraFixo) AppUpdateBanner(), // t3cine: ver T3cineAtualizacao
                                       ],
                                     ),
                                   ),
