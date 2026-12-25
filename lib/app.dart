@@ -27,6 +27,7 @@ import 'data/services/remove_watched_service.dart';
 import 'data/services/download_service.dart';
 import 'data/services/seerr_notification_service.dart';
 import 'data/services/plugin_sync_service.dart';
+import 'data/models/server_message.dart';
 import 'data/services/server_messages_service.dart';
 import 'data/services/retro_artwork/retro_artwork_data_source.dart';
 import 'data/services/theme_music_service.dart';
@@ -1543,17 +1544,36 @@ class _ConnectivityListenerState extends ConsumerState<_ConnectivityListener>
     return navContext.mounted ? navContext : null;
   }
 
-  /// Opens the messages window for messages the admin marked as "open the
-  /// window". Nothing else opens on its own.
+  /// t3cine: as mensagens do servidor não abrem janela: aparecem uma a uma no
+  /// canto, com o tempo a contar, e ficam na caixa de mensagens.
+  final _avisos = <ServerMessage>[];
+  bool _aAvisar = false;
+
+  void _proximoAviso() {
+    final navContext = _navigatorContext();
+    if (_avisos.isEmpty || navContext == null) {
+      _aAvisar = false;
+      return;
+    }
+    _aAvisar = true;
+    final aviso = _avisos.removeAt(0);
+    FloatingNotification.show(
+      navContext,
+      aviso.title,
+      aviso.body,
+      () => showServerMessagesDialog(navContext),
+      onClosed: _proximoAviso,
+    );
+  }
   void _handleServerMessagesChanged() {
     final service = GetIt.instance<ServerMessagesService>();
     if (service.pendingPopups.isEmpty) return;
 
-    final navContext = _navigatorContext();
-    if (navContext == null) return;
+    if (_navigatorContext() == null) return;
 
+    _avisos.addAll(service.pendingPopups);
     service.markPopupsRead();
-    showServerMessagesDialog(navContext);
+    if (!_aAvisar) _proximoAviso();
   }
 
   /// Fires whenever server reachability flips (either way) so home swaps

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moonfin/t3cine/assistir.dart';
@@ -89,6 +91,38 @@ void main() {
     ));
     await tester.pump();
     await tester.pump();
+    expect(tocados, ['ep1']);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('ficou pronto com uma janela por cima: começa quando ela fecha', (tester) async {
+    final tocados = <String>[];
+    final resposta200 = Completer<RespostaPainel?>();
+    var primeira = true;
+    await tester.pumpWidget(MaterialApp(
+      home: AssistirEcra(
+        titulo: 'Série',
+        controlador: AssistirControlador(
+          buscar: (_) {
+            if (!primeira) return Completer<RespostaPainel?>().future;
+            primeira = false;
+            return resposta200.future;
+          },
+          esperaLegenda: true,
+        ),
+        aoTocar: tocados.add,
+      ),
+    ));
+    final context = tester.element(find.byType(AssistirEcra));
+    unawaited(showDialog<void>(context: context, builder: (_) => const AlertDialog(title: Text('aviso'))));
+    await tester.pump(const Duration(seconds: 1));
+    resposta200.complete((status: 200, json: resposta('pronto', item: 'ep1', legenda: true)));
+    await tester.pump();
+    await tester.pump();
+    expect(tocados, isEmpty);
+    Navigator.of(context).pop();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
     expect(tocados, ['ep1']);
     await tester.pumpWidget(const SizedBox());
   });

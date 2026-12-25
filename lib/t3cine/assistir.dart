@@ -168,8 +168,20 @@ class _AssistirEcraState extends State<AssistirEcra> {
   void _mudou() {
     if (!mounted) return;
     setState(() {});
-    // só começa se a pessoa ainda estiver neste ecrã
-    if (c.podeComecar && !_tocou && ModalRoute.of(context)?.isCurrent != false) _tocar();
+    _comecarSePuder();
+  }
+
+  /// Só começa se a pessoa ainda estiver neste ecrã. Com uma janela por cima
+  /// espera que ela feche: [didChangeDependencies] volta a chamar isto.
+  void _comecarSePuder() {
+    if (mounted && c.podeComecar && !_tocou && ModalRoute.of(context)?.isCurrent != false) _tocar();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    ModalRoute.of(context); // avisa quando este ecrã volta a ficar por cima
+    WidgetsBinding.instance.addPostFrameCallback((_) => _comecarSePuder());
   }
 
   void _tocar() {

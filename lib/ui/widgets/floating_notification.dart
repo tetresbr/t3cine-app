@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:moonfin_design/moonfin_design.dart';
 
@@ -19,6 +17,7 @@ class FloatingNotification {
     IconData icon = Icons.notifications_active_outlined,
     Duration duration = displayDuration,
     List<(String, VoidCallback)> actions = const [],
+    VoidCallback? onClosed,
   }) {
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;
@@ -34,6 +33,7 @@ class FloatingNotification {
         actions: actions,
         onDismissed: () {
           if (entry.mounted) entry.remove();
+          onClosed?.call(); // t3cine: o aviso seguinte só entra quando este sai
         },
       ),
     );
@@ -67,11 +67,12 @@ class _FloatingNotificationCard extends StatefulWidget {
 }
 
 class _FloatingNotificationCardState extends State<_FloatingNotificationCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _fade;
   late final Animation<Offset> _slide;
-  Timer? _autoDismissTimer;
+  // t3cine: a barra de tempo; quando se esvazia, o aviso sai
+  late final AnimationController _tempo;
   bool _dismissing = false;
 
   @override
@@ -87,12 +88,15 @@ class _FloatingNotificationCardState extends State<_FloatingNotificationCard>
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     _controller.forward();
-    _autoDismissTimer = Timer(widget.duration, _dismiss);
+    _tempo = AnimationController(vsync: this, duration: widget.duration);
+    _tempo.forward().whenComplete(() {
+      if (mounted) _dismiss();
+    });
   }
 
   @override
   void dispose() {
-    _autoDismissTimer?.cancel();
+    _tempo.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -100,7 +104,6 @@ class _FloatingNotificationCardState extends State<_FloatingNotificationCard>
   void _dismiss() {
     if (_dismissing) return;
     _dismissing = true;
-    _autoDismissTimer?.cancel();
     _controller.reverse().whenComplete(widget.onDismissed);
   }
 
@@ -132,7 +135,13 @@ class _FloatingNotificationCardState extends State<_FloatingNotificationCard>
           ),
         ],
       ),
-      child: Row(
+      // t3cine: conteúdo e, por baixo, o tempo que falta
+      child: IntrinsicWidth(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -186,6 +195,19 @@ class _FloatingNotificationCardState extends State<_FloatingNotificationCard>
             ),
           ),
         ],
+      ),
+            const SizedBox(height: 8),
+            AnimatedBuilder(
+              animation: _tempo,
+              builder: (_, _) => LinearProgressIndicator(
+                value: 1 - _tempo.value,
+                minHeight: 3,
+                color: AppColorScheme.accent,
+                backgroundColor: Colors.transparent,
+              ),
+            ),
+          ],
+        ),
       ),
     );
 
