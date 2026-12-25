@@ -20,10 +20,7 @@ import '../../preference/user_preferences.dart';
 import '../../preference/preference_constants.dart';
 import '../../preview/preview_mode.dart';
 import '../../preview/preview_scenes.dart';
-import '../../util/game_cores.dart';
 import '../../util/platform_detection.dart';
-import '../screens/auth/emby_connect_screen.dart';
-import '../screens/auth/plex_sign_in_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/server_screen.dart';
 import '../screens/auth/startup_screen.dart';
@@ -39,38 +36,15 @@ import '../screens/browse/library_browse_screen.dart';
 import '../screens/browse/library_genres_screen.dart';
 import '../screens/browse/library_letters_screen.dart';
 import '../screens/browse/library_suggestions_screen.dart';
-import '../screens/browse/book_category_screen.dart';
-import '../screens/browse/book_library_screen.dart';
-import '../screens/browse/music_category_screen.dart';
-import '../screens/browse/music_library_screen.dart';
-import '../widgets/book/book_navigation.dart';
-import '../widgets/music/music_navigation.dart';
 import '../../data/models/tmdb_item_ref.dart';
 import '../screens/detail/item_detail_screen.dart';
 import '../screens/detail/layout/detail_layout.dart';
-import '../screens/games/game_library_screen.dart';
-import '../screens/games/game_system_screen.dart';
-import '../screens/games/game_detail_screen.dart';
-import '../screens/games/romm_account_screen.dart';
-import '../screens/playback/game_emulator_screen.dart';
-import '../screens/playback/native_game_player_screen.dart';
 import '../screens/detail/item_list_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/home/kids_home_screen.dart';
 import '../screens/seerr/seerr_browse_screen.dart';
 import '../screens/seerr/seerr_discover_screen.dart';
 import '../screens/seerr/seerr_requests_screen.dart';
-import '../screens/livetv/live_tv_channel_player_loader.dart';
-import '../screens/livetv/live_tv_guide_screen.dart';
-import '../screens/livetv/live_tv_player_screen.dart';
-import '../../data/viewmodels/book_browse_view_model.dart' show BookScope;
-import '../../data/viewmodels/live_tv_guide_view_model.dart';
-import '../screens/livetv/live_tv_recordings_screen.dart';
-import '../screens/livetv/live_tv_schedule_screen.dart';
-import '../screens/livetv/live_tv_screen.dart';
-import '../screens/livetv/live_tv_series_recordings_screen.dart';
-import '../screens/playback/audio_player_screen.dart';
-import '../screens/playback/book_reader_screen.dart';
 import '../screens/playback/external_player_host_screen.dart';
 import '../screens/playback/next_up_screen.dart';
 import '../screens/playback/photo_player_screen.dart';
@@ -78,7 +52,6 @@ import '../screens/playback/still_watching_screen.dart';
 import '../screens/playback/trailer_player_screen.dart';
 import '../screens/playback/video_player_screen.dart';
 import '../screens/playback/appletv_player_host_screen.dart';
-import '../screens/playback/appletv_livetv_player_host_screen.dart';
 import '../screens/search/kids_shows_screen.dart';
 import '../screens/search/search_screen.dart';
 import '../screens/settings/settings_side_panel.dart';
@@ -87,7 +60,6 @@ import '../screens/setup/setup_wizard_screen.dart';
 import 'destinations.dart';
 import 'focus_route_observer.dart';
 import 'route_lifecycle_observer.dart';
-import '../screens/watch_party/watch_together_route.dart';
 import '../../t3cine/servidor_t3cine.dart';
 import '../../t3cine/t3cine.dart';
 
@@ -200,6 +172,11 @@ Page<void> _detailPage(
   );
 }
 
+const _t3cineSemRota = [
+  '/live-tv', '/games', '/game/', '/game-player', '/romm-account', '/kids/games', '/music/', '/books/', '/player/book',
+  '/player/audio', '/watch-party', '/emby-connect', '/plex-sign-in',
+];
+
 final appRouter = GoRouter(
   initialLocation: Destinations.startup,
   observers: [
@@ -211,6 +188,8 @@ final appRouter = GoRouter(
   ],
   redirect: (context, state) {
     final path = state.uri.path;
+    // t3cine: funções que a app não tem.
+    if (_t3cineSemRota.any(path.startsWith)) return Destinations.home;
     if (_authRoutes.contains(path)) return null;
     // The old Folders screen, for a bookmark or a link from an older app.
     if (path == '/folders') return Destinations.home;
@@ -270,17 +249,6 @@ final appRouter = GoRouter(
     GoRoute(
       path: Destinations.setup,
       builder: (context, state) => const SetupWizardScreen(),
-    ),
-    GoRoute(
-      path: Destinations.embyConnect,
-      redirect: (_, _) => T3cine.ecraFixo ? Destinations.serverSelect : null, // t3cine
-      builder: (context, state) => const EmbyConnectScreen(),
-    ),
-    GoRoute(
-      path: Destinations.plexSignIn,
-      redirect: (_, _) => T3cine.ecraFixo ? Destinations.serverSelect : null, // t3cine
-      builder: (context, state) =>
-          PlexSignInScreen(address: state.uri.queryParameters['address']),
     ),
     GoRoute(
       path: Destinations.webDiagnostics,
@@ -343,15 +311,6 @@ final appRouter = GoRouter(
               : HomeScreen(key: key),
         );
       },
-    ),
-    GoRoute(
-      path: Destinations.watchParty,
-      builder: (context, state) => WatchPartyLinkScreen(
-        code: state.uri.queryParameters['code'],
-        serverId: state.uri.queryParameters['serverId'],
-        address: state.uri.queryParameters['address'],
-        switched: state.uri.queryParameters['userId'] != null,
-      ),
     ),
     GoRoute(
       path: Destinations.search,
@@ -461,10 +420,6 @@ final appRouter = GoRouter(
           const KidsShowsScreen(movies: true, activeRoute: Destinations.home),
     ),
     GoRoute(
-      path: Destinations.kidsGames,
-      builder: (context, state) => const KidsGamesScreen(),
-    ),
-    GoRoute(
       path: Destinations.folderBrowse,
       builder: (context, state) {
         final folderId = state.pathParameters['folderId']!;
@@ -477,48 +432,6 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final collectionId = state.pathParameters['collectionId']!;
         return CollectionScreen(collectionId: collectionId);
-      },
-    ),
-    GoRoute(
-      path: Destinations.musicBrowse,
-      builder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        return MusicLibraryScreen(libraryId: libraryId);
-      },
-    ),
-    GoRoute(
-      path: Destinations.musicCategoryBrowse,
-      redirect: (context, state) =>
-          MusicCategoryKind.parse(state.pathParameters['category']) == null
-          ? Destinations.musicLibrary(state.pathParameters['libraryId']!)
-          : null,
-      builder: (context, state) => MusicCategoryScreen(
-        libraryId: state.pathParameters['libraryId']!,
-        kind: MusicCategoryKind.parse(state.pathParameters['category'])!,
-        show: state.uri.queryParameters['show'],
-      ),
-    ),
-    GoRoute(
-      path: Destinations.bookCategoryBrowse,
-      redirect: (context, state) =>
-          BookCategoryKind.parse(state.pathParameters['category']) == null
-          ? Destinations.bookLibrary(state.pathParameters['libraryId']!)
-          : null,
-      builder: (context, state) => BookCategoryScreen(
-        libraryId: state.pathParameters['libraryId']!,
-        kind: BookCategoryKind.parse(state.pathParameters['category'])!,
-        scope: BookScope.values.asNameMap()[state.uri.queryParameters['scope']],
-      ),
-    ),
-    GoRoute(
-      path: Destinations.bookBrowse,
-      builder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        final collectionType = state.uri.queryParameters['collectionType'];
-        return BookLibraryScreen(
-          libraryId: libraryId,
-          collectionType: collectionType,
-        );
       },
     ),
     GoRoute(
@@ -591,149 +504,7 @@ final appRouter = GoRouter(
     ),
 
     // Games
-    GoRoute(
-      path: Destinations.gameSystem,
-      builder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        final systemId = state.pathParameters['systemId']!;
-        return GameSystemScreen(
-          key: ValueKey('game-system-$libraryId-$systemId'),
-          libraryId: libraryId,
-          systemId: systemId,
-          systemName: state.uri.queryParameters['name'],
-        );
-      },
-    ),
-    GoRoute(
-      path: Destinations.gameLibrary,
-      builder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        return GameLibraryScreen(
-          key: ValueKey('game-lib-$libraryId'),
-          libraryId: libraryId,
-          title: state.uri.queryParameters['title'],
-        );
-      },
-    ),
-    GoRoute(
-      path: Destinations.gameDetail,
-      builder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        final gameId = state.pathParameters['gameId']!;
-        return GameDetailScreen(
-          key: ValueKey('game-$gameId'),
-          libraryId: libraryId,
-          gameId: gameId,
-        );
-      },
-    ),
-    GoRoute(
-      path: Destinations.rommAccount,
-      builder: (context, state) => const RommAccountScreen(),
-    ),
-    GoRoute(
-      path: Destinations.gamePlayer,
-      pageBuilder: (context, state) {
-        final libraryId = state.pathParameters['libraryId']!;
-        final gameId = state.pathParameters['gameId']!;
-        final core = state.uri.queryParameters['core'] ?? 'nes';
-        final startFresh = state.uri.queryParameters['fresh'] == '1';
-        final forceEmulatorJs =
-            state.uri.queryParameters['backend'] == 'emulatorjs';
-        final hardwareRenderingEnabled = state.uri.queryParameters['hw'] != '0';
-        return _opaqueFullScreenPage<void>(
-          state: state,
-          // Native libretro or the EmulatorJS WebView: forced where only one
-          // backend works (tvOS and Linux native), the user's choice elsewhere,
-          // and per game where native can't play the system but the WebView can
-          // (a PSP or N64 title on the bundled Apple targets).
-          child: !forceEmulatorJs && usesNativeGameBackendFor(core)
-              ? NativeGamePlayerScreen(
-                  libraryId: libraryId,
-                  gameId: gameId,
-                  core: core,
-                  gameName: state.uri.queryParameters['name'],
-                  startFresh: startFresh,
-                  hardwareRenderingEnabled: hardwareRenderingEnabled,
-                )
-              : GameEmulatorScreen(
-                  libraryId: libraryId,
-                  gameId: gameId,
-                  core: core,
-                  romFileName: state.uri.queryParameters['romFile'],
-                  biosId: state.uri.queryParameters['bios'],
-                  gameName: state.uri.queryParameters['name'],
-                  startFresh: startFresh,
-                ),
-        );
-      },
-    ),
-
     // Live TV
-    GoRoute(
-      path: Destinations.liveTv,
-      builder: (context, state) => const LiveTvScreen(),
-      routes: [
-        GoRoute(
-          path: 'guide',
-          builder: (context, state) {
-            final extra = state.extra;
-            final extraMap = extra is Map<String, dynamic>
-                ? extra
-                : const <String, dynamic>{};
-            return LiveTvGuideScreen(
-              miniPlayerMode: extraMap['miniPlayerMode'] == true,
-              currentChannel: extraMap['currentChannel'] as GuideChannel?,
-            );
-          },
-        ),
-        GoRoute(
-          path: 'schedule',
-          builder: (context, state) => const LiveTvScheduleScreen(),
-        ),
-        GoRoute(
-          path: 'recordings',
-          builder: (context, state) => const LiveTvRecordingsScreen(),
-        ),
-        GoRoute(
-          path: 'series-recordings',
-          builder: (context, state) => const LiveTvSeriesRecordingsScreen(),
-        ),
-        GoRoute(
-          path: 'player',
-          pageBuilder: (context, state) {
-            final extra = state.extra is Map<String, dynamic>
-                ? state.extra as Map<String, dynamic>
-                : const <String, dynamic>{};
-            final channels = extra['channels'] as List<GuideChannel>?;
-            final startIndex = extra['startIndex'] as int? ?? 0;
-            // Decided before branching so the channel loader below reads the
-            // same answer this route latched.
-            final useNativePlayer = useNativeApplePlayerForRoute(state.pageKey);
-            final Widget child;
-            if (channels != null) {
-              child = useNativePlayer
-                  ? AppleTvLiveTvPlayerHostScreen(
-                      channels: channels,
-                      startIndex: startIndex,
-                    )
-                  : LiveTvPlayerScreen(
-                      channels: channels,
-                      startIndex: startIndex,
-                    );
-            } else {
-              // Entered by channel id (favorites, search, deep links). The
-              // loader resolves the lineup before showing the player.
-              child = LiveTvChannelPlayerLoader(
-                channelId: state.uri.queryParameters['channelId'] ?? '',
-              );
-            }
-            return _opaqueFullScreenPage<void>(state: state, child: child);
-          },
-        ),
-      ],
-    ),
-
     // Playback
     GoRoute(
       path: Destinations.videoPlayer,
@@ -750,18 +521,6 @@ final appRouter = GoRouter(
         state: state,
         child: const ExternalPlayerHostScreen(),
       ),
-    ),
-    GoRoute(
-      path: Destinations.audioPlayer,
-      builder: (context, state) => const AudioPlayerScreen(),
-    ),
-    GoRoute(
-      path: Destinations.bookReader,
-      builder: (context, state) {
-        final itemId = state.pathParameters['itemId']!;
-        final serverId = state.uri.queryParameters['serverId'];
-        return BookReaderScreen(itemId: itemId, serverId: serverId);
-      },
     ),
     GoRoute(
       path: Destinations.photoPlayer,
