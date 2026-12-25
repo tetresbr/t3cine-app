@@ -66,7 +66,7 @@ android {
         // the server, so an uninstall can lose real game progress. A distinct id
         // installs alongside instead and touches nothing.
         val testIdSuffix = System.getenv("MOONFIN_TEST_ID_SUFFIX").orEmpty()
-        val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        val abis = listOf("arm64-v8a", "armeabi-v7a") // t3cine: sem x86_64 (só emuladores), 41 MB a menos
         // Phones, tablets and TVs share this package, and the app picks the TV
         // UI and the renderer at runtime.
         create("mobile") {
@@ -119,6 +119,7 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            excludes += setOf("**/x86/**", "**/x86_64/**") // t3cine
             pickFirsts += setOf("**/libc++_shared.so")
         }
     }

@@ -41,7 +41,7 @@ Todas marcadas com `t3cine:` (procurar com `grep -rn "t3cine:" lib android`). C�
   obriga todos a desinstalar.
 ```bash
 export JAVA_HOME=$HOME/.local/opt/jdk17 ANDROID_HOME=$HOME/Android/Sdk PATH=$JAVA_HOME/bin:$HOME/.local/opt/flutter/bin:$PATH
-flutter build apk --release --flavor mobile --dart-define=DISTRIBUTION_CHANNEL=apk
+flutter build apk --release --flavor mobile --target-platform android-arm,android-arm64 --dart-define=DISTRIBUTION_CHANNEL=apk
 distribuir/publicar.sh            # APK + versao.json + página em https://t3cine.duckdns.org/app/
 ```
 Subir a versão em `pubspec.yaml` (`1.0.1+101`, o número depois do + sobe sempre) antes de publicar.
