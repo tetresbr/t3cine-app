@@ -131,6 +131,10 @@ void main() {
     });
   });
 
+  test('sem assistir junto', () {
+    expect(T3cine.travas[UserPreferences.syncPlayEnabled.key], false);
+  });
+
   group('versão nova', () {
     test('lê versao.json do mini-PC', () {
       final r = parseVersaoT3cineParaTeste({'versao': '1.0.1', 'apk': 'https://t3cine.duckdns.org/app/t3cine.apk'});

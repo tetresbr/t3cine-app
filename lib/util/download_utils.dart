@@ -4,6 +4,7 @@ import 'package:background_downloader/background_downloader.dart' as bgd;
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
 
+import '../t3cine/t3cine.dart';
 import '../auth/repositories/user_repository.dart';
 import '../data/models/aggregated_item.dart';
 import '../data/models/download_quality.dart';
@@ -44,7 +45,8 @@ List<String> _hiddenTvButtons(UserPreferences prefs) => prefs
 /// hands out a button the rest of the app would refuse.
 bool userCanDownload() {
   final user = GetIt.instance<UserRepository>().currentUser;
-  return PlatformDetection.supportsOfflineDownloads &&
+  return !T3cine.ecraFixo && // t3cine: sem download para ver offline
+      PlatformDetection.supportsOfflineDownloads &&
       showsTvDownloadActions(GetIt.instance<UserPreferences>()) &&
       (user?.canDownload ?? false);
 }

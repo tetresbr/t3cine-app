@@ -51,6 +51,7 @@ class T3cine {
     'pref_show_calendar_button': false,
     'pref_show_downloads_button': false,
     'pref_show_syncplay_button': false,
+    'pref_syncplay_enabled': false, // sem assistir junto
     'pref_show_friends_button': false,
     'pref_show_server_messages_button': true,
     'pref_show_libraries_in_toolbar': true,
