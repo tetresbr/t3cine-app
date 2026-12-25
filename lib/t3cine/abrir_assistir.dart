@@ -19,12 +19,19 @@ Future<void> abrirAssistir(
   final router = GoRouter.of(context);
   final navegador = Navigator.of(context, rootNavigator: true);
   final prefs = GetIt.instance<UserPreferences>();
+  // a 1.ª resposta leva `novo=1`: é o evento que faz o servidor procurar outra vez
+  var novo = true;
   final controlador = AssistirControlador(
-    buscar: () => painelGet('/conta/pedido', {
-      'tipo': tipo,
-      'tmdb': '$tmdb',
-      if (temporada != null) 'temporada': '$temporada',
-    }),
+    buscar: () async {
+      final r = await painelGet('/conta/pedido', {
+        'tipo': tipo,
+        'tmdb': '$tmdb',
+        if (temporada != null) 'temporada': '$temporada',
+        if (novo) 'novo': '1',
+      });
+      if (r?.status == 200) novo = false;
+      return r;
+    },
     esperaLegenda: esperaPelaLegenda(
       audio: prefs.get(UserPreferences.defaultAudioLanguage),
       legenda: prefs.get(UserPreferences.defaultSubtitleLanguage),

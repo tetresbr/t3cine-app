@@ -126,9 +126,6 @@ class AssistirEcra extends StatefulWidget {
 
 class _AssistirEcraState extends State<AssistirEcra> {
   Timer? _perguntar;
-  Timer? _contar;
-  int? _faltam;
-  bool _cancelado = false;
   bool _tocou = false;
   String? _erro;
 
@@ -148,50 +145,34 @@ class _AssistirEcraState extends State<AssistirEcra> {
       setState(() => _erro = erro);
       return;
     }
+    await _perguntarJa();
+  }
+
+  /// Uma pergunta de cada vez: a seguinte só depois de a anterior responder.
+  Future<void> _perguntarJa() async {
     await c.atualizar();
-    if (!mounted) return;
-    _perguntar = Timer.periodic(const Duration(seconds: 2), (_) => c.atualizar());
+    if (!mounted || _tocou) return;
+    _perguntar = Timer(const Duration(seconds: 1), _perguntarJa);
   }
 
   void _mudou() {
     if (!mounted) return;
-    if (c.podeComecar && !_cancelado && !_tocou && _contar == null) {
-      _faltam = 3;
-      _contar = Timer.periodic(const Duration(seconds: 1), (_) {
-        // só começa se a pessoa ainda estiver neste ecrã
-        if (ModalRoute.of(context)?.isCurrent == false) return;
-        if (_faltam! > 1) {
-          setState(() => _faltam = _faltam! - 1);
-        } else {
-          _tocar();
-        }
-      });
-    }
     setState(() {});
+    // só começa se a pessoa ainda estiver neste ecrã
+    if (c.podeComecar && !_tocou && ModalRoute.of(context)?.isCurrent != false) _tocar();
   }
 
   void _tocar() {
     final id = c.pedido?.itemId;
-    _contar?.cancel();
     if (id == null || _tocou) return;
     _tocou = true;
     _perguntar?.cancel();
     widget.aoTocar(id);
   }
 
-  void _cancelar() {
-    _contar?.cancel();
-    _contar = null;
-    setState(() {
-      _cancelado = true;
-      _faltam = null;
-    });
-  }
-
   @override
   void dispose() {
     _perguntar?.cancel();
-    _contar?.cancel();
     c.removeListener(_mudou);
     c.dispose();
     super.dispose();
@@ -203,8 +184,6 @@ class _AssistirEcraState extends State<AssistirEcra> {
     final texto = _erro ??
         (c.semPedido
             ? 'Não há nenhum pedido em curso. Volte atrás e carregue em Assistir outra vez.'
-            : _faltam != null
-            ? 'A começar em $_faltam…'
             : p?.texto ?? 'A enviar o pedido…');
     final parado = _erro != null || c.semPedido;
     return Scaffold(
@@ -255,8 +234,6 @@ class _AssistirEcraState extends State<AssistirEcra> {
                 runSpacing: 12,
                 alignment: WrapAlignment.center,
                 children: [
-                  if (_faltam != null) _botao('Cancelar', _cancelar),
-                  if (_cancelado && c.podeComecar) _botao('Assistir', _tocar),
                   if (c.podeSemLegenda) _botao('Assistir sem legenda', _tocar),
                   _botao('Sair (o pedido continua)', () => Navigator.of(context).maybePop()),
                 ],

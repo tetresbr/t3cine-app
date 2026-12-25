@@ -75,9 +75,9 @@ void main() {
     });
   });
 
-  testWidgets('pronto e no ecrã: começa após 3 s; Cancelar trava', (tester) async {
+  testWidgets('pronto e no ecrã: começa logo, sem contagem', (tester) async {
     final tocados = <String>[];
-    Widget ecra() => MaterialApp(
+    await tester.pumpWidget(MaterialApp(
       home: AssistirEcra(
         titulo: 'Série',
         controlador: AssistirControlador(
@@ -86,23 +86,9 @@ void main() {
         ),
         aoTocar: tocados.add,
       ),
-    );
-    await tester.pumpWidget(ecra());
+    ));
     await tester.pump();
-    expect(find.text('Cancelar'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-    expect(tocados, ['ep1']);
-
-    tocados.clear();
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(ecra());
     await tester.pump();
-    await tester.tap(find.text('Cancelar'));
-    await tester.pump(const Duration(seconds: 5));
-    expect(tocados, isEmpty);
-    await tester.tap(find.text('Assistir'));
     expect(tocados, ['ep1']);
     await tester.pumpWidget(const SizedBox());
   });
