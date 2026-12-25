@@ -24,6 +24,16 @@ Texto para o utilizador em **pt-PT**. O painel que gere amigos e pagamentos é `
 - Versões novas: `versao.json` no mini-PC (não o GitHub do Moonfin), a app oferece-se para instalar.
 - Atualizar com o Moonfin só nas versões principais ou a pedido do dono.
 
+## Só o essencial (2026-12-25)
+Fica: ecrã inicial, pesquisa, pedidos, bibliotecas, detalhes, player (áudio e legendas), conta e "Sobre". APK só ARM.
+- **Apagados** (telas, rotas, testes): administração, TV ao vivo (rotas), livros/leitor, jogos, música (rotas), pdfium e
+  extratores; entrada Emby/Plex.
+- **Só escondidos, o código continua** porque está preso ao player, ecrã inicial e detalhes: assistir junto
+  (Watch Party/SyncPlay), download para ver offline, suporte interno a Emby/Silo.
+- Ao juntar uma versão do Moonfin, os ficheiros apagados dão conflito "apagado por nós": manter apagados.
+- Testes: correr `test/t3cine` e os das áreas mexidas; a suíte inteira demora mais de 12 min e tem ~150 falhas
+  anteriores à t3cine.
+
 ## Marca
 `branding/gerar.py <pasta> [--instalar]` (Pillow + fontTools, Inter) gera ícone "t3" âmbar #F5B841 sobre #0D0E12,
 banner da TV, arranque e logótipos, com os nomes de ficheiro do Moonfin (`ic_launcher*`, `moonfin_tv_banner.png`,

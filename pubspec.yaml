@@ -1,7 +1,7 @@
 name: moonfin
 description: "Moonfin - Jellyfin & Emby media client for mobile, tablet, and desktop"
 publish_to: 'none'
-version: 1.0.2+102 # t3cine 1.0.0, baseado no Moonfin 3.2.0 (versionCode 3.2.0 era 30000170)
+version: 1.0.3+103 # t3cine 1.0.0, baseado no Moonfin 3.2.0 (versionCode 3.2.0 era 30000170)
 
 moonfin:
   beta: false
