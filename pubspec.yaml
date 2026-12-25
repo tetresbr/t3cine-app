@@ -160,17 +160,11 @@ dependencies:
   webview_flutter_android: ^4.12.0
   webview_flutter_wkwebview: ^3.25.1
   youtube_player_iframe: ^6.0.0
-  pdfrx: ^2.6.1
-  flutter_widget_from_html_core: ^0.17.4
   # Vendored fork of kindle_unpack 0.1.1 (MOBI/AZW/AZW3 -> EPUB), patched to
   # build against archive 4.x. See packages/kindle_unpack/pubspec.yaml.
   kindle_unpack:
     path: packages/kindle_unpack
   archive: ^4.2.0
-  rar:
-    path: packages/rar_fork
-  archive_extract:
-    path: packages/archive_extract
   screen_brightness_platform_interface: ^2.1.0
   screen_brightness_android: ^2.1.3
   screen_brightness_ios: ^2.1.2

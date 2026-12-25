@@ -73,13 +73,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.7.1"
-  archive_extract:
-    dependency: "direct main"
-    description:
-      path: "packages/archive_extract"
-      relative: true
-    source: path
-    version: "0.1.0"
   args:
     dependency: transitive
     description:
@@ -328,14 +321,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.8"
-  csslib:
-    dependency: transitive
-    description:
-      name: csslib
-      sha256: "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.2"
   cupertino_icons:
     dependency: "direct main"
     description:
@@ -775,14 +760,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_widget_from_html_core:
-    dependency: "direct main"
-    description:
-      name: flutter_widget_from_html_core
-      sha256: "530f2e3cc57be1a00f8bfae1b0000064e8a6df0cf1fb4d48a80f85afde9b39b7"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.17.4"
   freezed_annotation:
     dependency: transitive
     description:
@@ -899,14 +876,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
-  html:
-    dependency: transitive
-    description:
-      name: html
-      sha256: "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.15.7"
   http:
     dependency: "direct main"
     description:
@@ -1205,14 +1174,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.18.0"
-  native_toolchain_c:
-    dependency: transitive
-    description:
-      name: native_toolchain_c
-      sha256: "120b6fc66acd8a5ddeaeb1e59b78836bb3ec9919bd9d9dfb1e2401985710c2c0"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.19.6"
   nm:
     dependency: transitive
     description:
@@ -1333,38 +1294,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.0"
-  pdfium_dart:
-    dependency: transitive
-    description:
-      name: pdfium_dart
-      sha256: "7d09706ebac2acb4ad8e3ebf6030281a36be14f86ee2deaad9bd81d5c30d2e85"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.3"
-  pdfium_flutter:
-    dependency: transitive
-    description:
-      name: pdfium_flutter
-      sha256: "98c310ea9bef76d4b08700784f3863098d3739c9ed340e99c61d448a25406d9c"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.3"
-  pdfrx:
-    dependency: "direct main"
-    description:
-      name: pdfrx
-      sha256: "69e2fdfae25c9686b336d89c3841766a1043bc5ba7f24bb8252224b837018440"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.13.1"
-  pdfrx_engine:
-    dependency: transitive
-    description:
-      name: pdfrx_engine
-      sha256: "001090d220b2773747ce396f2bcda3d6ac9389d87f937ef12d64ed3a9e80e8b0"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.9.3"
   permission_handler:
     dependency: "direct main"
     description:
@@ -1576,13 +1505,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.0"
-  rar:
-    dependency: "direct main"
-    description:
-      path: "packages/rar_fork"
-      relative: true
-    source: path
-    version: "0.3.0"
   recase:
     dependency: transitive
     description:
