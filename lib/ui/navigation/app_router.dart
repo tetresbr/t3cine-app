@@ -7,7 +7,6 @@ import 'package:server_core/server_core.dart' show ServerType;
 
 import '../../auth/repositories/server_repository.dart';
 import '../../auth/repositories/session_repository.dart';
-import '../../auth/repositories/user_repository.dart';
 import '../../data/models/aggregated_item.dart';
 import '../../data/services/connectivity_service.dart';
 import '../../data/services/plugin_sync_service.dart';
@@ -23,9 +22,6 @@ import '../../preview/preview_mode.dart';
 import '../../preview/preview_scenes.dart';
 import '../../util/game_cores.dart';
 import '../../util/platform_detection.dart';
-import '../screens/admin/admin_nav.dart';
-import '../screens/admin/admin_routes.dart';
-import '../../util/signed_in_server_features.dart';
 import '../screens/auth/emby_connect_screen.dart';
 import '../screens/auth/plex_sign_in_screen.dart';
 import '../screens/auth/login_screen.dart';
@@ -120,10 +116,6 @@ bool _shouldRunSetupWizard() {
     return false;
   }
 }
-
-/// The admin area has no TV layout. The settings tile is hidden there and on
-/// servers it doesn't cover, and this stops deep links too.
-bool _adminAvailable() => !PlatformDetection.isTV && adminServerSupported();
 
 /// Surfaces that genuinely need the server. Everything else works offline
 /// against the downloads catalog.
@@ -238,17 +230,8 @@ final appRouter = GoRouter(
       return Destinations.setup;
     }
 
-    if (path.startsWith('/admin')) {
-      final user = getIt<UserRepository>().currentUser;
-      // Silo is administered from its own web app, so a deep link to
-      // Moonfin's admin screens (Jellyfin/Emby admin APIs) would only fail.
-      if (user == null ||
-          !user.isAdministrator ||
-          !_adminAvailable() ||
-          !activeServerSupports((f) => f.supportsAdmin)) {
-        return Destinations.home;
-      }
-    }
+    // t3cine: sem telas de administração.
+    if (path.startsWith('/admin')) return Destinations.home;
 
     // The hard gate for Kids Mode. Hiding a nav entry is presentation, but a
     // deep link reaches these screens without one.
@@ -809,9 +792,6 @@ final appRouter = GoRouter(
         return StillWatchingScreen(itemId: itemId);
       },
     ),
-
-    // Admin
-    adminShellRoute,
 
     // Settings
     GoRoute(

@@ -3199,7 +3199,7 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
         isTV: PlatformDetection.isTV,
         itemType: item.type,
         canDelete: item.canDelete,
-        adminPanel: adminServerSupported(),
+        adminPanel: false, // t3cine: sem telas de administração
       );
 
   void _afterIdentify(String? identified, AggregatedItem item) {

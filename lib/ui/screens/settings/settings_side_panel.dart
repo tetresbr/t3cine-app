@@ -78,7 +78,6 @@ import '../../../preference/home_rows.dart';
 import '../../../preference/seerr_preferences.dart';
 import '../../../preference/seerr_row_config.dart';
 import '../../navigation/destinations.dart';
-import '../admin/admin_nav.dart';
 import '../after_hours/after_hours_trigger.dart';
 import '../setup/setup_wizard_gate.dart';
 import '../setup/setup_wizard_previews.dart' show SetupPreviewData;
@@ -750,13 +749,7 @@ class _SettingsSidePanelState extends ConsumerState<SettingsSidePanel>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final kidsMode = ref.watch(kidsModeProvider);
-    // Not for a server Moonfin can't administer (Silo has its own web app).
-    final showAdmin =
-        !kidsMode &&
-        !PlatformDetection.isTV &&
-        ref.watch(isAdminProvider) &&
-        adminServerSupported() &&
-        activeServerSupports((f) => f.supportsAdmin);
+    const showAdmin = false; // t3cine: sem telas de administração
 
     final previous = _shownCategory;
     _categories = _buildCategories(
