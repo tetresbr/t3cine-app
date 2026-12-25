@@ -67,12 +67,15 @@ class AssistirControlador extends ChangeNotifier {
   /// Nos primeiros instantes o pedido ainda não chegou ao painel.
   static const tolerancia404 = Duration(seconds: 90);
 
-  final Future<RespostaPainel?> Function() buscar;
+  final Future<RespostaPainel?> Function(String? visto) buscar;
   final bool esperaLegenda;
   final DateTime Function() _agora;
   late final DateTime _inicio;
 
   PedidoT3cine? pedido;
+
+  /// A marca da última resposta: o painel só responde outra vez quando mudar.
+  String? marca;
   bool semPedido = false;
   bool _fechado = false;
 
@@ -81,19 +84,25 @@ class AssistirControlador extends ChangeNotifier {
   bool get podeComecar => pedido?.itemId != null && (pedido!.legenda || !esperaLegenda);
   bool get podeSemLegenda => pedido?.itemId != null && !pedido!.legenda && esperaLegenda;
 
-  Future<void> atualizar() async {
-    final r = await buscar();
-    if (_fechado || r == null) return;
+  /// True se o painel deu uma marca, ou seja, se a pergunta seguinte fica
+  /// presa lá até haver novidade e pode ser feita já.
+  Future<bool> atualizar() async {
+    final r = await buscar(marca);
+    if (_fechado || r == null) return false;
+    if (r.status == 200 && r.json is Map) marca = (r.json as Map)['marca']?.toString();
+    if (r.status == 404) marca = '404';
+    final encadeia = (r.status == 200 || r.status == 404) && marca != null;
     if (r.status == 404) {
       semPedido = _agora().difference(_inicio) > tolerancia404;
       pedido = semPedido ? null : const PedidoT3cine(etapa: 'pedido', texto: 'A enviar o pedido…');
     } else {
       final lido = PedidoT3cine.ler(r.json);
-      if (lido == null) return;
+      if (lido == null) return false;
       pedido = lido;
       semPedido = false;
     }
     notifyListeners();
+    return encadeia;
   }
 
   @override
@@ -148,11 +157,12 @@ class _AssistirEcraState extends State<AssistirEcra> {
     await _perguntarJa();
   }
 
-  /// Uma pergunta de cada vez: a seguinte só depois de a anterior responder.
+  /// Uma pergunta de cada vez, encadeadas: quem espera pela novidade é o
+  /// painel. Só um erro (sem rede, painel em baixo) faz uma pausa.
   Future<void> _perguntarJa() async {
-    await c.atualizar();
+    final encadeia = await c.atualizar();
     if (!mounted || _tocou) return;
-    _perguntar = Timer(const Duration(seconds: 1), _perguntarJa);
+    _perguntar = Timer(encadeia ? Duration.zero : const Duration(seconds: 5), _perguntarJa);
   }
 
   void _mudou() {

@@ -22,12 +22,13 @@ Future<void> abrirAssistir(
   // a 1.ª resposta leva `novo=1`: é o evento que faz o servidor procurar outra vez
   var novo = true;
   final controlador = AssistirControlador(
-    buscar: () async {
+    buscar: (visto) async {
       final r = await painelGet('/conta/pedido', {
         'tipo': tipo,
         'tmdb': '$tmdb',
         if (temporada != null) 'temporada': '$temporada',
         if (novo) 'novo': '1',
+        'visto': ?visto,
       });
       if (r?.status == 200) novo = false;
       return r;

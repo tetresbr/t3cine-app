@@ -24,7 +24,7 @@ void main() {
           focusNode: FocusNode(),
           onDown: () {},
           aoAbrir: (p) => aberto = p,
-          buscar: () async => (status: 200, json: {
+          buscar: (_) async => (status: 200, json: {
             'pedidos': [
               {'tipo': 'movie', 'tmdb': 9, 'titulo': 'Filme', 'etapa': 'baixando', 'texto': 'A baixar', 'pct': 12},
             ],

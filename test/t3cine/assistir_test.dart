@@ -11,7 +11,7 @@ void main() {
     RespostaPainel? proxima;
     AssistirControlador novo({bool espera = true}) {
       agora = DateTime(2026, 1, 1);
-      return AssistirControlador(buscar: () async => proxima, esperaLegenda: espera, agora: () => agora);
+      return AssistirControlador(buscar: (_) async => proxima, esperaLegenda: espera, agora: () => agora);
     }
 
     test('404 nos primeiros 90 s é "pedido"; depois é sem pedido', () async {
@@ -81,7 +81,7 @@ void main() {
       home: AssistirEcra(
         titulo: 'Série',
         controlador: AssistirControlador(
-          buscar: () async => (status: 200, json: resposta('pronto', item: 'ep1', legenda: true)),
+          buscar: (_) async => (status: 200, json: resposta('pronto', item: 'ep1', legenda: true)),
           esperaLegenda: true,
         ),
         aoTocar: tocados.add,
@@ -91,5 +91,19 @@ void main() {
     await tester.pump();
     expect(tocados, ['ep1']);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  test('a pergunta seguinte leva a marca da resposta anterior', () async {
+    final vistos = <String?>[];
+    final c = AssistirControlador(
+      buscar: (visto) async {
+        vistos.add(visto);
+        return (status: 200, json: {'etapa': 'procurando', 'marca': 'm1'});
+      },
+      esperaLegenda: false,
+    );
+    expect(await c.atualizar(), isTrue);
+    await c.atualizar();
+    expect(vistos, [null, 'm1']);
   });
 }

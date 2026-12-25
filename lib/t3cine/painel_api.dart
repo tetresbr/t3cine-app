@@ -18,7 +18,7 @@ Future<RespostaPainel?> painelGet(String caminho, [Map<String, String>? query]) 
     final url = Uri.parse('${T3cine.servidor}$caminho').replace(queryParameters: query);
     final req = await client.getUrl(url);
     req.headers.set('X-Emby-Token', token);
-    final res = await req.close().timeout(const Duration(seconds: 10));
+    final res = await req.close().timeout(const Duration(seconds: 70));
     if (res.statusCode != 200) {
       await res.drain<void>();
       return (status: res.statusCode, json: null);

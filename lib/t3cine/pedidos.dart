@@ -57,9 +57,10 @@ class PedidosEmCurso extends StatefulWidget {
   final FocusNode focusNode;
   final VoidCallback onDown;
   final void Function(PedidoEmCurso) aoAbrir;
-  final Future<RespostaPainel?> Function() buscar;
+  final Future<RespostaPainel?> Function(String? visto) buscar;
 
-  static Future<RespostaPainel?> _buscar() => painelGet('/conta/pedidos');
+  static Future<RespostaPainel?> _buscar(String? visto) =>
+      painelGet('/conta/pedidos', visto == null ? null : {'visto': visto});
 
   @override
   State<PedidosEmCurso> createState() => _PedidosEmCursoState();
@@ -67,22 +68,41 @@ class PedidosEmCurso extends StatefulWidget {
 
 class _PedidosEmCursoState extends State<PedidosEmCurso> {
   List<PedidoEmCurso> _pedidos = const [];
-  Timer? _timer;
+  Timer? _pausa;
   bool _foco = false;
+  bool _aPerguntar = false;
+  bool _aVista = false;
 
+  /// Ao entrar (ou voltar) no início pergunta já, sem marca.
   @override
-  void initState() {
-    super.initState();
-    unawaited(_atualizar());
-    _timer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (ModalRoute.of(context)?.isCurrent != false) unawaited(_atualizar());
-    });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final aVista = ModalRoute.of(context)?.isCurrent != false;
+    if (aVista && !_aVista) {
+      _aVista = true;
+      _pausa?.cancel();
+      unawaited(_atualizar(null));
+    }
+    _aVista = aVista;
   }
 
-  Future<void> _atualizar() async {
-    final r = await widget.buscar();
-    if (!mounted || r == null || (r.status != 200 && r.status != 404)) return;
-    setState(() => _pedidos = lerPedidos(r.json));
+  /// Perguntas encadeadas: o painel segura cada uma até haver novidade.
+  Future<void> _atualizar(String? visto) async {
+    if (_aPerguntar) return;
+    _aPerguntar = true;
+    final r = await widget.buscar(visto);
+    _aPerguntar = false;
+    if (!mounted) return;
+    String? marca;
+    if (r != null && (r.status == 200 || r.status == 404)) {
+      if (r.json is Map) marca = (r.json as Map)['marca']?.toString();
+      setState(() => _pedidos = lerPedidos(r.json));
+    }
+    if (!_aVista) return;
+    // sem marca (erro ou painel antigo): pausa, para não virar um ciclo apertado
+    _pausa = Timer(marca != null ? Duration.zero : const Duration(seconds: 5), () {
+      if (mounted) unawaited(_atualizar(marca));
+    });
   }
 
   Future<void> _abrir() async {
@@ -102,7 +122,7 @@ class _PedidosEmCursoState extends State<PedidosEmCurso> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _pausa?.cancel();
     super.dispose();
   }
 
