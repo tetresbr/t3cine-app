@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:moonfin/preference/preference_constants.dart';
 import 'package:moonfin/preference/user_preferences.dart';
 import 'package:moonfin/t3cine/estado_conta.dart';
 import 'package:moonfin/t3cine/por_comecar.dart';
+import 'package:moonfin/t3cine/recarregar_home.dart';
 import 'package:moonfin/t3cine/servidor_t3cine.dart';
 import 'package:moonfin/t3cine/t3cine.dart';
 import 'package:server_core/server_core.dart';
@@ -62,6 +64,70 @@ void main() {
         item('filmeY'), // repetido
       ];
       expect(T3cinePorComecar.semRepetir(emCurso, novos).map((i) => i.id), ['serieB', 'filmeY']);
+    });
+  });
+
+  group('novidades à frente', () {
+    final agora = DateTime.utc(2026, 12, 25, 12);
+    AggregatedItem chegou(String id, int horas, {String type = 'Movie', Map<String, dynamic>? ud}) => item(id,
+        type: type, ud: ud, extra: {'DateCreated': agora.subtract(Duration(hours: horas)).toIso8601String()});
+
+    test('o que chegou há até 2 dias vai para a frente; o resto fica atrás do que está em curso', () {
+      final emCurso = [item('ep1', type: 'Episode', serie: 'serieA', ud: {'PlaybackPositionTicks': 100})];
+      final novos = [chegou('nova', 1), chegou('ontem', 30), chegou('antiga', 72), item('semData')];
+      expect(T3cinePorComecar.linha(emCurso, novos, agora: agora).map((i) => i.id),
+          ['nova', 'ontem', 'ep1', 'antiga', 'semData']);
+    });
+
+    test('o que já começou não salta para a frente', () {
+      final emCurso = [item('filmeX', ud: {'PlaybackPositionTicks': 5})];
+      expect(T3cinePorComecar.linha(emCurso, [chegou('filmeX', 1)], agora: agora).map((i) => i.id), ['filmeX']);
+    });
+  });
+
+  group('a biblioteca mudou com a app aberta', () {
+    const espera = Duration(milliseconds: 30);
+    late StreamController<ServerWebSocketMessage> eventos;
+    late StreamController<void> ligacoes;
+    late T3cineRecarregarHome ouvinte;
+    var recargas = 0;
+
+    setUp(() {
+      recargas = 0;
+      eventos = StreamController.broadcast();
+      ligacoes = StreamController.broadcast();
+      ouvinte = T3cineRecarregarHome(
+          eventos: eventos.stream, ligacoes: ligacoes.stream, recarregar: () => recargas++, espera: espera);
+    });
+    tearDown(() => ouvinte.dispose());
+
+    Future<void> passar() => Future<void>.delayed(espera * 4);
+    const chegada = LibraryChangedMessage(itemsAdded: ['x']);
+
+    test('uma rajada de avisos recarrega uma só vez', () async {
+      eventos..add(chegada)..add(chegada)..add(const LibraryChangedMessage(itemsRemoved: ['y']));
+      await passar();
+      expect(recargas, 1);
+    });
+
+    test('avisos sem entradas nem saídas não recarregam', () async {
+      eventos.add(const LibraryChangedMessage(itemsUpdated: ['x']));
+      await passar();
+      expect(recargas, 0);
+    });
+
+    test('ao voltar a ligar o socket recarrega', () async {
+      ligacoes.add(null);
+      await passar();
+      expect(recargas, 1);
+    });
+
+    test('depois de fechar não recarrega', () async {
+      eventos.add(chegada);
+      await Future<void>.delayed(Duration.zero);
+      ouvinte.dispose();
+      await passar();
+      expect(recargas, 0);
     });
   });
 

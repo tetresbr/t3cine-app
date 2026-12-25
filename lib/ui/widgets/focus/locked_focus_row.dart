@@ -157,7 +157,23 @@ class LockedFocusRowState<T> extends State<LockedFocusRow<T>>
       _ownsFocusNode = widget.focusNode == null;
       _focusNode.addListener(_onRowFocusChange);
     }
-    if (widget.items.length != oldWidget.items.length) {
+    // t3cine: se entrar algo antes do cartão escolhido, o foco vai com ele. No
+    // início da linha fica onde está, para a novidade se ver.
+    final movedTo = _newIndexOfFocused(oldWidget);
+    if (movedTo != null) {
+      _focusedIndex = movedTo;
+      HubFocusMemory.set(widget.hubKey, movedTo);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        widget.glide?.jumpTo(movedTo);
+        scrollListToOffset(
+          _scrollController,
+          _offsetOf(movedTo) + widget.leadingPadding,
+          animate: false,
+        );
+      });
+    }
+    if (movedTo == null && widget.items.length != oldWidget.items.length) {
       final clamped =
           _focusedIndex.clamp(0, widget.items.isEmpty ? 0 : widget.items.length - 1);
       if (clamped != _focusedIndex) widget.glide?.jumpTo(clamped);
@@ -206,6 +222,23 @@ class LockedFocusRowState<T> extends State<LockedFocusRow<T>>
       _hasRowFocus && _focusedIndex >= 0 && _focusedIndex < _itemKeys.length
           ? _itemKeys[_focusedIndex].currentContext
           : null;
+
+  /// t3cine: a nova posição do cartão escolhido, ou null se não mudou.
+  int? _newIndexOfFocused(LockedFocusRow<T> oldWidget) {
+    final identityOf = widget.itemKey;
+    final old = _focusedIndex;
+    if (identityOf == null ||
+        identical(widget.items, oldWidget.items) ||
+        old <= 0 ||
+        old >= oldWidget.items.length) {
+      return null;
+    }
+    final identity = identityOf(oldWidget.items[old], old);
+    for (var i = 0; i < widget.items.length; i++) {
+      if (identityOf(widget.items[i], i) == identity) return i == old ? null : i;
+    }
+    return null;
+  }
 
   /// Keeps the key of every item still present and allocates only for new
   /// ones, so appending a page leaves the existing elements alone.

@@ -97,6 +97,8 @@ import '../../widgets/seasonal/seasonal_effects.dart';
 import '../../widgets/settings/settings_panel.dart';
 import '../../widgets/top_toolbar.dart';
 import '../../navigation/home_refresh_bus.dart';
+import '../../../t3cine/recarregar_home.dart';
+import '../../../data/services/socket_handler.dart';
 import '../../widgets/bounded_network_image.dart';
 import '../../navigation/route_lifecycle_observer.dart';
 import '../../screensaver/screensaver_controller.dart';
@@ -249,6 +251,7 @@ class _HomeShellState extends State<_HomeShell>
   // likely to have changed. A longer one can add items to every row.
   static const _fullRefreshAfterAway = Duration(minutes: 10);
   DateTime? _awaySince;
+  T3cineRecarregarHome? _t3cineRecarregar; // t3cine
 
   @override
   void initState() {
@@ -259,6 +262,15 @@ class _HomeShellState extends State<_HomeShell>
     _lastObservedPath = appRouter.routerDelegate.currentConfiguration.uri.path;
     homeRefreshBus.addListener(_onHomeRefreshRequested);
     userDataSync.addListener(_onUserDataChanged);
+    // t3cine: um pedido que fica pronto aparece sem sair do ecrã.
+    if (T3cine.ecraFixo && GetIt.instance.isRegistered<SocketHandler>()) {
+      final socket = GetIt.instance<SocketHandler>();
+      _t3cineRecarregar = T3cineRecarregarHome(
+        eventos: socket.events,
+        ligacoes: socket.connections,
+        recarregar: () => unawaited(_t3cineRecarregarLinhas()),
+      );
+    }
     if (homeRefreshBus.consumePending()) {
       _viewModel.refresh(preserveExisting: true);
     }
@@ -336,6 +348,14 @@ class _HomeShellState extends State<_HomeShell>
     );
   }
 
+  /// t3cine: recarrega a linha; se o foco se perder pelo caminho, repõe-no.
+  Future<void> _t3cineRecarregarLinhas() async {
+    if (!mounted) return;
+    await _viewModel.refreshResumeAndNextUp();
+    if (!mounted) return;
+    _contentRowsKey.currentState?.ensureFocusAfterReturnRefresh(retireAnchor: false);
+  }
+
   /// The rows on screen were built before the watched state changed, so patch
   /// them rather than refetch.
   void _onUserDataChanged() {
@@ -350,6 +370,7 @@ class _HomeShellState extends State<_HomeShell>
     appRouter.routerDelegate.removeListener(_onRouteChanged);
     homeRefreshBus.removeListener(_onHomeRefreshRequested);
     userDataSync.removeListener(_onUserDataChanged);
+    _t3cineRecarregar?.dispose(); // t3cine
     WidgetsBinding.instance.removeObserver(this);
     _hoverPauseTimer?.cancel();
     _t3cinePesquisa.dispose(); // t3cine

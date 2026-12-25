@@ -12,6 +12,9 @@ Texto para o utilizador em **pt-PT**. O painel que gere amigos e pagamentos é `
 - **Ecrã inicial fixo** (`T3cine.ecraFixo`, `T3cine.seccoes`): sem barra de destaques; uma linha "continuar / começar
   a ver" (a meio → próximo episódio → o que chegou e nunca começou, `T3cinePorComecar`, cada série uma vez) e as
   sugestões para pedir (em alta, séries populares). As definições do ecrã inicial e do ícone estão escondidas.
+- Na linha, o que chegou há até 2 dias e nunca começou vai **à frente** (2026-12-25). Com a app aberta, a linha
+  recarrega quando o Jellyfin avisa que a biblioteca mudou ou o socket volta a ligar
+  (`lib/t3cine/recarregar_home.dart`); o foco fica no mesmo cartão, salvo no início da linha.
 - Topo: "t3cine" + etiqueta da subscrição (`lib/t3cine/estado_conta.dart`) lida em `/conta/estado` do painel com o
   token de sessão do Jellyfin: "Ativa até dd/mm", amarela a ≤ 3 dias, vermelha no último dia; admins sem etiqueta;
   nunca o valor.

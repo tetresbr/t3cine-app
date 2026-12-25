@@ -2682,10 +2682,8 @@ class HomeViewModel extends ChangeNotifier implements HomeRowSource {
       ..._prefs.filterContinueWatching(resumeRow?.items ?? const []),
       ..._prefs.filterNextUp(nextUpRow?.items ?? const []),
     ]);
-    final sorted = [
-      ...emCurso,
-      ...T3cinePorComecar.semRepetir(emCurso, porComecar?.items ?? const []),
-    ];
+    // t3cine: as novidades à frente.
+    final sorted = T3cinePorComecar.linha(emCurso, porComecar?.items ?? const []);
     final existing = _rows.firstWhereOrNull((r) => r.id == 'resume');
     if (existing != null &&
         keepsPagedRow(

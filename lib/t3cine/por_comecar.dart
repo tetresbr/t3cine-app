@@ -30,4 +30,21 @@ class T3cinePorComecar {
     }
     return out;
   }
+
+  /// Quanto tempo o que chegou fica à frente da linha.
+  static const novidade = Duration(days: 2);
+
+  /// A linha do ecrã inicial: o que chegou há pouco e nunca começou, o que
+  /// está em curso e, no fim, o resto por começar.
+  static List<AggregatedItem> linha(
+    List<AggregatedItem> emCurso,
+    List<AggregatedItem> porComecar, {
+    DateTime? agora,
+  }) {
+    final limite = (agora ?? DateTime.now()).subtract(novidade);
+    bool recente(AggregatedItem i) =>
+        DateTime.tryParse(i.rawData['DateCreated']?.toString() ?? '')?.isAfter(limite) ?? false;
+    final novos = semRepetir(emCurso, porComecar);
+    return [...novos.where(recente), ...emCurso, ...novos.where((i) => !recente(i))];
+  }
 }
