@@ -1,5 +1,42 @@
 part of '../item_detail_screen.dart';
 
+/// t3cine: pede o filme ou a temporada escolhida e abre o ecrã de progresso.
+Future<void> _t3cineAssistir(BuildContext context, SeerrMediaDetailViewModel seerr) async {
+  final s = seerr.state;
+  int? temporada;
+  if (s.isTv) {
+    temporada = await escolherTemporada(
+      context,
+      seerrSeasonNumbersOf(s.tv?.seasons ?? const [], s.numberOfSeasons ?? 0),
+    );
+    if (temporada == null || !context.mounted) return;
+  }
+  final q = seerr.state.quality(is4k: false);
+  final jaPedido = temporada != null
+      ? q.unavailableOrRequestedSeasons.contains(temporada)
+      : q.hasExistingRequest || q.isFullyAvailable;
+  // Série que o Sonarr não identifica sozinho: fica a folha de pedido, que pergunta qual é.
+  if (!jaPedido && seerr.needsSeriesMatch) {
+    showSeerrRequestDialog(context: context, vm: seerr, is4k: false, season: temporada);
+    return;
+  }
+  await abrirAssistir(
+    context,
+    tipo: s.isTv ? 'tv' : 'movie',
+    tmdb: s.tmdbId,
+    temporada: temporada,
+    titulo: s.tv?.name ?? s.movie?.title ?? '',
+    enviar: jaPedido
+        ? null
+        : () async {
+            await seerr.submitRequest(seasons: temporada == null ? null : [temporada]);
+            return seerr.state.requestError == null
+                ? null
+                : 'Não foi possível fazer o pedido. Tente outra vez.';
+          },
+  );
+}
+
 /// The request slot for one quality track: Request or Request More, and
 /// nothing when there's nothing left to ask for on that track.
 Widget? _seerrRequestButton(
@@ -34,6 +71,18 @@ Widget? _seerrRequestButton(
     isContinuing: isContinuing,
     hasUnrequestedSeasons: hasUnrequestedSeasons,
   );
+  // t3cine: "Assistir" pede (se preciso) e mostra o progresso; sem faixa 4K.
+  if (T3cine.ecraFixo) {
+    if (is4k || action.kind == SeerrRequestActionKind.none) return null;
+    return _DetailActionButton(
+      label: !qualityToggle && seerr.state.isTv ? 'Assistir temporada' : 'Assistir',
+      icon: Icons.play_arrow,
+      isPrimary: isPrimary,
+      focusNode: focusNode,
+      autofocus: autofocus,
+      onPressed: () => _t3cineAssistir(context, seerr),
+    );
+  }
   if (action.kind != SeerrRequestActionKind.request) return null;
   return _DetailActionButton(
     label: action.label,

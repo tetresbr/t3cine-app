@@ -120,6 +120,8 @@ import '../../widgets/seerr/seerr_report_issue_dialog.dart';
 import '../../widgets/silo_report_issue_dialog.dart';
 import '../../widgets/seerr/seerr_request_action.dart';
 import '../../widgets/seerr/seerr_request_dialog.dart';
+import '../../../t3cine/abrir_assistir.dart';
+import '../../../t3cine/t3cine.dart';
 import '../../widgets/seerr/seerr_status_dot.dart';
 import '../../widgets/change_artwork_dialog.dart';
 import '../../widgets/navigation_layout.dart';

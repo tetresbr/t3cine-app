@@ -1,0 +1,285 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import 'painel_api.dart';
+
+export 'painel_api.dart' show RespostaPainel;
+
+const _ambar = Color(0xFFF5B841);
+
+/// Como está um pedido, pelo painel (`/conta/pedido`).
+class PedidoT3cine {
+  final String etapa; // pedido | procurando | baixando | conferindo | legenda | pronto | sem_versao
+  final String texto;
+  final int? pct;
+  final String? itemId;
+  final bool legenda;
+
+  const PedidoT3cine({required this.etapa, this.texto = '', this.pct, this.itemId, this.legenda = false});
+
+  static PedidoT3cine? ler(Object? json) {
+    if (json is! Map) return null;
+    final etapa = json['etapa']?.toString() ?? '';
+    if (etapa.isEmpty) return null;
+    final id = json['item_id']?.toString();
+    return PedidoT3cine(
+      etapa: etapa,
+      texto: json['texto']?.toString() ?? '',
+      pct: (json['pct'] as num?)?.toInt().clamp(0, 100),
+      itemId: (id == null || id.isEmpty) ? null : id,
+      legenda: json['legenda'] == true,
+    );
+  }
+
+  /// Onde o círculo está. A percentagem só é real no download; nas outras
+  /// etapas avança por etapa.
+  double get progresso => switch (etapa) {
+    'pedido' => .05,
+    'procurando' || 'sem_versao' => .15,
+    'baixando' => .2 + .5 * (pct ?? 0) / 100,
+    'conferindo' => .75,
+    'legenda' => .85,
+    'pronto' => 1,
+    _ => 0,
+  };
+
+  int? get percentagem => etapa == 'baixando' ? pct : null;
+}
+
+/// Só quem quer legenda (ou não disse nada) em português, com áudio que não
+/// seja de outra língua escolhida, espera que a legenda fique pronta.
+bool esperaPelaLegenda({required String audio, required String legenda}) {
+  bool pt(String l) => const {'por', 'pt', 'pob', 'pt-br', 'pt-pt'}.contains(l.toLowerCase());
+  if (legenda.isNotEmpty && !pt(legenda)) return false;
+  return const {'', 'auto', 'original', 'default'}.contains(audio.toLowerCase()) || pt(audio);
+}
+
+class AssistirControlador extends ChangeNotifier {
+  AssistirControlador({
+    required this.buscar,
+    required this.esperaLegenda,
+    DateTime Function()? agora,
+  }) : _agora = agora ?? DateTime.now {
+    _inicio = _agora();
+  }
+
+  /// Nos primeiros instantes o pedido ainda não chegou ao painel.
+  static const tolerancia404 = Duration(seconds: 90);
+
+  final Future<RespostaPainel?> Function() buscar;
+  final bool esperaLegenda;
+  final DateTime Function() _agora;
+  late final DateTime _inicio;
+
+  PedidoT3cine? pedido;
+  bool semPedido = false;
+  bool _fechado = false;
+
+  double get progresso => pedido?.progresso ?? 0;
+  int? get percentagem => pedido?.percentagem;
+  bool get podeComecar => pedido?.itemId != null && (pedido!.legenda || !esperaLegenda);
+  bool get podeSemLegenda => pedido?.itemId != null && !pedido!.legenda && esperaLegenda;
+
+  Future<void> atualizar() async {
+    final r = await buscar();
+    if (_fechado || r == null) return;
+    if (r.status == 404) {
+      semPedido = _agora().difference(_inicio) > tolerancia404;
+      pedido = semPedido ? null : const PedidoT3cine(etapa: 'pedido', texto: 'A enviar o pedido…');
+    } else {
+      final lido = PedidoT3cine.ler(r.json);
+      if (lido == null) return;
+      pedido = lido;
+      semPedido = false;
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _fechado = true;
+    super.dispose();
+  }
+}
+
+/// O ecrã do "Assistir": círculo, o que está a acontecer e, quando dá, o vídeo.
+class AssistirEcra extends StatefulWidget {
+  const AssistirEcra({
+    super.key,
+    required this.titulo,
+    required this.controlador,
+    required this.aoTocar,
+    this.enviar,
+  });
+
+  final String titulo;
+  final AssistirControlador controlador;
+  final void Function(String itemId) aoTocar;
+
+  /// Faz o pedido; devolve a mensagem de erro, ou null se correu bem.
+  final Future<String?> Function()? enviar;
+
+  @override
+  State<AssistirEcra> createState() => _AssistirEcraState();
+}
+
+class _AssistirEcraState extends State<AssistirEcra> {
+  Timer? _perguntar;
+  Timer? _contar;
+  int? _faltam;
+  bool _cancelado = false;
+  bool _tocou = false;
+  String? _erro;
+
+  AssistirControlador get c => widget.controlador;
+
+  @override
+  void initState() {
+    super.initState();
+    c.addListener(_mudou);
+    unawaited(_comecar());
+  }
+
+  Future<void> _comecar() async {
+    final erro = await widget.enviar?.call();
+    if (!mounted) return;
+    if (erro != null) {
+      setState(() => _erro = erro);
+      return;
+    }
+    await c.atualizar();
+    if (!mounted) return;
+    _perguntar = Timer.periodic(const Duration(seconds: 2), (_) => c.atualizar());
+  }
+
+  void _mudou() {
+    if (!mounted) return;
+    if (c.podeComecar && !_cancelado && !_tocou && _contar == null) {
+      _faltam = 3;
+      _contar = Timer.periodic(const Duration(seconds: 1), (_) {
+        // só começa se a pessoa ainda estiver neste ecrã
+        if (ModalRoute.of(context)?.isCurrent == false) return;
+        if (_faltam! > 1) {
+          setState(() => _faltam = _faltam! - 1);
+        } else {
+          _tocar();
+        }
+      });
+    }
+    setState(() {});
+  }
+
+  void _tocar() {
+    final id = c.pedido?.itemId;
+    _contar?.cancel();
+    if (id == null || _tocou) return;
+    _tocou = true;
+    _perguntar?.cancel();
+    widget.aoTocar(id);
+  }
+
+  void _cancelar() {
+    _contar?.cancel();
+    _contar = null;
+    setState(() {
+      _cancelado = true;
+      _faltam = null;
+    });
+  }
+
+  @override
+  void dispose() {
+    _perguntar?.cancel();
+    _contar?.cancel();
+    c.removeListener(_mudou);
+    c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = c.pedido;
+    final texto = _erro ??
+        (c.semPedido
+            ? 'Não há nenhum pedido em curso. Volte atrás e carregue em Assistir outra vez.'
+            : _faltam != null
+            ? 'A começar em $_faltam…'
+            : p?.texto ?? 'A enviar o pedido…');
+    final parado = _erro != null || c.semPedido;
+    return Scaffold(
+      backgroundColor: const Color(0xFF0D0E12),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.titulo,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 32),
+              SizedBox.square(
+                dimension: 160,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CircularProgressIndicator(
+                      value: parado ? 0 : c.progresso,
+                      strokeWidth: 10,
+                      color: _ambar,
+                      backgroundColor: Colors.white12,
+                    ),
+                    Center(
+                      child: c.percentagem != null
+                          ? Text('${c.percentagem}%', style: const TextStyle(color: Colors.white, fontSize: 30))
+                          : parado || p?.etapa == 'sem_versao'
+                          ? const Icon(Icons.info_outline, color: Colors.white70, size: 40)
+                          : c.progresso >= 1
+                          ? const Icon(Icons.check, color: _ambar, size: 56)
+                          : const SizedBox.square(
+                              dimension: 36,
+                              child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white38),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 28),
+              Text(texto, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 18)),
+              const SizedBox(height: 28),
+              Wrap(
+                spacing: 16,
+                runSpacing: 12,
+                alignment: WrapAlignment.center,
+                children: [
+                  if (_faltam != null) _botao('Cancelar', _cancelar),
+                  if (_cancelado && c.podeComecar) _botao('Assistir', _tocar),
+                  if (c.podeSemLegenda) _botao('Assistir sem legenda', _tocar),
+                  _botao('Sair (o pedido continua)', () => Navigator.of(context).maybePop()),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _botao(String texto, VoidCallback onPressed) => FilledButton(
+    key: ValueKey(texto),
+    autofocus: true,
+    style: ButtonStyle(
+      backgroundColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.focused) ? _ambar : Colors.white12,
+      ),
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.focused) ? const Color(0xFF14110A) : Colors.white,
+      ),
+    ),
+    onPressed: onPressed,
+    child: Text(texto),
+  );
+}

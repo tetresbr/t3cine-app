@@ -6,12 +6,14 @@ import '../preference/user_preferences.dart';
 import '../ui/navigation/destinations.dart';
 import '../util/focus/dpad_keys.dart';
 import '../util/platform_detection.dart';
+import 'abrir_assistir.dart';
 import 'estado_conta.dart';
+import 'pedidos.dart';
 
 /// t3cine: cabeçalho do ecrã inicial — "t3cine", etiqueta da subscrição e pesquisa.
 /// Vai no encaixe `topBar` da lista de linhas, por isso aparece igual com a
 /// barra lateral (TV) ou com a barra do topo/de baixo (telemóvel).
-class T3cineCabecalho extends StatelessWidget {
+class T3cineCabecalho extends StatefulWidget {
   final UserPreferences prefs;
   final FocusNode pesquisaFocus;
   final VoidCallback onDown;
@@ -27,9 +29,22 @@ class T3cineCabecalho extends StatelessWidget {
       44.0 * MediaQuery.textScalerOf(context).scale(1.0) + 8;
 
   @override
+  State<T3cineCabecalho> createState() => _T3cineCabecalhoState();
+}
+
+class _T3cineCabecalhoState extends State<T3cineCabecalho> {
+  final _pedidosFocus = FocusNode(debugLabel: 't3cine_pedidos');
+
+  @override
+  void dispose() {
+    _pedidosFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final mobile = PlatformDetection.useMobileUi;
-    final navbarEsquerda = prefs.get(UserPreferences.navbarPosition) == NavbarPosition.left;
+    final navbarEsquerda = widget.prefs.get(UserPreferences.navbarPosition) == NavbarPosition.left;
     final p = MediaQuery.paddingOf(context);
     // alinhado com o título das linhas
     final esquerda = (navbarEsquerda && !mobile ? 56.0 : 0.0) + (mobile ? 0.0 : 16.0) + 16.0 + p.left;
@@ -38,8 +53,34 @@ class T3cineCabecalho extends StatelessWidget {
       child: Row(
         children: [
           const T3cineMarca(),
-          const Spacer(),
-          _BotaoPesquisa(focusNode: pesquisaFocus, onDown: onDown),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: PedidosEmCurso(
+                  focusNode: _pedidosFocus,
+                  onDown: widget.onDown,
+                  aoAbrir: (p) => abrirAssistir(
+                    context,
+                    tipo: p.tipo,
+                    tmdb: p.tmdb,
+                    temporada: p.temporada,
+                    titulo: p.titulo,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          _BotaoPesquisa(
+            focusNode: widget.pesquisaFocus,
+            onDown: widget.onDown,
+            onLeft: () {
+              if (_pedidosFocus.context == null) return false;
+              _pedidosFocus.requestFocus();
+              return true;
+            },
+          ),
         ],
       ),
     );
@@ -49,7 +90,8 @@ class T3cineCabecalho extends StatelessWidget {
 class _BotaoPesquisa extends StatefulWidget {
   final FocusNode focusNode;
   final VoidCallback onDown;
-  const _BotaoPesquisa({required this.focusNode, required this.onDown});
+  final bool Function() onLeft;
+  const _BotaoPesquisa({required this.focusNode, required this.onDown, required this.onLeft});
 
   @override
   State<_BotaoPesquisa> createState() => _BotaoPesquisaState();
@@ -77,6 +119,7 @@ class _BotaoPesquisaState extends State<_BotaoPesquisa> {
           widget.onDown();
           return KeyEventResult.handled;
         }
+        if (k.isLeftKey && widget.onLeft()) return KeyEventResult.handled;
         return KeyEventResult.ignored;
       },
       child: GestureDetector(

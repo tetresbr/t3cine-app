@@ -97,6 +97,7 @@ import '../../widgets/seasonal/seasonal_effects.dart';
 import '../../widgets/settings/settings_panel.dart';
 import '../../widgets/top_toolbar.dart';
 import '../../navigation/home_refresh_bus.dart';
+import '../../../t3cine/atualizacao.dart';
 import '../../../t3cine/recarregar_home.dart';
 import '../../../data/services/socket_handler.dart';
 import '../../widgets/bounded_network_image.dart';
@@ -262,6 +263,8 @@ class _HomeShellState extends State<_HomeShell>
     _lastObservedPath = appRouter.routerDelegate.currentConfiguration.uri.path;
     homeRefreshBus.addListener(_onHomeRefreshRequested);
     userDataSync.addListener(_onUserDataChanged);
+    // t3cine: procura versão nova sempre que a app abre.
+    if (T3cine.ecraFixo) WidgetsBinding.instance.addPostFrameCallback((_) => _t3cineVerAtualizacao());
     // t3cine: um pedido que fica pronto aparece sem sair do ecrã.
     if (T3cine.ecraFixo && GetIt.instance.isRegistered<SocketHandler>()) {
       final socket = GetIt.instance<SocketHandler>();
@@ -348,6 +351,10 @@ class _HomeShellState extends State<_HomeShell>
     );
   }
 
+  void _t3cineVerAtualizacao() {
+    if (mounted) unawaited(T3cineAtualizacao.verificarAoAbrir(context));
+  }
+
   /// t3cine: recarrega a linha; se o foco se perder pelo caminho, repõe-no.
   Future<void> _t3cineRecarregarLinhas() async {
     if (!mounted) return;
@@ -402,6 +409,7 @@ class _HomeShellState extends State<_HomeShell>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (T3cine.ecraFixo && state == AppLifecycleState.resumed) _t3cineVerAtualizacao(); // t3cine
     if (state == AppLifecycleState.resumed) {
       _partyRooms?.setForeground(true);
     } else if (state == AppLifecycleState.paused ||
