@@ -7,6 +7,8 @@ import 'package:server_core/server_core.dart';
 import 'package:dio/dio.dart';
 import 'package:server_silo/server_silo.dart';
 
+import '../../t3cine/remover.dart';
+import '../../t3cine/t3cine.dart';
 import '../../auth/repositories/server_repository.dart';
 import '../../auth/services/silo_token_storage.dart';
 import '../../l10n/current_app_localizations.dart';
@@ -2002,7 +2004,12 @@ class ItemDetailViewModel extends ChangeNotifier {
   /// Returns `null` when the item was deleted, otherwise why it failed.
   Future<DeleteItemFailure?> deleteItem() async {
     try {
-      await _client.itemsApi.deleteItem(itemId);
+      // t3cine: o Jellyfin não apaga; o painel tira da biblioteca da pessoa
+      if (T3cine.ecraFixo) {
+        await removerDaBiblioteca(itemId);
+      } else {
+        await _client.itemsApi.deleteItem(itemId);
+      }
       return null;
     } catch (e) {
       if (e is DioException) {

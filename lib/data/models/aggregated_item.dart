@@ -4,6 +4,7 @@ import 'package:server_core/server_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/current_app_localizations.dart';
+import '../../t3cine/t3cine.dart';
 import '../database/offline_database.dart';
 
 class AggregatedItem {
@@ -45,7 +46,10 @@ class AggregatedItem {
   bool get isFolder =>
       rawData['IsFolder'] == true || (childCount ?? 0) > 0;
 
-  bool get canDelete => rawData['CanDelete'] as bool? ?? false;
+  bool get canDelete => T3cine.ecraFixo
+      // t3cine: "remover da minha biblioteca", para todos, em filmes e séries
+      ? (type == 'Movie' || type == 'Series') && rawData['SeerrMediaType'] == null
+      : rawData['CanDelete'] as bool? ?? false;
   String? get seriesName => rawData['SeriesName'] as String?;
   String? get originalLanguage => rawData['OriginalLanguage'] as String?;
   int? get productionYear => _toInt(rawData['ProductionYear']);

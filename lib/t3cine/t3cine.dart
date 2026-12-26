@@ -32,6 +32,11 @@ class T3cine {
   /// Desligado só para correr os testes do Moonfin (`--dart-define=T3CINE_ECRA_FIXO=false`).
   static const ecraFixo = bool.fromEnvironment('T3CINE_ECRA_FIXO', defaultValue: true);
 
+  static const remover = 'Remover da minha biblioteca';
+
+  static String perguntaRemover(String nome) =>
+      'Tirar "$nome" da sua biblioteca? Quem também o vê continua com ele.';
+
   static const seccoes = <HomeSectionConfig>[
     HomeSectionConfig(type: HomeSectionType.resume, enabled: true, order: 0),
     HomeSectionConfig(type: HomeSectionType.nextUp, enabled: true, order: 1),

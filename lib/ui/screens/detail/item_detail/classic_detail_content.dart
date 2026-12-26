@@ -2601,10 +2601,12 @@ class _DetailContentState extends State<_DetailContent> {
         (context.mounted
             ? await _showDeleteConfirmationDialog(
                 context,
-                title: isPlaylist ? l10n.deletePlaylist : l10n.deleteItem,
+                title: isPlaylist
+                    ? l10n.deletePlaylist
+                    : (T3cine.ecraFixo ? T3cine.remover : l10n.deleteItem),
                 message: isPlaylist
                     ? l10n.deletePlaylistMessage
-                    : l10n.deleteItemMessage,
+                    : (T3cine.ecraFixo ? T3cine.perguntaRemover(item.name) : l10n.deleteItemMessage),
               )
             : false);
     if (!confirmed) return;

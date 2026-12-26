@@ -3427,7 +3427,7 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
                               ),
                               const SizedBox(width: 12),
                               Text(
-                                l10n.delete,
+                                T3cine.ecraFixo ? T3cine.remover : l10n.delete,
                                 style: const TextStyle(color: Colors.redAccent),
                               ),
                             ],
@@ -3454,8 +3454,8 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
         (context.mounted
             ? await _showDeleteConfirmationDialog(
                 context,
-                title: l10n.deleteItem,
-                message: l10n.deleteConfirmMessage(item.name),
+                title: T3cine.ecraFixo ? T3cine.remover : l10n.deleteItem,
+                message: T3cine.ecraFixo ? T3cine.perguntaRemover(item.name) : l10n.deleteConfirmMessage(item.name),
               )
             : false);
     if (!confirmed) return;
