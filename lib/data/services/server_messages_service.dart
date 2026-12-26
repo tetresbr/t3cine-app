@@ -8,6 +8,8 @@ import 'package:get_it/get_it.dart';
 import 'package:jellyfin_preference/jellyfin_preference.dart';
 import 'package:server_core/server_core.dart';
 
+import '../../t3cine/t3cine.dart';
+
 import '../models/notification_history_item.dart';
 import '../models/server_message.dart';
 import 'moonbase_endpoint.dart';
@@ -161,6 +163,7 @@ class ServerMessagesService extends ChangeNotifier {
       final cached = await _readCache();
       if (cached.isNotEmpty) {
         _messages = cached;
+        await _calarAntigas();
         notifyListeners();
       }
     }
@@ -181,8 +184,24 @@ class ServerMessagesService extends ChangeNotifier {
 
     _messages = fetched;
     _pruneReadIds();
+    await _calarAntigas();
     await _writeCache(fetched);
     notifyListeners();
+  }
+
+  /// t3cine: num aparelho novo nada do que já existia salta no canto, e nos
+  /// outros só o das últimas 24 horas. Tudo continua na caixa de mensagens.
+  Future<void> _calarAntigas() async {
+    if (!T3cine.ecraFixo || _scopeKey == null) return;
+    final novo = _store.getStringList(_readIdsKey) == null;
+    final limite = DateTime.now().toUtc().subtract(const Duration(hours: 24));
+    final calar = pendingPopups
+        .where((m) => novo || (m.createdUtc?.isBefore(limite) ?? true))
+        .map((m) => m.id)
+        .toSet();
+    if (!novo && calar.isEmpty) return;
+    _readIds = {..._readIds, ...calar};
+    await _saveReadIds();
   }
 
   Future<void> markRead(String id) async {
