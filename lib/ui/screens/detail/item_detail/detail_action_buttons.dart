@@ -2379,8 +2379,18 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
           )
         : null;
 
+    // t3cine: "Remover" à vista, logo a seguir a ver, para não ir parar ao "mais".
+    final removerButton = T3cine.ecraFixo && item.canDelete
+        ? _DetailActionButton(
+            label: 'Remover',
+            icon: Icons.delete_outline,
+            onPressed: () => _confirmDeleteItem(context, item),
+          )
+        : null;
+
     var allButtons = <Widget>[
       ?primaryAction,
+      ?removerButton,
       ?extrasButton,
       ?collectionsButton,
       for (final button in _orderedButtons(prefs)) ...[
@@ -2392,6 +2402,7 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
     // follow it when the buttons before it come and go.
     final allIds = <Object>[
       if (primaryAction != null) 'primary',
+      if (removerButton != null) 'remover',
       if (extrasButton != null) 'extras',
       if (collectionsButton != null) 'collections',
       for (final button in _orderedButtons(prefs)) ...[
@@ -3198,7 +3209,7 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
             false,
         isTV: PlatformDetection.isTV,
         itemType: item.type,
-        canDelete: item.canDelete,
+        canDelete: item.canDelete && !T3cine.ecraFixo, // t3cine: tem botão próprio
         adminPanel: false, // t3cine: sem telas de administração
       );
 
