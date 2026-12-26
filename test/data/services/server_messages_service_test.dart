@@ -126,6 +126,20 @@ void main() {
     expect(service.unreadCount, 0);
   });
 
+  // t3cine: ao entrar a lista é pedida com o id do servidor e, num aviso do
+  // servidor, sem ele. O que já foi visto tem de ser o mesmo nos dois casos.
+  test('a popup seen once stays seen whoever refreshes', () async {
+    adapter.items = [_message('a', delivery: 'popup')];
+    await service.refresh(client, serverId: '5430485e-9041');
+    await service.markPopupsRead();
+
+    await service.refresh(client);
+    expect(service.pendingPopups, isEmpty);
+
+    await service.refresh(client, serverId: '5430485e-9041');
+    expect(service.pendingPopups, isEmpty);
+  });
+
   test('read state survives a reload of the service', () async {
     adapter.items = [_message('a'), _message('b')];
     await service.refresh(client);

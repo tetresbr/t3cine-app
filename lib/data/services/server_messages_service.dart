@@ -154,7 +154,7 @@ class ServerMessagesService extends ChangeNotifier {
 
   /// Loads the cached list, then asks the server for a fresh one.
   Future<void> refresh(MediaServerClient client, {String? serverId}) async {
-    _scopeKey = _scopeKeyFor(client, serverId: serverId);
+    _scopeKey = _scopeKeyFor(client);
     _readIds = _loadReadIds();
 
     if (_messages.isEmpty) {
@@ -261,13 +261,13 @@ class ServerMessagesService extends ChangeNotifier {
   // Read state
   /// One key per server and user, so messages read on one server do not look
   /// read on another.
-  String _scopeKeyFor(MediaServerClient client, {String? serverId}) {
-    final resolvedServer = (serverId?.trim().isNotEmpty ?? false)
-        ? serverId!.trim()
-        : client.baseUrl.toLowerCase().trim().replaceAll(
-            RegExp(r'[^a-z0-9]+'),
-            '_',
-          );
+  String _scopeKeyFor(MediaServerClient client) {
+    // t3cine: sempre pelo endereço. Com o id do servidor havia duas chaves (ao
+    // entrar vinha o id, num aviso do servidor não) e as mensagens repetiam-se.
+    final resolvedServer = client.baseUrl.toLowerCase().trim().replaceAll(
+      RegExp(r'[^a-z0-9]+'),
+      '_',
+    );
     final userId = (_store.getString('pref_last_user_id') ?? '').trim();
     return userId.isEmpty ? resolvedServer : '${resolvedServer}_$userId';
   }
