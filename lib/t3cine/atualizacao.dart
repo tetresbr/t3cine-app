@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
@@ -52,7 +53,7 @@ class T3cineAtualizacao {
   static bool _aberto = false;
 
   static Future<void> verificarAoAbrir(BuildContext context) async {
-    if (_aberto || !Platform.isAndroid || !AppDistribution.supportsInAppUpdates) return;
+    if (_aberto || kIsWeb || !Platform.isAndroid || !AppDistribution.supportsInAppUpdates) return;
     if (!GetIt.instance.isRegistered<AppUpdateService>()) return;
     _aberto = true;
     try {

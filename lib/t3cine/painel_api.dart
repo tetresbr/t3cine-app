@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
 import 'package:server_core/server_core.dart';
 
 import 't3cine.dart';
@@ -13,20 +13,15 @@ Future<RespostaPainel?> painelGet(String caminho, [Map<String, String>? query]) 
   if (!GetIt.instance.isRegistered<MediaServerClient>()) return null;
   final token = GetIt.instance<MediaServerClient>().accessToken;
   if (token == null || token.isEmpty) return null;
-  final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+  final client = http.Client();
   try {
     final url = Uri.parse('${T3cine.servidor}$caminho').replace(queryParameters: query);
-    final req = await client.getUrl(url);
-    req.headers.set('X-Emby-Token', token);
-    final res = await req.close().timeout(const Duration(seconds: 70));
-    if (res.statusCode != 200) {
-      await res.drain<void>();
-      return (status: res.statusCode, json: null);
-    }
-    return (status: 200, json: jsonDecode(await res.transform(utf8.decoder).join()));
+    final res = await client.get(url, headers: {'X-Emby-Token': token}).timeout(const Duration(seconds: 70));
+    if (res.statusCode != 200) return (status: res.statusCode, json: null);
+    return (status: 200, json: jsonDecode(utf8.decode(res.bodyBytes)));
   } catch (_) {
     return null;
   } finally {
-    client.close(force: true);
+    client.close();
   }
 }

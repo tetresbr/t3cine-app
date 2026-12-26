@@ -1,15 +1,21 @@
 {
-    "name": "Moonfin",
-    "short_name": "Moonfin",
+    "name": "t3cine",
+    "short_name": "t3cine",
     "start_url": ".",
     "display": "standalone",
-    "display_override": ["standalone", "window-controls-overlay"],
-    "background_color": "#101010",
-    "theme_color": "#00A4DC",
-    "description": "Moonfin web client for self-hosted media servers",
-    "orientation": "portrait-primary",
+    "display_override": [
+        "standalone",
+        "window-controls-overlay"
+    ],
+    "background_color": "#0D0E12",
+    "theme_color": "#0D0E12",
+    "description": "t3cine · séries e filmes",
+    "orientation": "any",
     "prefer_related_applications": false,
-    "categories": ["entertainment", "video", "music"],
+    "categories": [
+        "entertainment",
+        "video"
+    ],
     "icons": [
         {
             "src": "icons/Icon-192.png",
@@ -32,20 +38,6 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
-        }
-    ],
-    "screenshots": [
-        {
-            "src": "screenshots/moonfin-home.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "label": "Moonfin home"
-        },
-        {
-            "src": "screenshots/moonfin-library.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "label": "Moonfin library"
         }
     ]
 }

@@ -1,7 +1,7 @@
 # t3cine-app — guia para agentes
 
 Fork do [Moonfin](https://github.com/Moonfin-Client/Moonfin-Core) (GPL-3.0) para os amigos do t3cine (Jellyfin no
-mini-PC do dono). **Só Android** (telemóvel e Android TV, um APK). Projeto pessoal: sem review-pr / update-bruno.
+mini-PC do dono). **Android** (telemóvel e Android TV, um APK) e **web** (`/web`). Projeto pessoal: sem review-pr / update-bruno.
 Texto para o utilizador em **pt-PT**. O painel que gere amigos e pagamentos é `tetresbr/t3cine-painel`.
 
 ## Decisões (2026-12-22)
@@ -33,6 +33,13 @@ Fica: ecrã inicial, pesquisa, pedidos, bibliotecas, detalhes, player (áudio e 
 - Ao juntar uma versão do Moonfin, os ficheiros apagados dão conflito "apagado por nós": manter apagados.
 - Testes: correr `test/t3cine` e os das áreas mexidas; a suíte inteira demora mais de 12 min e tem ~150 falhas
   anteriores à t3cine.
+
+## Web (2026-12-26)
+- `https://t3cine.duckdns.org/web/` é a t3cine em browser (o mesmo código). O Caddy do mini-PC (`/etc/caddy/Caddyfile`,
+  cópia em `~/media-stack/edge/`; mudar pede sudo do dono) serve `publico/web/`; a interface do Jellyfin fica só em casa,
+  em `:8096/web`. O APK continua nativo (decisão do dono) e a escolha de downloads não muda por causa do browser.
+- Publicar: `distribuir/publicar-web.sh` (`--so-compilar` para só compilar).
+- No browser o `dart:io` compila mas rebenta: em `lib/t3cine/` usar `package:http` (`test/t3cine/web_test.dart`).
 
 ## Marca
 `branding/gerar.py <pasta> [--instalar]` (Pillow + fontTools, Inter) gera ícone "t3" âmbar #F5B841 sobre #0D0E12,

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "defaultServerUrl": null,
   "discoveryProxyUrl": null,
-  "enableWebRtcScan": true,
-  "brandingName": "Moonfin",
+  "enableWebRtcScan": false,
+  "brandingName": "t3cine",
   "pluginMode": false,
   "forcedServerUrl": null
 }

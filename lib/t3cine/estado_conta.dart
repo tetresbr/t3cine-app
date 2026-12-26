@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
 import 'package:server_core/server_core.dart';
 
 import 't3cine.dart';
@@ -73,20 +73,17 @@ class EstadoContaServico {
     if (token != _token) estado.value = null;
     _token = token;
     _ultima = agora;
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    final client = http.Client();
     try {
-      final req = await client.getUrl(Uri.parse(T3cine.estadoUrl));
-      req.headers.set('X-Emby-Token', token);
-      final res = await req.close().timeout(const Duration(seconds: 10));
-      if (res.statusCode != 200) {
-        await res.drain<void>();
-        return;
-      }
-      estado.value = EstadoConta.ler(jsonDecode(await res.transform(utf8.decoder).join()));
+      final res = await client
+          .get(Uri.parse(T3cine.estadoUrl), headers: {'X-Emby-Token': token})
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) return;
+      estado.value = EstadoConta.ler(jsonDecode(utf8.decode(res.bodyBytes)));
     } catch (_) {
       // sem rede ou painel em baixo: fica o que estava
     } finally {
-      client.close(force: true);
+      client.close();
     }
   }
 }

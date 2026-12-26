@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
 import 'package:server_core/server_core.dart';
 
 /// t3cine: mudar a senha da conta do Jellyfin (o Moonfin só o faz em servidores Silo).
@@ -16,23 +16,23 @@ Future<String?> mudarSenha(String atual, String nova) async {
   final c = GetIt.instance<MediaServerClient>();
   final token = c.accessToken, uid = c.userId;
   if (token == null || token.isEmpty || uid == null || uid.isEmpty) return 'Sem sessão.';
-  final http = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+  final client = http.Client();
   try {
     final base = c.baseUrl.endsWith('/') ? c.baseUrl.substring(0, c.baseUrl.length - 1) : c.baseUrl;
-    final req = await http.postUrl(Uri.parse('$base/Users/$uid/Password'));
-    req.headers
-      ..set('X-Emby-Token', token)
-      ..contentType = ContentType.json;
-    req.write(jsonEncode({'CurrentPw': atual, 'NewPw': nova}));
-    final res = await req.close().timeout(const Duration(seconds: 15));
-    await res.drain<void>();
+    final res = await client
+        .post(
+          Uri.parse('$base/Users/$uid/Password'),
+          headers: {'X-Emby-Token': token, 'Content-Type': 'application/json'},
+          body: jsonEncode({'CurrentPw': atual, 'NewPw': nova}),
+        )
+        .timeout(const Duration(seconds: 15));
     if (res.statusCode >= 200 && res.statusCode < 300) return null;
     if (res.statusCode == 401 || res.statusCode == 403) return 'A senha atual não está certa.';
     return 'Não deu para mudar a senha (erro ${res.statusCode}).';
   } catch (_) {
     return 'Sem ligação ao t3cine. Tenta de novo.';
   } finally {
-    http.close(force: true);
+    client.close();
   }
 }
 

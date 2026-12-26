@@ -104,6 +104,11 @@ def instalar(raiz: Path):
     logo_texto().save(a / "images/logo_and_text.png")
     icone(512, fundo=False).save(a / "icons/moonfin.png")
     svg_t3(a / "icons/moonfin_logo.svg")
+    w = raiz / "web"
+    icone(1024).resize((32, 32), Image.LANCZOS).save(w / "favicon.png")
+    for n in (192, 512):
+        icone(1024).resize((n, n), Image.LANCZOS).save(w / f"icons/Icon-{n}.png")
+        icone(1024, escala=0.8).resize((n, n), Image.LANCZOS).save(w / f"icons/Icon-maskable-{n}.png")
 
 
 if len(sys.argv) > 2 and sys.argv[2] == "--instalar":
