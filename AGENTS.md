@@ -74,3 +74,7 @@ flutter test --dart-define=T3CINE_ECRA_FIXO=false <testes>   # testes do Moonfin
 ## Juntar uma versão nova do Moonfin
 `git fetch upstream --tags && git merge <tag>`; resolver conflitos nas linhas `t3cine:`; correr
 `branding/marca_textos.py` e `flutter gen-l10n`; atualizar `T3cine.versaoMoonfin`; testes; build; publicar.
+
+## Casca (APK = web)
+
+`lib/main_casca.dart` + `lib/t3cine/casca/`: APK que só abre `/web`. Teste (instala ao lado): `MOONFIN_TEST_ID_SUFFIX=.teste flutter build apk --release --flavor mobile -t lib/main_casca.dart`.
