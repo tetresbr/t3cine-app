@@ -2380,7 +2380,9 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
         : null;
 
     // t3cine: "Remover" à vista, logo a seguir a ver, para não ir parar ao "mais".
-    final removerButton = T3cine.ecraFixo && item.canDelete
+    final daSerie = (item.type == 'Episode' || item.type == 'Season') &&
+        item.seriesId != null && item.rawData['SeerrMediaType'] == null;
+    final removerButton = T3cine.ecraFixo && (item.canDelete || daSerie)
         ? _DetailActionButton(
             label: 'Remover',
             icon: Icons.delete_outline,
@@ -3466,7 +3468,7 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
             ? await _showDeleteConfirmationDialog(
                 context,
                 title: T3cine.ecraFixo ? T3cine.remover : l10n.deleteItem,
-                message: T3cine.ecraFixo ? T3cine.perguntaRemover(item.name) : l10n.deleteConfirmMessage(item.name),
+                message: T3cine.ecraFixo ? T3cine.perguntaRemover(item.seriesName ?? item.name) : l10n.deleteConfirmMessage(item.name),
               )
             : false);
     if (!confirmed) return;

@@ -86,6 +86,59 @@ void main() {
 
   // O dono não encontrava onde remover um título: o botão tem de estar à vista
   // na página, no computador e no telemóvel, sem abrir menus.
+  for (final tipo in ['Episode', 'Season']) {
+    testWidgets('Remover à vista na página de $tipo, e é a série que sai', (tester) async {
+      PlatformDetection.setInterfaceLayout(InterfaceLayout.desktop);
+      tester.view.physicalSize = const Size(1366, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final vm = _ViewModel();
+      when(() => vm.item).thenReturn(AggregatedItem(
+        id: 'filho-1',
+        serverId: 'server-1',
+        rawData: {
+          'Id': 'filho-1', 'Name': 'Piloto', 'Type': tipo,
+          'SeriesId': 'serie-1', 'SeriesName': 'Dexter',
+        },
+      ));
+      when(() => vm.episodes).thenReturn(const []);
+      when(() => GetIt.instance<OfflineRepository>().getSeasonEpisodes(any()))
+          .thenAnswer((_) async => const []);
+      when(() => vm.isSeerrOnly).thenReturn(false);
+      when(() => vm.actionsSettled).thenReturn(true);
+      when(() => vm.supportsPersonalRating).thenReturn(false);
+      when(() => vm.searchesYouTubeForTrailer).thenReturn(false);
+      when(() => vm.features).thenReturn(const []);
+      await tester.pumpWidget(MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: const [Locale('en')],
+        home: Scaffold(
+          body: Padding(
+          padding: const EdgeInsets.only(top: 300),
+          child: SingleChildScrollView(
+            child: DetailActionButtons(
+              viewModel: vm,
+              itemId: 'filho-1',
+              onSelectedMediaSourceChanged: (_) {},
+              modernStyle: true,
+              frosted: true,
+              overflowAsMenu: true,
+              maxVisibleButtonsOverride: 6,
+            ),
+          ),
+        ),
+        ),
+      ));
+      await tester.pump(const Duration(seconds: 1));
+      tester.takeException();
+      await tester.ensureVisible(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Dexter'), findsOneWidget);
+    });
+  }
+
   for (final (nome, modern, largura) in [
     ('computador (frost)', false, 1366.0),
     ('telemóvel (modern)', true, 390.0),
@@ -99,6 +152,9 @@ void main() {
       addTearDown(tester.view.reset);
       final vm = _ViewModel();
       when(() => vm.item).thenReturn(_movie(played: false));
+      when(() => vm.episodes).thenReturn(const []);
+      when(() => GetIt.instance<OfflineRepository>().getSeasonEpisodes(any()))
+          .thenAnswer((_) async => const []);
       when(() => vm.isSeerrOnly).thenReturn(false);
       when(() => vm.actionsSettled).thenReturn(true);
       when(() => vm.supportsPersonalRating).thenReturn(false);
@@ -109,21 +165,32 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: const [Locale('en')],
         home: Scaffold(
-          body: SingleChildScrollView(
+          body: Padding(
+          padding: const EdgeInsets.only(top: 300),
+          child: SingleChildScrollView(
             child: DetailActionButtons(
               viewModel: vm,
               itemId: 'movie-1',
               onSelectedMediaSourceChanged: (_) {},
-              modernStyle: modern,
+              modernStyle: true,
+              frosted: !modern,
+              centerRow: !modern,
+              overflowAsMenu: !modern,
+              maxVisibleButtonsOverride: modern ? null : 6,
+              capsAll: !modern,
+              omitTrackButtons: !modern,
             ),
           ),
+        ),
         ),
       ));
       await tester.pump(const Duration(seconds: 1));
       tester.takeException();
 
       expect(find.text('Remover'), findsOneWidget);
-      await tester.tap(find.text('Remover'));
+      await tester.ensureVisible(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.delete_outline));
       await tester.pumpAndSettle();
       expect(find.text('Remover da minha biblioteca'), findsOneWidget);
     });

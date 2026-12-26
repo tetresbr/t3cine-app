@@ -2006,7 +2006,7 @@ class ItemDetailViewModel extends ChangeNotifier {
     try {
       // t3cine: o Jellyfin não apaga; o painel tira da biblioteca da pessoa
       if (T3cine.ecraFixo) {
-        await removerDaBiblioteca(itemId);
+        await removerDaBiblioteca(_item?.seriesId ?? itemId);
       } else {
         await _client.itemsApi.deleteItem(itemId);
       }
